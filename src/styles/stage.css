@@ -1,0 +1,414 @@
+/* The first screen. The brand, headline and nav sit over the stage at the same scale:
+   .hero and .stage are both as wide as the viewport, so --u is the same on both. */
+.hero {
+  --u: calc(100cqw / 2560);
+  position: relative;
+  container-type: inline-size;
+}
+.hero__intro, .hero__wall { display: contents; }
+.hero__intro > * { position: absolute; margin: 0; z-index: 1; }
+
+/* The store wall. One unit, --u, is one pixel of the approved 2560 x 1440 comp,
+   so every box below reads straight off the measured spec. */
+.stage {
+  --u: calc(100cqw / 2560);
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 2560 / 1440;
+  overflow: hidden;
+  /* The margin the plate fades into, in the comp's own edge tones: a cool stone grey,
+     darker up by the shelf, settling to neutral by the floor of the niches. */
+  background: #a09e98;
+  isolation: isolate;
+}
+.stage::before,
+.stage::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  z-index: -2;
+}
+.stage::before {
+  left: 0;
+  background: linear-gradient(to bottom, #8a867a, #99968f 42%, #a1a1a0 63%, #a2a2a2 79%, #a2a2a2);
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
+  mask-image: linear-gradient(to right, #000 70%, transparent);
+}
+.stage::after {
+  right: 0;
+  background: linear-gradient(to bottom, #999188, #a7948b 21%, #9e918d 55%, #9a8f88 76%, #a2a2a2 79%, #a2a2a2);
+  -webkit-mask-image: linear-gradient(to left, #000 70%, transparent);
+  mask-image: linear-gradient(to left, #000 70%, transparent);
+}
+.stage > * { position: absolute; margin: 0; }
+
+.stage__glass { left: 0; top: calc(1150 * var(--u)); width: 100%; height: calc(290 * var(--u)); z-index: -1; }
+.stage__wall {
+  z-index: -1;
+  /* Scaled so the plate's built-in arches sit exactly under the five niche plates. */
+  left: calc(51.2 * var(--u));
+  top: calc(17 * var(--u));
+  width: calc(2445.8 * var(--u));
+  height: calc(1098.7 * var(--u));
+  /* Plaster fades into the ground; the shelf band (23%-32.4% of the plate) keeps hard, clean ends like the comp. */
+  --fx: calc(90 * var(--u));
+  --fy: calc(30 * var(--u));
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 23%, #000 23%, #000 32.4%, transparent 32.4%),
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
+  -webkit-mask-composite: source-over, source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 23%, #000 23%, #000 32.4%, transparent 32.4%),
+    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fy), #000 calc(100% - var(--fy)), transparent);
+  mask-composite: add, intersect;
+}
+.stage__wall img,
+.stage__glass img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Top of the wall: brand, headline, the one pill, the nav. */
+.stage__brand {
+  left: calc(40 * var(--u));
+  top: calc(35 * var(--u));
+  height: calc(88 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  text-decoration: none;
+  color: var(--ink);
+}
+.stage__monogram {
+  width: calc(88 * var(--u));
+  font-family: var(--serif-display);
+  font-weight: 700;
+  font-size: calc(104 * var(--u));
+  line-height: 1;
+  text-align: center;
+  color: #ef5a14;
+  transform: translateY(calc(4 * var(--u)));
+}
+.stage__wordmark {
+  font-family: var(--serif-mark);
+  font-weight: 700;
+  font-size: calc(61 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.stage__headline {
+  left: calc(828 * var(--u));
+  top: calc(36 * var(--u));
+  width: calc(906 * var(--u));
+  height: calc(90 * var(--u));
+  font-family: var(--serif-display);
+  font-weight: 400;
+  font-size: calc(68 * var(--u));
+  line-height: calc(90 * var(--u));
+  letter-spacing: -0.022em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.stage__cta {
+  left: calc(1046 * var(--u));
+  top: calc(141 * var(--u));
+  width: calc(468 * var(--u));
+  height: calc(76 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: max(1px, calc(2 * var(--u))) solid var(--ink-soft);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: calc(42 * var(--u));
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+.stage__cta:hover { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
+
+.stage__nav { inset: 0; pointer-events: none; }
+.stage__nav-link {
+  position: absolute;
+  top: calc(44 * var(--u));
+  height: calc(62 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans-wide);
+  font-weight: 400;
+  font-size: calc(43 * var(--u));
+  letter-spacing: -0.012em;
+  line-height: 1;
+  color: #111;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.stage__nav-link:hover { text-decoration: underline; }
+.stage__nav-link--collections { left: calc(1922 * var(--u)); width: calc(218 * var(--u)); }
+.stage__nav-link--visit { left: calc(2176 * var(--u)); width: calc(96 * var(--u)); }
+.stage__nav-link--whatsapp { left: calc(2310 * var(--u)); width: calc(204 * var(--u)); }
+
+/* Five niches at eye height, each with its plaque beneath. */
+.stage__niches { inset: 0; padding: 0; list-style: none; pointer-events: none; }
+.niche {
+  position: absolute;
+  top: calc(422 * var(--u));
+  height: calc(668 * var(--u));
+  pointer-events: auto;
+}
+.niche--paintings { left: calc(128 * var(--u)); width: calc(410 * var(--u)); }
+.niche--wall-sculpture { left: calc(598 * var(--u)); width: calc(414 * var(--u)); }
+.niche--art-objects { left: calc(1072 * var(--u)); width: calc(414 * var(--u)); }
+.niche--chocolate { left: calc(1543 * var(--u)); width: calc(410 * var(--u)); }
+.niche--faith-and-keepsakes { left: calc(2013 * var(--u)); width: calc(410 * var(--u)); }
+
+.niche__link { position: absolute; inset: 0; display: block; text-decoration: none; color: var(--plaque); }
+.niche__plate {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: calc(604 * var(--u));
+  /* The wall's own arch sits wholly inside this box, so only a thin soft edge is needed
+     to settle each niche into the plaster without uncovering it. */
+  --fs: calc(8 * var(--u));
+  --ft: calc(14 * var(--u));
+  --fb: calc(24 * var(--u));
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--fs), #000 calc(100% - var(--fs)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fs), #000 calc(100% - var(--fs)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
+  mask-composite: intersect;
+}
+/* This plate's own plaster already matches the wall at its sides and top. */
+.niche--art-objects .niche__plate { --fs: 0px; --ft: 0px; }
+/* Faith's plate has the darkest, least even edges: a wider fade hides its box. */
+.niche--faith-and-keepsakes .niche__plate { --fs: calc(22 * var(--u)); --ft: calc(18 * var(--u)); }
+.niche__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.6s var(--ease-out);
+}
+.niche__label {
+  position: absolute;
+  left: calc(-40 * var(--u));
+  right: calc(-40 * var(--u));
+  top: calc(601 * var(--u));
+  height: calc(62 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: calc(40 * var(--u));
+  letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.niche__link:hover .niche__plate img,
+.niche__link:focus-visible .niche__plate img { filter: brightness(1.06) saturate(1.05); }
+.niche__link:hover .niche__label { text-decoration: underline; }
+
+/* ---------- phones ----------
+   The comp's 16:9 wall would shrink to a strip with ten-pixel words. Instead the words
+   stand on their own above, and the wall becomes a strip you walk along with a thumb,
+   cropped to the orange shelf and the five niches. */
+@media (max-width: 699px) {
+  .hero {
+    --sw: clamp(1040px, 285vw, 1700px);
+    container-type: normal;
+    background: linear-gradient(to bottom, #a39e93, #aaa7a0);
+  }
+  .hero__intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand nav" "head head" "cta cta";
+    align-items: center;
+    justify-items: start;
+    padding: 1.1rem 1.25rem 1.6rem;
+  }
+  .stage__brand { grid-area: brand; }
+  .stage__nav { grid-area: nav; }
+  .stage__headline { grid-area: head; }
+  .stage__cta { grid-area: cta; }
+  .hero__intro > * { position: static; width: auto; height: auto; }
+  .stage__brand { gap: 0.55rem; height: auto; }
+  .stage__monogram { width: auto; font-size: 2.3rem; }
+  .stage__wordmark { font-size: 1.15rem; white-space: nowrap; }
+  .stage__nav { inset: auto; pointer-events: auto; display: flex; gap: 1.1rem; justify-self: end; }
+  .stage__nav-link--collections { display: none; }
+  .stage__nav-link { position: static; width: auto; height: auto; font-size: 1rem; line-height: 1.6; padding-block: 0.6rem; }
+  .stage__headline {
+    margin: 2.4rem 0 0;
+    width: auto;
+    height: auto;
+    font-size: clamp(2.6rem, 11.5vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    max-width: 10ch;
+    white-space: normal;
+    text-align: left;
+    text-wrap: balance;
+  }
+  .stage__cta {
+    margin-top: 1.4rem;
+    width: auto;
+    height: auto;
+    min-height: 48px;
+    padding: 0.5em 1.4em;
+    font-size: 1.125rem;
+    border-width: 1.5px;
+  }
+  .hero__wall {
+    display: block;
+    height: calc(890 * var(--sw) / 2560);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px);
+    mask-image: linear-gradient(to bottom, transparent, #000 28px);
+  }
+  .hero__wall::-webkit-scrollbar { display: none; }
+  .stage { width: var(--sw); margin-top: calc(-240 * var(--sw) / 2560); }
+  .niche { scroll-snap-align: center; }
+  /* The strip ends on a plaster ledge, like the sills under the niches further down. */
+  .hero::after {
+    content: '';
+    display: block;
+    height: 12px;
+    background: linear-gradient(to bottom, #f3f2ef, #dedcd8 70%, #cfccc7);
+    box-shadow: 0 10px 14px -10px rgba(40, 35, 30, 0.35);
+    position: relative;
+  }
+}
+
+/* One continuous wall: each niche plate fades out along a soft arch just inside its box,
+   so the plate's own patch of wall never shows as a rectangle, while the arch still covers
+   the wall plate's built-in arch beneath it. */
+.stage .niche__plate {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M3 104V34A47 32 0 0 1 97 34V104Z'/%3E%3C/svg%3E"), linear-gradient(to bottom, #000 calc(100% - var(--fb)), transparent);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M3 104V34A47 32 0 0 1 97 34V104Z'/%3E%3C/svg%3E"), linear-gradient(to bottom, #000 calc(100% - var(--fb)), transparent);
+  mask-size: 100% 100%;
+  mask-composite: intersect;
+  clip-path: none;
+}
+/* The paintings arch runs almost edge to edge in its plate, so its fade sits wider. */
+.stage .niche--paintings .niche__plate {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M1 104V33A49 32 0 0 1 99 33V104Z'/%3E%3C/svg%3E"), linear-gradient(to bottom, #000 calc(100% - var(--fb)), transparent);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='1'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M1 104V33A49 32 0 0 1 99 33V104Z'/%3E%3C/svg%3E"), linear-gradient(to bottom, #000 calc(100% - var(--fb)), transparent);
+}
+
+/* ---------- light ----------
+   The downlight cone inside each niche: off at rest, it answers a hover. */
+.niche__glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(604 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 52% 72% at 50% 4%, rgba(255, 224, 176, 0.8), rgba(255, 206, 150, 0.28) 46%, rgba(255, 206, 150, 0) 72%);
+  mix-blend-mode: screen;
+  clip-path: inset(3% 4% 4% 4% round 50% 50% 0 0 / 33% 33% 0 0);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.niche__link:hover .niche__glow,
+.niche__link:focus-visible .niche__glow { opacity: 0.4; }
+
+/* The dusk over the wall and the gloss that runs along the lacquer shelf exist only for the opening. */
+.stage__dusk,
+.stage__gloss { display: none; pointer-events: none; }
+
+/* ---------- the opening, once per visit ----------
+   Dusk lifts, the five downlights switch on left to right with a lamp's small flicker, a gloss of
+   light runs along the orange shelf, then the words settle. Every element ends exactly where the
+   still design has it. Paused on its first frame until the wall photo has loaded. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero--intro .stage__dusk {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(120% 90% at 50% 40%, rgba(34, 30, 26, 0.55), rgba(24, 21, 18, 0.72));
+    animation: hc-dusk 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+  }
+  .hero--intro .stage__gloss {
+    display: block;
+    position: absolute;
+    left: calc(60 * var(--u));
+    top: calc(268 * var(--u));
+    width: calc(2440 * var(--u));
+    height: calc(106 * var(--u));
+    z-index: 0;
+    background: linear-gradient(100deg, transparent 42%, rgba(255, 236, 214, 0.55) 50%, transparent 58%) 0 0 / 300% 100% no-repeat;
+    mix-blend-mode: screen;
+    animation: hc-gloss 1.5s cubic-bezier(0.45, 0, 0.25, 1) 1.25s both;
+  }
+  .hero--intro .niche__plate { animation: hc-switch-on 1s linear calc(0.5s + var(--i) * 0.17s) backwards; }
+  .hero--intro .niche__glow { animation: hc-bloom 1.8s var(--ease-out) calc(0.5s + var(--i) * 0.17s) backwards; }
+  .hero--intro .niche__label { animation: hc-settle 0.8s var(--ease-out) calc(0.8s + var(--i) * 0.17s) backwards; }
+  .hero--intro .stage__brand { animation: hc-settle 1s var(--ease-out) 1.45s backwards; }
+  .hero--intro .stage__headline { animation: hc-settle 1.1s var(--ease-out) 1.6s backwards; }
+  .hero--intro .stage__cta { animation: hc-settle 1s var(--ease-out) 1.85s backwards; }
+  .hero--intro .stage__nav { animation: hc-fade 1s var(--ease-out) 2s backwards; }
+
+  .hero--intro:not(.is-ready) *,
+  .hero--intro:not(.is-ready) *::before,
+  .hero--intro:not(.is-ready) *::after { animation-play-state: paused; }
+}
+
+@keyframes hc-dusk { to { opacity: 0; } }
+@keyframes hc-gloss {
+  from { background-position: 100% 0; opacity: 1; }
+  80% { opacity: 1; }
+  to { background-position: 0% 0; opacity: 0; }
+}
+/* A downlight coming on: dark, a bright catch, a dip, then steady. */
+@keyframes hc-switch-on {
+  0% { filter: brightness(0.3) saturate(0.55); }
+  14% { filter: brightness(1.22) saturate(1.08); }
+  24% { filter: brightness(0.72) saturate(0.85); }
+  40% { filter: brightness(1.1) saturate(1.04); }
+  100% { filter: brightness(1) saturate(1); }
+}
+@keyframes hc-bloom {
+  0% { opacity: 0; }
+  16% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes hc-settle {
+  from { opacity: 0; transform: translate3d(0, calc(16 * var(--u)), 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Phones: the words sit above the strip in rem, so they settle by a fixed distance. */
+@media (max-width: 699px) and (prefers-reduced-motion: no-preference) {
+  .hero--intro .stage__brand,
+  .hero--intro .stage__headline,
+  .hero--intro .stage__cta { animation-name: hc-settle-rem; }
+  .hero--intro .stage__brand { animation-delay: 0.1s; }
+  .hero--intro .stage__headline { animation-delay: 0.25s; }
+  .hero--intro .stage__cta { animation-delay: 0.45s; }
+  .hero--intro .stage__nav { animation-delay: 0.3s; }
+}
+@keyframes hc-settle-rem {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}

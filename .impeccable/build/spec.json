@@ -1,0 +1,1370 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-06T17:17:27.755Z",
+  "comp": ".impeccable/mocks/decision/model-pick.png",
+  "warnings": [
+    "region wall: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region glass-shelf: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 2560,
+    "height": 1440
+  },
+  "aspect": 1.7778,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#c0bdb9",
+      "coverage": 0.5602
+    },
+    {
+      "hex": "#9b9288",
+      "coverage": 0.245
+    },
+    {
+      "hex": "#e4e1df",
+      "coverage": 0.0941
+    },
+    {
+      "hex": "#d4b496",
+      "coverage": 0.0678
+    },
+    {
+      "hex": "#b7481c",
+      "coverage": 0.0329
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0417,
+      "strength": 0.354
+    },
+    {
+      "y": 0.0694,
+      "strength": 0.3452
+    },
+    {
+      "y": 0.1806,
+      "strength": 0.8795
+    },
+    {
+      "y": 0.2361,
+      "strength": 0.4491
+    },
+    {
+      "y": 0.2639,
+      "strength": 0.4672
+    },
+    {
+      "y": 0.3056,
+      "strength": 0.2501
+    },
+    {
+      "y": 0.6944,
+      "strength": 0.3567
+    },
+    {
+      "y": 0.7917,
+      "strength": 0.2392
+    },
+    {
+      "y": 0.9306,
+      "strength": 0.3063
+    },
+    {
+      "y": 0.9722,
+      "strength": 0.4637
+    }
+  ],
+  "regions": [
+    {
+      "id": "wall",
+      "kind": "plate",
+      "note": "warm light grey plaster store wall lit from above, a lacquered burnt-orange floating shelf spanning the width, five empty white arched recessed niches at eye height with a spotlight in each",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.7986
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 2560,
+        "h": 1150
+      },
+      "aspect": 2.2261,
+      "palette": [
+        {
+          "hex": "#cdc9c6",
+          "coverage": 0.5211
+        },
+        {
+          "hex": "#a39991",
+          "coverage": 0.3132
+        },
+        {
+          "hex": "#d3b496",
+          "coverage": 0.0855
+        },
+        {
+          "hex": "#b8481c",
+          "coverage": 0.0418
+        },
+        {
+          "hex": "#f5e5d2",
+          "coverage": 0.0383
+        }
+      ],
+      "detail": {
+        "energy": 21.3565
+      },
+      "medium": "raster",
+      "plate": "assets/plates/wall.png",
+      "text": null
+    },
+    {
+      "id": "niche-paintings",
+      "kind": "image",
+      "note": "inside of a lit white arched niche holding a gold-framed painting of a woman in a red dress under a street lamp",
+      "grid": null,
+      "box": {
+        "x": 0.05,
+        "y": 0.2931,
+        "w": 0.1602,
+        "h": 0.4194
+      },
+      "px": {
+        "x": 128,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "aspect": 0.6788,
+      "palette": [
+        {
+          "hex": "#9a928b",
+          "coverage": 0.3037
+        },
+        {
+          "hex": "#d0cbc8",
+          "coverage": 0.2936
+        },
+        {
+          "hex": "#242426",
+          "coverage": 0.1499
+        },
+        {
+          "hex": "#dcbb96",
+          "coverage": 0.1315
+        },
+        {
+          "hex": "#f3dec3",
+          "coverage": 0.1213
+        }
+      ],
+      "detail": {
+        "energy": 13.526
+      },
+      "medium": "raster",
+      "plate": "assets/plates/niche-paintings.png",
+      "text": null
+    },
+    {
+      "id": "niche-wall-sculpture",
+      "kind": "image",
+      "note": "inside of a lit white arched niche holding two hexagonal cubist wooden wall faces",
+      "grid": null,
+      "box": {
+        "x": 0.2336,
+        "y": 0.2931,
+        "w": 0.1617,
+        "h": 0.4194
+      },
+      "px": {
+        "x": 598,
+        "y": 422,
+        "w": 414,
+        "h": 604
+      },
+      "aspect": 0.6854,
+      "palette": [
+        {
+          "hex": "#e8dfd2",
+          "coverage": 0.4251
+        },
+        {
+          "hex": "#d9bb97",
+          "coverage": 0.2119
+        },
+        {
+          "hex": "#a89c94",
+          "coverage": 0.1497
+        },
+        {
+          "hex": "#c4bfbb",
+          "coverage": 0.1494
+        },
+        {
+          "hex": "#8d3818",
+          "coverage": 0.0639
+        }
+      ],
+      "detail": {
+        "energy": 8.9474
+      },
+      "medium": "raster",
+      "plate": "assets/plates/niche-wall-sculpture.png",
+      "text": null
+    },
+    {
+      "id": "niche-art-objects",
+      "kind": "image",
+      "note": "inside of a lit white arched niche holding a glossy red sculpted vase",
+      "grid": null,
+      "box": {
+        "x": 0.4188,
+        "y": 0.2931,
+        "w": 0.1617,
+        "h": 0.4194
+      },
+      "px": {
+        "x": 1072,
+        "y": 422,
+        "w": 414,
+        "h": 604
+      },
+      "aspect": 0.6854,
+      "palette": [
+        {
+          "hex": "#dfd5ca",
+          "coverage": 0.3766
+        },
+        {
+          "hex": "#d1ad90",
+          "coverage": 0.3586
+        },
+        {
+          "hex": "#b6aaa6",
+          "coverage": 0.1311
+        },
+        {
+          "hex": "#a81919",
+          "coverage": 0.0859
+        },
+        {
+          "hex": "#801311",
+          "coverage": 0.0478
+        }
+      ],
+      "detail": {
+        "energy": 6.7574
+      },
+      "medium": "raster",
+      "plate": "assets/plates/niche-art-objects.png",
+      "text": null
+    },
+    {
+      "id": "niche-chocolate",
+      "kind": "image",
+      "note": "inside of a lit white arched niche holding a slate gift box with an orange edge filled with chocolates",
+      "grid": null,
+      "box": {
+        "x": 0.6027,
+        "y": 0.2931,
+        "w": 0.1602,
+        "h": 0.4194
+      },
+      "px": {
+        "x": 1543,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "aspect": 0.6788,
+      "palette": [
+        {
+          "hex": "#ddd8d3",
+          "coverage": 0.4293
+        },
+        {
+          "hex": "#ceb49a",
+          "coverage": 0.2723
+        },
+        {
+          "hex": "#615c5e",
+          "coverage": 0.1635
+        },
+        {
+          "hex": "#ad9f99",
+          "coverage": 0.1086
+        },
+        {
+          "hex": "#a6876a",
+          "coverage": 0.0263
+        }
+      ],
+      "detail": {
+        "energy": 7.9324
+      },
+      "medium": "raster",
+      "plate": "assets/plates/niche-chocolate.png",
+      "text": null
+    },
+    {
+      "id": "niche-faith",
+      "kind": "image",
+      "note": "inside of a lit white arched niche holding white baptism figurines, a bust and two cherubs",
+      "grid": null,
+      "box": {
+        "x": 0.7863,
+        "y": 0.2931,
+        "w": 0.1602,
+        "h": 0.4194
+      },
+      "px": {
+        "x": 2013,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "aspect": 0.6788,
+      "palette": [
+        {
+          "hex": "#dcd5d3",
+          "coverage": 0.7396
+        },
+        {
+          "hex": "#c1b2ab",
+          "coverage": 0.2339
+        },
+        {
+          "hex": "#b19f82",
+          "coverage": 0.0179
+        },
+        {
+          "hex": "#e3d2b1",
+          "coverage": 0.0081
+        },
+        {
+          "hex": "#987858",
+          "coverage": 0.0006
+        }
+      ],
+      "detail": {
+        "energy": 6.5248
+      },
+      "medium": "raster",
+      "plate": "assets/plates/niche-faith.png",
+      "text": null
+    },
+    {
+      "id": "glass-shelf",
+      "kind": "plate",
+      "note": "a long glass shelf in front of the grey wall with small objects standing on it, the next section beginning",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0.7986,
+        "w": 1,
+        "h": 0.2014
+      },
+      "px": {
+        "x": 0,
+        "y": 1150,
+        "w": 2560,
+        "h": 290
+      },
+      "aspect": 8.8276,
+      "palette": [
+        {
+          "hex": "#b1b2ae",
+          "coverage": 0.7319
+        },
+        {
+          "hex": "#838175",
+          "coverage": 0.1851
+        },
+        {
+          "hex": "#252622",
+          "coverage": 0.0445
+        },
+        {
+          "hex": "#4f4f48",
+          "coverage": 0.033
+        },
+        {
+          "hex": "#d2d2d8",
+          "coverage": 0.0054
+        }
+      ],
+      "detail": {
+        "energy": 22.5678
+      },
+      "medium": "raster",
+      "plate": "assets/plates/glass-shelf.png",
+      "text": null
+    },
+    {
+      "id": "monogram",
+      "kind": "text",
+      "note": "orange Didone capital H, the HC monogram",
+      "grid": null,
+      "box": {
+        "x": 0.0156,
+        "y": 0.0243,
+        "w": 0.0344,
+        "h": 0.0611
+      },
+      "px": {
+        "x": 40,
+        "y": 35,
+        "w": 88,
+        "h": 88
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#93887b",
+          "coverage": 0.4804
+        },
+        {
+          "hex": "#f75609",
+          "coverage": 0.3277
+        },
+        {
+          "hex": "#d4662f",
+          "coverage": 0.1044
+        },
+        {
+          "hex": "#a38b6b",
+          "coverage": 0.0539
+        },
+        {
+          "hex": "#be7042",
+          "coverage": 0.0337
+        }
+      ],
+      "detail": {
+        "energy": 2.2699
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 3,
+          "capHeightPx": 24.7,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.7084,
+          "advTall": 0.7084,
+          "advX": null,
+          "gap": 0,
+          "xRatio": null,
+          "stemW": 0.4278,
+          "contrast": 2.123,
+          "serif": null,
+          "densTall": 0.9489,
+          "densX": null,
+          "weight": 0.9489
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "note": "HIGH CREATIVITY wordmark in serif capitals, graphite",
+      "grid": null,
+      "box": {
+        "x": 0.0547,
+        "y": 0.0333,
+        "w": 0.1895,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 140,
+        "y": 48,
+        "w": 485,
+        "h": 62
+      },
+      "aspect": 7.8226,
+      "palette": [
+        {
+          "hex": "#a0998b",
+          "coverage": 0.7594
+        },
+        {
+          "hex": "#090909",
+          "coverage": 0.195
+        },
+        {
+          "hex": "#515046",
+          "coverage": 0.0242
+        },
+        {
+          "hex": "#2f2a26",
+          "coverage": 0.0174
+        },
+        {
+          "hex": "#7f7d7d",
+          "coverage": 0.0041
+        }
+      ],
+      "detail": {
+        "energy": 56.3539
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 42,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5833,
+          "advTall": 0.5833,
+          "advX": null,
+          "gap": 0.1429,
+          "xRatio": 0.5281,
+          "stemW": 0.1749,
+          "contrast": 2.6584,
+          "serif": 1.5401,
+          "densTall": 0.4526,
+          "densX": null,
+          "weight": 0.4526
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Inria Serif",
+          "weight": 700,
+          "fontSizePx": 61,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 14,
+            "capHeightPx": 41.4,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6035,
+            "advTall": 0.6035,
+            "advX": null,
+            "gap": 0.1448,
+            "xRatio": 0.5362,
+            "stemW": 0.1766,
+            "contrast": 3.3047,
+            "serif": 1.1154,
+            "densTall": 0.4434,
+            "densX": null,
+            "weight": 0.4434
+          },
+          "stamp": "7154020cb056"
+        }
+      }
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "note": "headline Where creativity takes shape. in a serif, graphite",
+      "grid": null,
+      "box": {
+        "x": 0.3234,
+        "y": 0.025,
+        "w": 0.3539,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 828,
+        "y": 36,
+        "w": 906,
+        "h": 90
+      },
+      "aspect": 10.0667,
+      "palette": [
+        {
+          "hex": "#bdb8af",
+          "coverage": 0.8293
+        },
+        {
+          "hex": "#0a0a0a",
+          "coverage": 0.1296
+        },
+        {
+          "hex": "#8d8984",
+          "coverage": 0.0182
+        },
+        {
+          "hex": "#403d39",
+          "coverage": 0.0143
+        },
+        {
+          "hex": "#5f5e58",
+          "coverage": 0.0086
+        }
+      ],
+      "detail": {
+        "energy": 71.5079
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 24,
+          "capHeightPx": 55,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5726,
+          "advTall": 0.6544,
+          "advX": 0.5817,
+          "gap": 0.0545,
+          "xRatio": 0.6797,
+          "stemW": 0.1305,
+          "contrast": 1.9858,
+          "serif": 1.5902,
+          "densTall": 0.403,
+          "densX": 0.4195,
+          "weight": 0.403
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Libre Caslon Text",
+          "weight": 400,
+          "fontSizePx": 68,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 24,
+            "capHeightPx": 54.8,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.5658,
+            "advTall": 0.6754,
+            "advX": 0.5658,
+            "gap": 0.0913,
+            "xRatio": 0.6353,
+            "stemW": 0.1188,
+            "contrast": 2.0251,
+            "serif": 1.0669,
+            "densTall": 0.3376,
+            "densX": 0.392,
+            "weight": 0.3376
+          },
+          "stamp": "e4bf9d80379a"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "kind": "control",
+      "note": "pill outline button Explore the collections",
+      "grid": null,
+      "box": {
+        "x": 0.4063,
+        "y": 0.0958,
+        "w": 0.1875,
+        "h": 0.0583
+      },
+      "px": {
+        "x": 1040,
+        "y": 138,
+        "w": 480,
+        "h": 84
+      },
+      "aspect": 5.7143,
+      "palette": [
+        {
+          "hex": "#c6c0b7",
+          "coverage": 0.8345
+        },
+        {
+          "hex": "#6e6b68",
+          "coverage": 0.0741
+        },
+        {
+          "hex": "#0c0b0b",
+          "coverage": 0.0512
+        },
+        {
+          "hex": "#9a9893",
+          "coverage": 0.0218
+        },
+        {
+          "hex": "#3a3733",
+          "coverage": 0.0184
+        }
+      ],
+      "detail": {
+        "energy": 46.6885
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 18,
+          "capHeightPx": 50.1,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.3392,
+          "advTall": 0.3592,
+          "advX": null,
+          "gap": 0.0798,
+          "xRatio": null,
+          "stemW": 0.07,
+          "contrast": 1.4449,
+          "serif": 1.112,
+          "densTall": 0.2176,
+          "densX": null,
+          "weight": 0.2176
+        },
+        "widthClass": "compressed",
+        "weightClass": "light"
+      }
+    },
+    {
+      "id": "nav-collections",
+      "kind": "control",
+      "note": "nav link Collections",
+      "grid": null,
+      "box": {
+        "x": 0.7508,
+        "y": 0.0306,
+        "w": 0.0852,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 1922,
+        "y": 44,
+        "w": 218,
+        "h": 62
+      },
+      "aspect": 3.5161,
+      "palette": [
+        {
+          "hex": "#c7c4bd",
+          "coverage": 0.8638
+        },
+        {
+          "hex": "#0c0c0c",
+          "coverage": 0.1022
+        },
+        {
+          "hex": "#71716f",
+          "coverage": 0.0183
+        },
+        {
+          "hex": "#3d3b39",
+          "coverage": 0.0118
+        },
+        {
+          "hex": "#98938b",
+          "coverage": 0.0039
+        }
+      ],
+      "detail": {
+        "energy": 34.173
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 30.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5545,
+          "advTall": 0.1305,
+          "advX": 0.6034,
+          "gap": 0.0978,
+          "xRatio": 0.7175,
+          "stemW": 0.1174,
+          "contrast": 0.9988,
+          "serif": null,
+          "densTall": 0.709,
+          "densX": 0.4279,
+          "weight": 0.709
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "nav-visit",
+      "kind": "control",
+      "note": "nav link Visit",
+      "grid": null,
+      "box": {
+        "x": 0.85,
+        "y": 0.0306,
+        "w": 0.0375,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 2176,
+        "y": 44,
+        "w": 96,
+        "h": 62
+      },
+      "aspect": 1.5484,
+      "palette": [
+        {
+          "hex": "#c6c2be",
+          "coverage": 0.8657
+        },
+        {
+          "hex": "#0a0a0a",
+          "coverage": 0.0866
+        },
+        {
+          "hex": "#8e8d8a",
+          "coverage": 0.0209
+        },
+        {
+          "hex": "#323030",
+          "coverage": 0.0149
+        },
+        {
+          "hex": "#605c5a",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 14.763
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 4,
+          "capHeightPx": 30.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.4726,
+          "advTall": 0.3911,
+          "advX": 0.554,
+          "gap": 0.2281,
+          "xRatio": 0.7284,
+          "stemW": 0.1111,
+          "contrast": 0.9036,
+          "serif": null,
+          "densTall": 0.3738,
+          "densX": 0.4457,
+          "weight": 0.3738
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "nav-whatsapp",
+      "kind": "control",
+      "note": "nav link WhatsApp",
+      "grid": null,
+      "box": {
+        "x": 0.9023,
+        "y": 0.0306,
+        "w": 0.0797,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 2310,
+        "y": 44,
+        "w": 204,
+        "h": 62
+      },
+      "aspect": 3.2903,
+      "palette": [
+        {
+          "hex": "#b6b2ad",
+          "coverage": 0.8312
+        },
+        {
+          "hex": "#0b0a0a",
+          "coverage": 0.1111
+        },
+        {
+          "hex": "#757371",
+          "coverage": 0.0288
+        },
+        {
+          "hex": "#363632",
+          "coverage": 0.0218
+        },
+        {
+          "hex": "#d8d8cd",
+          "coverage": 0.007
+        }
+      ],
+      "detail": {
+        "energy": 31.6968
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 30.9,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.518,
+          "advTall": 0.4857,
+          "advX": 0.518,
+          "gap": 0.0971,
+          "xRatio": 0.7255,
+          "stemW": 0.1184,
+          "contrast": 0.9885,
+          "serif": null,
+          "densTall": 0.3821,
+          "densX": 0.4931,
+          "weight": 0.3821
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "label-paintings",
+      "kind": "text",
+      "note": "collection label Paintings",
+      "grid": null,
+      "box": {
+        "x": 0.0984,
+        "y": 0.7139,
+        "w": 0.0609,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 252,
+        "y": 1028,
+        "w": 156,
+        "h": 62
+      },
+      "aspect": 2.5161,
+      "palette": [
+        {
+          "hex": "#b7b3a7",
+          "coverage": 0.7974
+        },
+        {
+          "hex": "#3f311f",
+          "coverage": 0.0834
+        },
+        {
+          "hex": "#988e79",
+          "coverage": 0.0697
+        },
+        {
+          "hex": "#645b48",
+          "coverage": 0.0403
+        },
+        {
+          "hex": "#22220e",
+          "coverage": 0.0092
+        }
+      ],
+      "detail": {
+        "energy": 18.4533
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 28.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.4959,
+          "advTall": 0.3896,
+          "advX": 0.4959,
+          "gap": 0.1063,
+          "xRatio": 0.7257,
+          "stemW": 0.125,
+          "contrast": 1.0753,
+          "serif": 0.8357,
+          "densTall": 0.4253,
+          "densX": 0.5057,
+          "weight": 0.4253
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "label-wall-sculpture",
+      "kind": "text",
+      "note": "collection label Wall sculpture",
+      "grid": null,
+      "box": {
+        "x": 0.2695,
+        "y": 0.7139,
+        "w": 0.0898,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 690,
+        "y": 1028,
+        "w": 230,
+        "h": 62
+      },
+      "aspect": 3.7097,
+      "palette": [
+        {
+          "hex": "#c4bfb6",
+          "coverage": 0.8231
+        },
+        {
+          "hex": "#3a2d19",
+          "coverage": 0.0648
+        },
+        {
+          "hex": "#958774",
+          "coverage": 0.0498
+        },
+        {
+          "hex": "#635845",
+          "coverage": 0.0486
+        },
+        {
+          "hex": "#c1b696",
+          "coverage": 0.0137
+        }
+      ],
+      "detail": {
+        "energy": 26.9901
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 29.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5163,
+          "advTall": 0.1377,
+          "advX": 0.5163,
+          "gap": 0.1033,
+          "xRatio": 0.7063,
+          "stemW": 0.1171,
+          "contrast": 0.9609,
+          "serif": 0.8129,
+          "densTall": 0.7852,
+          "densX": 0.4634,
+          "weight": 0.7852
+        },
+        "widthClass": "condensed",
+        "weightClass": "black",
+        "chosen": {
+          "family": "Barlow Semi Condensed",
+          "weight": 400,
+          "fontSizePx": 42,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 11,
+            "capHeightPx": 29.5,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.4915,
+            "advTall": 0.3729,
+            "advX": 0.5085,
+            "gap": 0.1356,
+            "xRatio": 0.7119,
+            "stemW": 0.1031,
+            "contrast": 1.0122,
+            "serif": 0.9892,
+            "densTall": 0.3988,
+            "densX": 0.4635,
+            "weight": 0.3988
+          },
+          "stamp": "18d916c3d2f3"
+        }
+      }
+    },
+    {
+      "id": "label-art-objects",
+      "kind": "text",
+      "note": "collection label Art objects",
+      "grid": null,
+      "box": {
+        "x": 0.4629,
+        "y": 0.7139,
+        "w": 0.0727,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 1185,
+        "y": 1028,
+        "w": 186,
+        "h": 62
+      },
+      "aspect": 3,
+      "palette": [
+        {
+          "hex": "#cccac6",
+          "coverage": 0.8202
+        },
+        {
+          "hex": "#45371e",
+          "coverage": 0.0669
+        },
+        {
+          "hex": "#b7ad98",
+          "coverage": 0.0451
+        },
+        {
+          "hex": "#736450",
+          "coverage": 0.0374
+        },
+        {
+          "hex": "#908871",
+          "coverage": 0.0304
+        }
+      ],
+      "detail": {
+        "energy": 21.9518
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 30.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5324,
+          "advTall": 0.6988,
+          "advX": 0.5324,
+          "gap": 0.0998,
+          "xRatio": 0.6854,
+          "stemW": 0.1206,
+          "contrast": 1.0178,
+          "serif": 1.0166,
+          "densTall": 0.3983,
+          "densX": 0.5006,
+          "weight": 0.3983
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "label-chocolate",
+      "kind": "text",
+      "note": "collection label Chocolate",
+      "grid": null,
+      "box": {
+        "x": 0.6504,
+        "y": 0.7139,
+        "w": 0.068,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 1665,
+        "y": 1028,
+        "w": 174,
+        "h": 62
+      },
+      "aspect": 2.8065,
+      "palette": [
+        {
+          "hex": "#d8d7d5",
+          "coverage": 0.8198
+        },
+        {
+          "hex": "#413620",
+          "coverage": 0.0612
+        },
+        {
+          "hex": "#b4a99c",
+          "coverage": 0.0553
+        },
+        {
+          "hex": "#8b806d",
+          "coverage": 0.0444
+        },
+        {
+          "hex": "#635e46",
+          "coverage": 0.0193
+        }
+      ],
+      "detail": {
+        "energy": 22.2099
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 29.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5142,
+          "advTall": 0.4457,
+          "advX": 0.5485,
+          "gap": 0.1028,
+          "xRatio": 0.7055,
+          "stemW": 0.1227,
+          "contrast": 0.9984,
+          "serif": 0.9189,
+          "densTall": 0.3944,
+          "densX": 0.5024,
+          "weight": 0.3944
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "label-faith",
+      "kind": "text",
+      "note": "collection label Faith & keepsakes",
+      "grid": null,
+      "box": {
+        "x": 0.8105,
+        "y": 0.7139,
+        "w": 0.1141,
+        "h": 0.0431
+      },
+      "px": {
+        "x": 2075,
+        "y": 1028,
+        "w": 292,
+        "h": 62
+      },
+      "aspect": 4.7097,
+      "palette": [
+        {
+          "hex": "#dbd9de",
+          "coverage": 0.8397
+        },
+        {
+          "hex": "#3a3426",
+          "coverage": 0.0549
+        },
+        {
+          "hex": "#a6a096",
+          "coverage": 0.0495
+        },
+        {
+          "hex": "#706b60",
+          "coverage": 0.0312
+        },
+        {
+          "hex": "#281d18",
+          "coverage": 0.0247
+        }
+      ],
+      "detail": {
+        "energy": 41.8591
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 29.3,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5128,
+          "advTall": 0.5128,
+          "advX": 0.5128,
+          "gap": 0.0684,
+          "xRatio": 0.7046,
+          "stemW": 0.1273,
+          "contrast": 1.0617,
+          "serif": 0.9395,
+          "densTall": 0.4069,
+          "densX": 0.5107,
+          "weight": 0.4069
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    }
+  ],
+  "compSha256": "739c8453115236c54abad631a6d9723648f06aabf54f4b7b5d03562f187097e3",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "0a94df953310125962f4aa6ee2b81ebb9985d8868f91a990a61d1c0f91e2e2d5"
+  }
+}

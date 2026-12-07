@@ -1,0 +1,28 @@
+import SiteHeader from '../components/SiteHeader.jsx'
+import SiteFooter from '../components/SiteFooter.jsx'
+import { storeWall, whatsappLink, MAPS_URL, INSTAGRAM_URL, STORE_PLACE } from '../data/collections.js'
+
+export default function Visit() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="page">
+        <section className="visit">
+          <img className="visit__photo" src={storeWall} alt="Inside the High Creativity store: white niches and glass shelves of sculpture and keepsakes under an orange shelf" />
+          <div className="visit__body">
+            <h1>Visit the store</h1>
+            <p className="lede">High Creativity, {STORE_PLACE}.</p>
+            <p>Paintings, wall sculpture, art objects, chocolate in our own boxes and faith keepsakes, all on one wall. Ask us before you come if you are looking for a particular piece, and we will keep it ready.</p>
+            {/* TODO(owner): street address and opening hours, once confirmed. */}
+            <div className="visit__actions">
+              <a className="pill pill--solid" href={MAPS_URL} target="_blank" rel="noreferrer">Get directions</a>
+              <a className="pill" href={whatsappLink('Hello High Creativity, I would like to visit the store. When are you open?')} target="_blank" rel="noreferrer">Ask when we're open</a>
+            </div>
+            <p className="visit__ig">New pieces arrive on <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a> first.</p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

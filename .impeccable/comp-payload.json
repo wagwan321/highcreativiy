@@ -1,0 +1,79 @@
+{
+  "title": "Choose the homepage layout for The Niche Wall",
+  "question": "Same world, three ways to open the page. Pick the one to build; say what to carry over from the others.",
+  "options": [
+    {
+      "id": "row",
+      "kind": "pick",
+      "label": "The Row",
+      "kicker": "OPTION ONE",
+      "lineage": "the comp you picked: the store wall seen straight on",
+      "thesis": "Five equal niches in a row under the orange shelf; every collection visible at once, one tap each.",
+      "palette": [
+        "#f3f1ed",
+        "#e2611f",
+        "#4a4845",
+        "#c9c3b8"
+      ],
+      "materials": [
+        "painted plaster",
+        "lacquered orange shelving",
+        "glass shelves",
+        "spot light"
+      ],
+      "viewport": "Headline and button above, the orange shelf full width, five niches at eye height, a glass shelf of pieces at the bottom edge.",
+      "risk": "The calmest and most legible; the least surprising.",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "wall-walk",
+      "kind": "grounded",
+      "label": "The Wall Walk",
+      "kicker": "OPTION TWO",
+      "lineage": "the same wall, seen at an angle as you walk along it",
+      "thesis": "The wall recedes in perspective; the nearest niche is the collection in focus and scrolling walks you down the wall.",
+      "palette": [
+        "#f3f1ed",
+        "#e2611f",
+        "#4a4845",
+        "#c9c3b8"
+      ],
+      "materials": [
+        "painted plaster",
+        "lacquered orange shelving",
+        "spot light"
+      ],
+      "viewport": "Niches recede from the left foreground; headline, line and button on the open wall at right; a counter shows which collection is in front.",
+      "risk": "Most cinematic; on phones the perspective must be redrawn as a straight walk.",
+      "comp": ".impeccable/mocks/wall-walk.png"
+    },
+    {
+      "id": "one-niche",
+      "kind": "grounded",
+      "label": "The One Niche",
+      "kicker": "OPTION THREE",
+      "lineage": "one large niche holding the whole store as a still life",
+      "thesis": "A single grand niche holds a piece from every collection; the collection names sit on the orange shelf above as the navigation.",
+      "palette": [
+        "#f3f1ed",
+        "#e2611f",
+        "#4a4845",
+        "#c9c3b8"
+      ],
+      "materials": [
+        "painted plaster",
+        "lacquered orange shelving",
+        "glass shelves",
+        "spot light"
+      ],
+      "viewport": "Orange shelf with five plaques across the top, one big lit niche in the centre, headline and button under it.",
+      "risk": "Most still and gallery-like; collections are one step less visible.",
+      "comp": ".impeccable/mocks/one-niche.png"
+    }
+  ],
+  "buildPath": {
+    "value": "comp",
+    "toggle": false
+  },
+  "steer": true
+}

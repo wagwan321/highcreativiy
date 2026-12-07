@@ -1,0 +1,215 @@
+{
+  "regions": [
+    {
+      "id": "wall",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2560,
+        "h": 1150
+      },
+      "bleed": true,
+      "note": "warm light grey plaster store wall lit from above, a lacquered burnt-orange floating shelf spanning the width, five empty white arched recessed niches at eye height with a spotlight in each"
+    },
+    {
+      "id": "niche-paintings",
+      "kind": "image",
+      "pixelBox": {
+        "x": 128,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "note": "inside of a lit white arched niche holding a gold-framed painting of a woman in a red dress under a street lamp"
+    },
+    {
+      "id": "niche-wall-sculpture",
+      "kind": "image",
+      "pixelBox": {
+        "x": 598,
+        "y": 422,
+        "w": 414,
+        "h": 604
+      },
+      "note": "inside of a lit white arched niche holding two hexagonal cubist wooden wall faces"
+    },
+    {
+      "id": "niche-art-objects",
+      "kind": "image",
+      "pixelBox": {
+        "x": 1072,
+        "y": 422,
+        "w": 414,
+        "h": 604
+      },
+      "note": "inside of a lit white arched niche holding a glossy red sculpted vase"
+    },
+    {
+      "id": "niche-chocolate",
+      "kind": "image",
+      "pixelBox": {
+        "x": 1543,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "note": "inside of a lit white arched niche holding a slate gift box with an orange edge filled with chocolates"
+    },
+    {
+      "id": "niche-faith",
+      "kind": "image",
+      "pixelBox": {
+        "x": 2013,
+        "y": 422,
+        "w": 410,
+        "h": 604
+      },
+      "note": "inside of a lit white arched niche holding white baptism figurines, a bust and two cherubs"
+    },
+    {
+      "id": "glass-shelf",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 0,
+        "y": 1150,
+        "w": 2560,
+        "h": 290
+      },
+      "bleed": true,
+      "note": "a long glass shelf in front of the grey wall with small objects standing on it, the next section beginning"
+    },
+    {
+      "id": "monogram",
+      "kind": "text",
+      "pixelBox": {
+        "x": 40,
+        "y": 35,
+        "w": 88,
+        "h": 88
+      },
+      "note": "orange Didone capital H, the HC monogram"
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 48,
+        "w": 485,
+        "h": 62
+      },
+      "note": "HIGH CREATIVITY wordmark in serif capitals, graphite"
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "pixelBox": {
+        "x": 828,
+        "y": 36,
+        "w": 906,
+        "h": 90
+      },
+      "note": "headline Where creativity takes shape. in a serif, graphite"
+    },
+    {
+      "id": "cta",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1040,
+        "y": 138,
+        "w": 480,
+        "h": 84
+      },
+      "note": "pill outline button Explore the collections"
+    },
+    {
+      "id": "nav-collections",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1922,
+        "y": 44,
+        "w": 218,
+        "h": 62
+      },
+      "note": "nav link Collections"
+    },
+    {
+      "id": "nav-visit",
+      "kind": "control",
+      "pixelBox": {
+        "x": 2176,
+        "y": 44,
+        "w": 96,
+        "h": 62
+      },
+      "note": "nav link Visit"
+    },
+    {
+      "id": "nav-whatsapp",
+      "kind": "control",
+      "pixelBox": {
+        "x": 2310,
+        "y": 44,
+        "w": 204,
+        "h": 62
+      },
+      "note": "nav link WhatsApp"
+    },
+    {
+      "id": "label-paintings",
+      "kind": "text",
+      "pixelBox": {
+        "x": 252,
+        "y": 1028,
+        "w": 156,
+        "h": 62
+      },
+      "note": "collection label Paintings"
+    },
+    {
+      "id": "label-wall-sculpture",
+      "kind": "text",
+      "pixelBox": {
+        "x": 690,
+        "y": 1028,
+        "w": 230,
+        "h": 62
+      },
+      "note": "collection label Wall sculpture"
+    },
+    {
+      "id": "label-art-objects",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1185,
+        "y": 1028,
+        "w": 186,
+        "h": 62
+      },
+      "note": "collection label Art objects"
+    },
+    {
+      "id": "label-chocolate",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1665,
+        "y": 1028,
+        "w": 174,
+        "h": 62
+      },
+      "note": "collection label Chocolate"
+    },
+    {
+      "id": "label-faith",
+      "kind": "text",
+      "pixelBox": {
+        "x": 2075,
+        "y": 1028,
+        "w": 292,
+        "h": 62
+      },
+      "note": "collection label Faith & keepsakes"
+    }
+  ]
+}

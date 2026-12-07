@@ -1,0 +1,60 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+React + Vite, multi-page with React Router (same stack as the sibling First Nutrition project). Deploy target: Vercel (not yet confirmed).
+
+## Users
+
+People in Lebanon looking for a gift or a statement piece: someone preparing a baptism or communion, a celebration that needs a chocolate arrangement, or a home or office that needs art. They usually arrive from Instagram (@highcreativity.lb) on a phone, browse what the store carries, and decide whether to ask about a piece or visit the store in Dbayeh.
+
+## Product Purpose
+
+A showcase of everything High Creativity carries, grouped into collections. Success is a visitor finding a piece they want and asking about it on WhatsApp, or coming to the store. There is no online checkout and no prices on the site.
+
+## Positioning
+
+One store in Dbayeh that combines art, art objects, chocolate in its own branded boxes, and faith keepsakes under one house identity ("Where creativity takes shape"). The brand's own pillars, as posted: art objects, chocolate, architectural design.
+
+## Operating Context
+
+- Discovery happens on Instagram; the site is linked from the bio.
+- Inquiries go to WhatsApp with the piece name prefilled.
+- The physical store is in Dbayeh, Lebanon (Google Maps: https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6).
+- The studio also takes on architectural and interior design projects.
+
+## Capabilities and Constraints
+
+- Pages: home (intro, then collections immediately after), one page per collection, one page per piece, visit/contact.
+- Collections: Paintings, Wall sculpture, Art objects, Chocolate, Faith & keepsakes.
+- Every piece has an "Ask about this piece" WhatsApp action.
+- English only.
+- Open decisions (TODO owner): the WhatsApp business number, opening hours, exact address line, real piece names, sizes and materials. Do not invent them; leave clearly marked placeholders.
+- A home intro film will be produced in Higgsfield later; the home intro must accept a video when it exists.
+- Image generation: Higgsfield web app, Seedream 4.5 in Unlimited mode (the API account has no credits).
+
+## Brand Commitments
+
+- Name: High Creativity. Monogram: "HC" in a high-contrast Didone serif, H in orange, C in white/cream, on a warm charcoal card. Wordmark: HIGH CREATIVITY in widely spaced serif capitals.
+- House colours as used on their packaging and posts: burnt orange, charcoal, slate blue-grey (gift box lid with an orange edge stripe), cream. They post explicitly about why orange is their colour.
+- Packaging: slate rigid boxes with an orange edge and the HC monogram; long orange sleeve boxes.
+- Voice from their captions: warm, short, confident ("Where creativity takes shape.", "A symbol of faith, a memory to keep.", "Ordinary was never the idea.").
+
+## Evidence on Hand
+
+- Instagram post images and reel frames in assets/img (paintings, wall faces, calligraphy relief, vase, sculpture, tic-tac-toe set, chocolate domes, gift boxes, baptism plaques, figurines, candles, store interior). Originals in assets/ig.
+- No testimonials, prices, press or customer counts exist. Do not fabricate any.
+- Custom family line-art portraits appear in a reel but show real customers' likenesses; do not use those frames.
+
+## Product Principles
+
+1. The pieces lead; the interface frames them like a gallery, never a marketplace.
+2. Every collection is one tap from the home intro.
+3. Asking about a piece is always one tap away, with the piece already named.
+4. Only real store facts; anything unknown stays a visible placeholder for the owner.

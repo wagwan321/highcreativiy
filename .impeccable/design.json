@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T10:01:44.674843+00:00",
+  "title": "Design System: High Creativity",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Gallery Ground",
+        "canonical": "#d9d8d4",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242423",
+          "#434240",
+          "#646360",
+          "#878683",
+          "#ababa8",
+          "#cececc",
+          "#efeeed"
+        ]
+      },
+      "ground-deep": {
+        "role": "neutral",
+        "displayName": "Shadowed Ground",
+        "canonical": "#cdcbc6",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252422",
+          "#43423f",
+          "#65635f",
+          "#888682",
+          "#acaba7",
+          "#cececb",
+          "#efeeed"
+        ]
+      },
+      "ground-lit": {
+        "role": "neutral",
+        "displayName": "Lit Ground",
+        "canonical": "#e6e5e2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#434241",
+          "#646361",
+          "#878684",
+          "#ababa9",
+          "#cececc",
+          "#efeeed"
+        ]
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Store Wall",
+        "canonical": "#c9c5bf",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#44423f",
+          "#66635e",
+          "#898681",
+          "#adaaa6",
+          "#cfcdcb",
+          "#efeeec"
+        ]
+      },
+      "wall-deep": {
+        "role": "neutral",
+        "displayName": "Stone Shadow",
+        "canonical": "#9b9288",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272320",
+          "#47413b",
+          "#696259",
+          "#8c857c",
+          "#b0aaa3",
+          "#d1cdc8",
+          "#f1eeeb"
+        ]
+      },
+      "plaster": {
+        "role": "neutral",
+        "displayName": "Chalk Plaster",
+        "canonical": "#f3f1ed",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252423",
+          "#434240",
+          "#656360",
+          "#878683",
+          "#acaba8",
+          "#cecdcc",
+          "#efeeed"
+        ]
+      },
+      "mat-white": {
+        "role": "neutral",
+        "displayName": "Mount White",
+        "canonical": "#f6f4f0",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252423",
+          "#434240",
+          "#656360",
+          "#878683",
+          "#acaba8",
+          "#cecdcc",
+          "#efeeed"
+        ]
+      },
+      "shelf": {
+        "role": "primary",
+        "displayName": "Lacquer Shelf Orange",
+        "canonical": "#e2611f",
+        "tonalRamp": [
+          "#1b0400",
+          "#431100",
+          "#742400",
+          "#a93900",
+          "#d0612e",
+          "#e8926e",
+          "#fcbda4",
+          "#ffe5d5"
+        ]
+      },
+      "shelf-deep": {
+        "role": "primary",
+        "displayName": "Kiln Orange, deep",
+        "canonical": "#b7481c",
+        "tonalRamp": [
+          "#190501",
+          "#401405",
+          "#6f290e",
+          "#a24019",
+          "#c86643",
+          "#e2957a",
+          "#f7bfac",
+          "#ffe6da"
+        ]
+      },
+      "monogram-orange": {
+        "role": "primary",
+        "displayName": "Monogram Orange",
+        "canonical": "#ef5a14",
+        "tonalRamp": [
+          "#1c0200",
+          "#460c00",
+          "#791c00",
+          "#b12d00",
+          "#d85925",
+          "#ef8d6a",
+          "#ffbba1",
+          "#ffe3d4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#171513",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252423",
+          "#444240",
+          "#656360",
+          "#888683",
+          "#acaaa9",
+          "#cfcdcc",
+          "#efeeed"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "#4a4845",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252423",
+          "#434240",
+          "#656360",
+          "#888683",
+          "#acaaa8",
+          "#cfcdcc",
+          "#efeeed"
+        ]
+      },
+      "plaque": {
+        "role": "neutral",
+        "displayName": "Plaque Brown",
+        "canonical": "#3a2f22",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28231d",
+          "#494138",
+          "#6c6154",
+          "#8f8477",
+          "#b2a99f",
+          "#d3cdc5",
+          "#f2eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on collection, visit and 404 pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Bay titles in the wall walk and the piece page title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Piece names on the collection grid."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one-line collection or page statement."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 40-42ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, shelf piece names, plaques."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header and hero navigation links only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "HIGH CREATIVITY wordmark only."
+      },
+      "monogram": {
+        "displayName": "Monogram",
+        "purpose": "The orange monogram letter in headers and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mount-on-ledge",
+        "value": "0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 22px -14px rgba(40,32,24,0.45), 0 3px 6px -2px rgba(40,32,24,0.18)",
+        "purpose": "Mounted pieces on the walk shelf."
+      },
+      {
+        "name": "mount-on-ledge-hover",
+        "value": "0 1px 0 rgba(255,255,255,0.9) inset, 0 22px 26px -14px rgba(40,32,24,0.45), 0 3px 6px -2px rgba(40,32,24,0.18)",
+        "purpose": "Shelf mount lifted 6px on hover."
+      },
+      {
+        "name": "mount-grid",
+        "value": "0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 28px -18px rgba(40,32,24,0.5), 0 3px 8px -3px rgba(40,32,24,0.2)",
+        "purpose": "Piece mounts on the collection grid."
+      },
+      {
+        "name": "mount-feature",
+        "value": "0 1px 0 rgba(255,255,255,0.9) inset, 0 30px 40px -24px rgba(40,32,24,0.55), 0 4px 10px -4px rgba(40,32,24,0.2)",
+        "purpose": "The single large mount on a piece page."
+      },
+      {
+        "name": "sill-drop",
+        "value": "0 10px 14px -10px rgba(40,35,30,0.35)",
+        "purpose": "Plaster sills under niches and the phone hero ledge."
+      },
+      {
+        "name": "glass-ledge-drop",
+        "value": "0 16px 18px -14px rgba(40,36,30,0.4)",
+        "purpose": "Floating glass shelf under each piece card."
+      },
+      {
+        "name": "header-glass",
+        "value": "backdrop-filter: blur(10px) saturate(1.2) over rgba(217,216,212,0.88)",
+        "purpose": "Sticky inner-page header only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing in the system."
+      },
+      {
+        "name": "control",
+        "value": "0.35s",
+        "purpose": "Pill fills and colour changes."
+      },
+      {
+        "name": "plaque",
+        "value": "0.5s",
+        "purpose": "Walk plaque underline; leaving bays fading back."
+      },
+      {
+        "name": "object",
+        "value": "0.6s",
+        "purpose": "Mount lift, niche brighten."
+      },
+      {
+        "name": "light",
+        "value": "0.9s",
+        "purpose": "Niche lighting up and words settling in the walk."
+      },
+      {
+        "name": "stagger",
+        "value": "calc(0.22s + var(--i) * 0.09s)",
+        "purpose": "Pieces standing up on the ledge one after another."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms all",
+        "purpose": "Reduced motion collapses all transitions; the walk stacks."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header-compact",
+        "value": "519px"
+      },
+      {
+        "name": "hero-strip",
+        "value": "699px"
+      },
+      {
+        "name": "two-column-and-walk",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pill",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Outlined capsule action; fills with ink on hover.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Explore the collections</a>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0.55em 1.5em;border:1.5px solid var(--ink-soft,#4a4845);border-radius:999px;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:1.125rem;font-weight:500;line-height:1.2;color:var(--ink,#171513);text-decoration:none;background:transparent;transition:background-color .35s cubic-bezier(.16,1,.3,1),color .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1)}.ds-pill:hover{background:var(--ink,#171513);border-color:var(--ink,#171513);color:var(--plaster,#f3f1ed)}.ds-pill:focus-visible{outline:2px solid var(--shelf,#e2611f);outline-offset:4px}"
+    },
+    {
+      "name": "Solid Pill",
+      "kind": "button",
+      "refersTo": "pill-solid",
+      "description": "Ink capsule for the primary ask (WhatsApp); hover goes to deep kiln orange.",
+      "html": "<a class=\"ds-pill-solid\" href=\"#\">Ask on WhatsApp</a>",
+      "css": ".ds-pill-solid{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0.6em 1.8em;border:1.5px solid var(--ink,#171513);border-radius:999px;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:1.25rem;font-weight:500;line-height:1.2;color:var(--plaster,#f3f1ed);background:var(--ink,#171513);text-decoration:none;transition:background-color .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1)}.ds-pill-solid:hover{background:var(--shelf-deep,#b7481c);border-color:var(--shelf-deep,#b7481c)}.ds-pill-solid:focus-visible{outline:2px solid var(--shelf,#e2611f);outline-offset:4px}"
+    },
+    {
+      "name": "Inner Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky translucent ground header with monogram, wordmark and three links.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mono\">H</span><span class=\"ds-word\">HIGH CREATIVITY</span></a><nav class=\"ds-nav\"><a href=\"#\">Collections</a><a href=\"#\" class=\"active\">Visit</a><a href=\"#\">WhatsApp</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 2rem;background:rgba(217,216,212,.88);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid rgba(74,72,69,.14);color:#171513}.ds-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit}.ds-mono{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#ef5a14}.ds-word{font-family:'Inria Serif',Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;line-height:1;white-space:nowrap}.ds-nav{display:flex;gap:2rem;font-family:'Roboto','Helvetica Neue',sans-serif;font-size:1.0625rem}.ds-nav a{color:#171513;text-decoration:none;padding:.4rem 0;text-underline-offset:.22em;text-decoration-thickness:1px}.ds-nav a:hover,.ds-nav a.active{text-decoration:underline}.ds-nav a:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
+    },
+    {
+      "name": "Walk Plaques",
+      "kind": "chip",
+      "refersTo": "walk-plaque",
+      "description": "Collection names as plaques; the active one is underlined in shelf orange.",
+      "html": "<div class=\"ds-plaques\"><button class=\"ds-plaque\">Paintings</button><button class=\"ds-plaque\" aria-current=\"true\">Wall sculpture</button><button class=\"ds-plaque\">Chocolate</button></div>",
+      "css": ".ds-plaques{display:flex;gap:2rem;justify-content:center}.ds-plaque{appearance:none;border:0;background:none;padding:.5rem .25rem;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:1.125rem;color:#3a2f22;cursor:pointer;border-bottom:2px solid transparent;transition:border-color .5s cubic-bezier(.16,1,.3,1),color .5s cubic-bezier(.16,1,.3,1)}.ds-plaque:hover{border-bottom-color:rgba(58,47,34,.35)}.ds-plaque[aria-current=true]{border-bottom-color:#e2611f;color:#171513}.ds-plaque:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
+    },
+    {
+      "name": "Piece Card on Glass Ledge",
+      "kind": "card",
+      "refersTo": "piece-mat",
+      "description": "A piece on a mount-white mat, standing on a floating glass shelf, with name and Ask link.",
+      "html": "<div class=\"ds-piece\"><a class=\"ds-piece__link\" href=\"#\"><span class=\"ds-piece__stand\"><span class=\"ds-piece__mat\"><span class=\"ds-piece__img\"></span></span></span><span class=\"ds-piece__name\">Calligraphy relief</span></a><p class=\"ds-piece__note\">Plaster and gold leaf</p><a class=\"ds-piece__ask\" href=\"#\">Ask about this piece</a></div>",
+      "css": ".ds-piece{display:grid;gap:.3rem;width:260px;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:1.125rem;color:#171513;background:#d9d8d4;padding:24px}.ds-piece__link{display:grid;gap:.8rem;color:inherit;text-decoration:none;isolation:isolate}.ds-piece__stand{position:relative;display:block;padding-bottom:20px}.ds-piece__stand::after{content:'';position:absolute;left:-2%;right:-2%;bottom:0;height:22px;background:linear-gradient(to bottom,rgba(255,255,255,.75),rgba(214,228,226,.5)) 0 0/100% 15px no-repeat,linear-gradient(to bottom,#fff 0 1px,rgba(150,182,178,.85) 1px,rgba(118,150,146,.7)) 0 15px/100% 6px no-repeat;box-shadow:0 16px 18px -14px rgba(40,36,30,.4);z-index:-1}.ds-piece__mat{position:relative;display:block;aspect-ratio:4/5;padding:14px;background:#f6f4f0;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 28px -18px rgba(40,32,24,.5),0 3px 8px -3px rgba(40,32,24,.2);transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-piece__img{display:block;width:100%;height:100%;background:linear-gradient(160deg,#b9aa98,#6e6152)}.ds-piece__link:hover .ds-piece__mat{transform:translateY(-6px)}.ds-piece__name{font-family:'Libre Caslon Text',Georgia,serif;font-size:1.6rem;line-height:1.15}.ds-piece__link:hover .ds-piece__name{text-decoration:underline;text-decoration-thickness:1px}.ds-piece__note{margin:0;color:#4a4845}.ds-piece__ask{justify-self:start;margin-top:.4rem;color:#171513;font-weight:500;text-decoration-color:#e2611f;text-decoration-thickness:2px;text-underline-offset:.22em}.ds-piece__ask:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
+    },
+    {
+      "name": "Niche on a Sill",
+      "kind": "custom",
+      "refersTo": "niche-seat",
+      "description": "An arch-clipped niche plate seated on a plaster sill; the recurring collection silhouette.",
+      "html": "<a class=\"ds-niche\" href=\"#\"><span class=\"ds-niche__seat\"><span class=\"ds-niche__arch\"></span></span><span class=\"ds-niche__label\">Art objects</span></a>",
+      "css": ".ds-niche{display:grid;gap:.75rem;justify-items:center;width:200px;padding:24px;background:#cdcbc6;color:#3a2f22;text-decoration:none;font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:1.15rem}.ds-niche__seat{display:block;position:relative;width:100%}.ds-niche__arch{display:block;aspect-ratio:840/1237;background:radial-gradient(80% 50% at 50% 30%,#fbfaf7,#e7e3dc);clip-path:inset(2.6% 3.4% 2% 3.8% round 50% 50% 0 0/33% 33% 0 0);transition:filter .6s cubic-bezier(.16,1,.3,1)}.ds-niche__seat::after{content:'';display:block;height:12px;margin:-4px -5% 0;position:relative;border-radius:2px;background:linear-gradient(to bottom,#f3f2ef,#dedcd8 70%,#cfccc7);box-shadow:0 10px 14px -10px rgba(40,35,30,.35)}.ds-niche:hover .ds-niche__arch{filter:brightness(1.06)}.ds-niche:hover .ds-niche__label{text-decoration:underline}.ds-niche:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Niche Wall",
+    "overview": "The site is the store's own wall, seen straight on and then walked along. The first screen is a photographic stage built from measured plates: a warm grey plaster wall, five chalk-white arched niches at eye height, one lacquered orange shelf, a glass ledge at the floor. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.\n\nThe palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the \"Ask\" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.",
+    "keyCharacteristics": [
+      "A photographic first screen composed in comp pixels, not a stock hero.",
+      "Arched niches as the one recurring silhouette, cut to each plate's own arch.",
+      "Plaster, stone and graphite; orange is lacquer, not paint.",
+      "Physical props as components: matte mounts, plaster sills, glass ledges with reflections.",
+      "Motion as lighting: niches dim and come up, words settle, pieces stand up one by one."
+    ],
+    "rules": [
+      {
+        "name": "The Lacquer Rule",
+        "body": "Orange is a mark, never a field. Outside the wall photograph and the monogram it appears only as a 2px line or outline, or a hover fill on one pill. No orange backgrounds, cards or banners.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plaster Floor Rule",
+        "body": "Every surface is one of the grounds, the wall, or mount white. No pure white (#fff) or pure black surfaces; ink is #171513, not black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Naming Serif Rule",
+        "body": "Libre Caslon names things; Barlow says things. A piece, a collection or a page title is always the serif at 400; instructions, notes, buttons and plaques are always the sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measured Hero Rule",
+        "body": "On the first screen every type box is set in comp units (`--u` = 1/2560 of the width) read straight off the approved comp. Do not restyle the hero with rem sizes above 699px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit From Above Rule",
+        "body": "Every shadow is warm brown (rgb 40,32,24 family), falls downward with a negative spread, and pairs with a white top highlight where a surface faces the light. No neutral grey or offset shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Arch Rule",
+        "body": "The arch is reserved for niches (collections). Pieces are square mounts; never put a piece photograph in an arch.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set first-screen boxes in comp units (`calc(N * var(--u))`) read from the approved comp, and restack them in rem only below 699px.",
+      "**Do** put every piece photograph on a mount-white mat with the warm mount shadow, standing on a glass ledge.",
+      "**Do** cut niches to their own arch with per-plate inset variables and seat them on a plaster sill.",
+      "**Do** use the house ease (`cubic-bezier(0.16, 1, 0.3, 1)`) for every transition, 0.35s for controls, 0.6s for objects, 0.9s for lighting.",
+      "**Do** end pages on the store-wall footer, with a shadowed-ground band before it.",
+      "**Do** keep orange to 2px lines, outlines, the monogram and one pill hover."
+    ],
+    "donts": [
+      "**Don't** use orange as a background or large fill (The Lacquer Rule).",
+      "**Don't** put pieces in arches or niches in square frames (The One Arch Rule).",
+      "**Don't** use grey, neutral or offset shadows; shadows are warm and fall straight down.",
+      "**Don't** set names in the sans or instructions in the serif (The Naming Serif Rule)."
+    ]
+  }
+}

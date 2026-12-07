@@ -1,0 +1,24 @@
+:root {
+  /* Grounds below the first screen: the comp's neutral plaster, lightened a step so the site stays bright. */
+  --ground: #d9d8d4;
+  --ground-deep: #cdcbc6;
+  --ground-lit: #e6e5e2;
+  /* The store: warm grey plaster wall, chalk-white niches, one lacquered orange shelf, graphite type. */
+  --wall: #c9c5bf;
+  --wall-deep: #9b9288;
+  --plaster: #f3f1ed;
+  --plaster-warm: #e9e4dc;
+  --shelf: #e2611f;
+  --shelf-deep: #b7481c;
+  --ink: #171513;
+  --ink-soft: #4a4845;
+  --plaque: #3a2f22;
+  --glass: rgba(214, 228, 226, 0.55);
+
+  --serif-display: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
+  --serif-mark: 'Inria Serif', 'Libre Caslon Text', Georgia, serif;
+  --sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --sans-wide: 'Roboto', 'Helvetica Neue', sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

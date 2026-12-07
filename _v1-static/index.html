@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>High Creativity · Dbayeh</title>
+  <meta name="description" content="High Creativity: paintings, sculptural wall art, art objects, chocolate and faith keepsakes. Visit the store in Dbayeh, Lebanon.">
+  <meta name="theme-color" content="#1c1917">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..500&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip" href="#collections">Skip to the collections</a>
+
+  <header class="nav" data-nav>
+    <a class="nav-mark" href="#top" aria-label="High Creativity, back to top">
+      <span class="mono" aria-hidden="true"><span class="mono-h">H</span><span class="mono-c">C</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#collections">Collections</a>
+      <a href="#visit">Visit</a>
+      <a href="https://www.instagram.com/highcreativity.lb/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!--
+      HERO / INTRO
+      The intro film made in Higgsfield goes here. Drop the file at assets/video/intro.mp4
+      and uncomment the <source> line. The page shows the video as soon as it can play;
+      until then the still composition below is shown.
+    -->
+    <section class="hero" aria-label="Introduction">
+      <video class="hero-film" data-hero-film muted loop playsinline autoplay preload="auto" aria-hidden="true">
+        <!-- <source src="assets/video/intro.mp4" type="video/mp4"> -->
+      </video>
+
+      <div class="hero-still">
+        <figure class="hero-art">
+          <img src="assets/img/painting-lady-red.webp" alt="Framed painting of a woman in a red dress and hat, leaning against a velvet armchair" width="1400" height="1867" fetchpriority="high">
+        </figure>
+
+        <div class="hero-copy">
+          <p class="wordmark">High Creativity</p>
+          <h1 class="hero-title">Where creativity<br>takes shape.</h1>
+          <p class="hero-lede">Paintings, sculptural wall pieces, art objects, chocolate and keepsakes, gathered in one store in Dbayeh.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#collections">See the collections</a>
+            <a class="btn btn-line" href="#visit">Visit the store</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS INDEX: comes straight after the intro -->
+    <section class="index" id="collections" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title" class="index-title">The collections</h2>
+        <p class="index-note">Five rooms, each one a different way of giving or living with something made with care. Choose one to step in.</p>
+      </div>
+
+      <ol class="index-list" data-index>
+        <li>
+          <a href="#paintings" data-preview="assets/img/art-umbrella.webp">
+            <img class="index-thumb" src="assets/img/art-umbrella.webp" alt="" loading="lazy">
+            <span class="index-name">Paintings</span>
+            <span class="index-desc">Framed originals and prints</span>
+            <span class="index-count">3 pieces</span>
+          </a>
+        </li>
+        <li>
+          <a href="#wall-sculpture" data-preview="assets/img/art-faces.webp">
+            <img class="index-thumb" src="assets/img/art-faces.webp" alt="" loading="lazy">
+            <span class="index-name">Wall sculpture</span>
+            <span class="index-desc">Layered faces and calligraphy in relief</span>
+            <span class="index-count">2 pieces</span>
+          </a>
+        </li>
+        <li>
+          <a href="#art-objects" data-preview="assets/img/decor-vase.webp">
+            <img class="index-thumb" src="assets/img/decor-vase.webp" alt="" loading="lazy">
+            <span class="index-name">Art objects</span>
+            <span class="index-desc">Sculptures, vases and pieces for the table</span>
+            <span class="index-count">3 pieces</span>
+          </a>
+        </li>
+        <li>
+          <a href="#chocolate" data-preview="assets/img/choc-domes.webp">
+            <img class="index-thumb" src="assets/img/choc-domes.webp" alt="" loading="lazy">
+            <span class="index-name">Chocolate</span>
+            <span class="index-desc">Arrangements in the house boxes</span>
+            <span class="index-count">3 pieces</span>
+          </a>
+        </li>
+        <li>
+          <a href="#keepsakes" data-preview="assets/img/faith-plaques.webp">
+            <img class="index-thumb" src="assets/img/faith-plaques.webp" alt="" loading="lazy">
+            <span class="index-name">Faith &amp; keepsakes</span>
+            <span class="index-desc">Baptism souvenirs, figurines and candles</span>
+            <span class="index-count">3 pieces</span>
+          </a>
+        </li>
+      </ol>
+
+      <figure class="index-preview" aria-hidden="true" data-preview-box><img alt=""></figure>
+    </section>
+
+    <!-- 1. PAINTINGS -->
+    <section class="room" id="paintings" aria-labelledby="paintings-title">
+      <header class="room-head">
+        <h2 id="paintings-title" class="room-title">Paintings</h2>
+        <p class="room-intro">Figures in motion, bold colour and a little drama. Each painting is framed and ready to hang, chosen to give a wall its own point of view.</p>
+      </header>
+      <div class="room-grid layout-a">
+        <figure class="piece piece-lead">
+          <button class="piece-open" data-full="assets/img/art-umbrella.webp" aria-label="Enlarge: woman with umbrella">
+            <img src="assets/img/art-umbrella.webp" alt="Framed painting of a woman holding a blue umbrella, her skirt filled with yellow flowers" loading="lazy" width="610" height="775">
+          </button>
+          <figcaption><span class="piece-name">Woman with umbrella</span><span class="piece-note">Acrylic on canvas, wood frame</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/painting-lady-red.webp" aria-label="Enlarge: lady in red">
+            <img src="assets/img/painting-lady-red.webp" alt="Framed painting of a seated woman in a red dress with a glass of wine under a street lamp" loading="lazy" width="1400" height="1867">
+          </button>
+          <figcaption><span class="piece-name">Lady in red</span><span class="piece-note">Framed painting</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/print-cubist-face.webp" aria-label="Enlarge: cubist portrait print">
+            <img src="assets/img/print-cubist-face.webp" alt="Cubist-style portrait print in blue, green, red and black" loading="lazy" width="1400" height="1867">
+          </button>
+          <figcaption><span class="piece-name">Cubist portrait</span><span class="piece-note">Art print</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. WALL SCULPTURE -->
+    <section class="room room-alt" id="wall-sculpture" aria-labelledby="sculpture-title">
+      <header class="room-head">
+        <h2 id="sculpture-title" class="room-title">Wall sculpture</h2>
+        <p class="room-intro">Statement pieces built in layers. Cut, painted and assembled so light and shadow do part of the work.</p>
+      </header>
+      <div class="room-grid layout-b">
+        <figure class="piece piece-lead">
+          <button class="piece-open" data-full="assets/img/art-faces.webp" aria-label="Enlarge: layered faces">
+            <img src="assets/img/art-faces.webp" alt="Two layered wooden wall faces in a cubist style, painted in blue, ochre, orange and black" loading="lazy" width="788" height="1398">
+          </button>
+          <figcaption><span class="piece-name">Layered faces</span><span class="piece-note">Painted wood relief, sold as a pair or alone</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/art-calligraphy.webp" aria-label="Enlarge: calligraphy relief">
+            <img src="assets/img/art-calligraphy.webp" alt="Geometric relief panel with gold Arabic calligraphy over grey, red and blue blocks" loading="lazy" width="748" height="960">
+          </button>
+          <figcaption><span class="piece-name">Calligraphy relief</span><span class="piece-note">Arabic script over a geometric field</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. ART OBJECTS -->
+    <section class="room" id="art-objects" aria-labelledby="objects-title">
+      <header class="room-head">
+        <h2 id="objects-title" class="room-title">Art objects</h2>
+        <p class="room-intro">Pieces that sit on a shelf or a table and change the room around them. Some are meant to be looked at, one is meant to be played.</p>
+      </header>
+      <div class="room-grid layout-c">
+        <figure class="piece piece-lead">
+          <button class="piece-open" data-full="assets/img/decor-vase.webp" aria-label="Enlarge: red sculpted vase">
+            <img src="assets/img/decor-vase.webp" alt="Glossy red ceramic vase with sharp sculpted ridges, standing in a white niche" loading="lazy" width="640" height="890">
+          </button>
+          <figcaption><span class="piece-name">Sculpted vase</span><span class="piece-note">Glazed ceramic, gloss red</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/decor-sculpture.webp" aria-label="Enlarge: black loop sculpture">
+            <img src="assets/img/decor-sculpture.webp" alt="Tall black lacquered sculpture of two looping forms" loading="lazy" width="648" height="750">
+          </button>
+          <figcaption><span class="piece-name">Embrace sculpture</span><span class="piece-note">Black lacquer on a stone base</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/object-tictactoe.webp" aria-label="Enlarge: tic-tac-toe set">
+            <img src="assets/img/object-tictactoe.webp" alt="Black tic-tac-toe board with orange crosses and teal rings on an orange surface" loading="lazy" width="1400" height="1867">
+          </button>
+          <figcaption><span class="piece-name">Tic-tac-toe set</span><span class="piece-note">A table game for when guests come over</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. CHOCOLATE -->
+    <section class="room room-choc" id="chocolate" aria-labelledby="choc-title">
+      <header class="room-head">
+        <h2 id="choc-title" class="room-title">Chocolate</h2>
+        <p class="room-intro">Chocolate arrangements for every celebration, presented in the slate and orange boxes that carry the house monogram.</p>
+      </header>
+      <div class="room-grid layout-a">
+        <figure class="piece piece-lead">
+          <button class="piece-open" data-full="assets/img/choc-domes.webp" aria-label="Enlarge: orange chocolate domes">
+            <img src="assets/img/choc-domes.webp" alt="Close-up of glossy orange chocolate domes with a speckled finish" loading="lazy" width="1400" height="1867">
+          </button>
+          <figcaption><span class="piece-name">Orange domes</span><span class="piece-note">Filled chocolates with a speckled shell</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/choc-boxes.webp" aria-label="Enlarge: monogram gift boxes">
+            <img src="assets/img/choc-boxes.webp" alt="Slate gift boxes with an orange stripe and the HC High Creativity monogram on a dark glass table" loading="lazy" width="788" height="923">
+          </button>
+          <figcaption><span class="piece-name">Monogram box</span><span class="piece-note">Slate lid, orange edge</span></figcaption>
+        </figure>
+        <figure class="piece">
+          <button class="piece-open" data-full="assets/img/choc-orange-box.webp" aria-label="Enlarge: orange sleeve box">
+            <img src="assets/img/choc-orange-box.webp" alt="Long orange sleeve box printed with the HC monogram, in front of a slate gift box" loading="lazy" width="788" height="978">
+          </button>
+          <figcaption><span class="piece-name">Sleeve box</span><span class="piece-note">A slim line of wrapped pieces</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. FAITH & KEEPSAKES -->
+    <section class="room room-alt" id="keepsakes" aria-labelledby="keep-title">
+      <header class="room-head">
+        <h2 id="keep-title" class="room-title">Faith &amp; keepsakes</h2>
+        <p class="room-intro">A symbol of faith, a memory to keep. Souvenirs for baptisms and communions, figurines and candles for the moments a family remembers.</p>
+      </header>
+      <div class="room-grid layout-d">
+        <figure class="piece piece-wide">
+          <button class="piece-open" data-full="assets/img/faith-plaques.webp" aria-label="Enlarge: baptism plaques">
+            <img src="assets/img/faith-plaques.webp" alt="White plaques with gold relief of the Virgin Mary and the Last Supper, framed by wheat" loading="lazy" width="788" height="450">
+          </button>
+          <figcaption><span class="piece-name">Baptism plaques</span><span class="piece-note">Gold relief on white, with wheat motif</span></figcaption>
+        </figure>
+        <figure class="piece piece-wide">
+          <button class="piece-open" data-full="assets/img/faith-figurines.webp" aria-label="Enlarge: figurines">
+            <img src="assets/img/faith-figurines.webp" alt="White religious figurines of the Holy Family and the Virgin on a glass shelf" loading="lazy" width="788" height="610">
+          </button>
+          <figcaption><span class="piece-name">Figurines</span><span class="piece-note">The Holy Family, the Virgin and more</span></figcaption>
+        </figure>
+        <figure class="piece piece-tall">
+          <button class="piece-open" data-full="assets/img/candles.webp" aria-label="Enlarge: pillar candles">
+            <img src="assets/img/candles.webp" alt="Ivory ribbed pillar candles of different heights" loading="lazy" width="700" height="1747">
+          </button>
+          <figcaption><span class="piece-name">Pillar candles</span><span class="piece-note">Ivory, ribbed, in several heights</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <figure class="visit-image">
+        <img src="assets/img/store-wall.webp" alt="Inside the High Creativity store: white niches of figurines, orange shelves and a black sculpture" loading="lazy" width="788" height="1398">
+      </figure>
+      <div class="visit-copy">
+        <h2 id="visit-title" class="visit-title">Come and see it in person.</h2>
+        <p>Everything here is better up close. The store is in Dbayeh, and the team can put together a gift, a chocolate arrangement or a set of keepsakes for your occasion.</p>
+        <p>The studio also takes on architectural and interior design projects. Ask in store.</p>
+        <dl class="visit-facts">
+          <div><dt>Where</dt><dd>Dbayeh, Lebanon</dd></div>
+          <div><dt>Ask us</dt><dd>Send a message on Instagram</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" href="https://www.instagram.com/highcreativity.lb/" target="_blank" rel="noopener">Message on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="mono mono-small" aria-hidden="true"><span class="mono-h">H</span><span class="mono-c">C</span></span>
+    <p class="wordmark">High Creativity</p>
+    <p class="foot-line">Where creativity takes shape. Dbayeh, Lebanon.</p>
+    <a class="foot-ig" href="https://www.instagram.com/highcreativity.lb/" target="_blank" rel="noopener">@highcreativity.lb</a>
+  </footer>
+
+  <dialog class="viewer" data-viewer aria-label="Enlarged image">
+    <img alt="" data-viewer-img>
+    <button class="viewer-close" data-viewer-close aria-label="Close">Close</button>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+/* Everything after the first screen: the same wall, closer up. */
+
+/* ---------- shared marks and controls ---------- */
+.monogram {
+  font-family: var(--serif-display);
+  font-weight: 700;
+  color: #ef5a14;
+  line-height: 1;
+}
+.wordmark {
+  font-family: var(--serif-mark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.55em 1.5em;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+.pill:hover { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
+.pill--solid { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
+.pill--solid:hover { background: var(--shelf-deep); border-color: var(--shelf-deep); }
+.pill--large { font-size: 1.25rem; min-height: 56px; padding: 0.6em 1.8em; }
+
+h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+.lede { font-size: 1.375rem; line-height: 1.45; color: var(--ink); }
+.piece__from { color: var(--ink-soft); }
+.piece__from a { color: inherit; }
+
+/* ---------- inner-page header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem clamp(1.25rem, 3vw, 2.5rem);
+  background: rgba(217, 216, 212, 0.88);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid rgba(74, 72, 69, 0.14);
+}
+.site-header__brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.site-header__brand .monogram { font-size: 2.1rem; }
+.site-header__brand .wordmark { font-size: 1.35rem; white-space: nowrap; }
+.site-header__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-family: var(--sans-wide); font-size: 1.0625rem; }
+.site-header__nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; }
+.site-header__nav a:hover, .site-header__nav a.active { text-decoration: underline; }
+
+.page { background: var(--ground); }
+
+/* ---------- niches off the wall ----------
+   Each plate is a lit arch on a strip of wall. Away from the first screen the strip
+   would read as a grey halo, so the plate is cut to its arch and sits in the plaster. */
+.arch {
+  display: block;
+  aspect-ratio: 840 / 1237;
+  clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round 50% 50% 0 0 / var(--ry) var(--ry) 0 0);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch--paintings { --ct: 2.6%; --cr: 3.4%; --cb: 2%; --cl: 3.8%; --ry: 33%; }
+.arch--wall-sculpture { --ct: 3.4%; --cr: 4.2%; --cb: 2.4%; --cl: 5%; --ry: 33%; }
+.arch--art-objects { --ct: 1.6%; --cr: 10.6%; --cb: 4.4%; --cl: 10.8%; --ry: 33%; }
+.arch--chocolate { --ct: 3.2%; --cr: 5%; --cb: 2.4%; --cl: 5.6%; --ry: 32%; }
+.arch--faith-and-keepsakes { --ct: 4%; --cr: 3%; --cb: 5.2%; --cl: 3%; --ry: 33%; }
+
+/* ---------- the wall walk ---------- */
+.walk {
+  position: relative;
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--ground-lit) 0%, rgba(230, 229, 226, 0) 70%),
+    var(--ground);
+}
+.walk__sticky { position: relative; }
+.walk__plaques {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.5rem, 2.5vw, 2.5rem);
+  padding: 2.25rem 1.25rem 0;
+}
+.walk__plaque {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.5rem 0.25rem;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  color: var(--plaque);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+}
+.walk__plaque:hover { border-bottom-color: rgba(58, 47, 34, 0.35); }
+.walk__plaque[aria-current='true'] { border-bottom-color: var(--shelf); color: var(--ink); }
+
+.walk__track { display: flex; flex-direction: column; }
+.bay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem) 2.75rem;
+}
+.bay__niche {
+  display: block;
+  justify-self: center;
+  width: min(78vw, 360px);
+}
+.bay__niche picture, .bay__niche img { width: 100%; height: 100%; object-fit: cover; }
+.bay__niche img { filter: brightness(0.78) saturate(0.85); transition: filter 0.9s var(--ease-out); }
+.bay.is-lit .bay__niche img { filter: none; }
+.bay__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; min-width: 0; }
+.bay__title { font-size: clamp(2.6rem, 5vw, 4.75rem); }
+.bay__title a { color: inherit; text-decoration: none; }
+.bay__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.bay__line { margin: 0; max-width: 34ch; font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
+
+/* Pieces on a glass ledge. */
+.shelf {
+  --h: 220px;
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin: 1.25rem 0 0;
+  padding: 0 0 1.4rem;
+  list-style: none;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  position: relative;
+  /* A glass ledge: the top surface the mats stand on, its green-white front edge, a soft shadow. */
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(214, 228, 226, 0.5)) 0 calc(var(--h) - 4px) / 100% 12px no-repeat,
+    linear-gradient(to bottom, #fff 0 1px, rgba(150, 182, 178, 0.85) 1px, rgba(118, 150, 146, 0.7)) 0 calc(var(--h) + 8px) / 100% 5px no-repeat,
+    linear-gradient(to bottom, rgba(60, 56, 50, 0.16), rgba(60, 56, 50, 0)) 0 calc(var(--h) + 13px) / 100% 18px no-repeat;
+}
+.shelf::-webkit-scrollbar { display: none; }
+.shelf--lg { --h: 300px; }
+.shelf__item { flex: 0 0 auto; scroll-snap-align: start; }
+.shelf__link { display: grid; gap: 0.2rem; text-decoration: none; color: var(--ink); width: calc(var(--h) * 0.8); }
+.shelf__mat {
+  display: block;
+  height: var(--h);
+  padding: 10px;
+  background: #f6f4f0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 14px 22px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18);
+  margin-bottom: 2.1rem;
+  -webkit-box-reflect: below 1px linear-gradient(transparent 94%, rgba(0, 0, 0, 0.2));
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.shelf__mat img { width: 100%; height: 100%; object-fit: cover; }
+.shelf__link:hover .shelf__mat { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
+.shelf__name { font-size: 1.125rem; font-weight: 500; }
+.shelf__link:hover .shelf__name { text-decoration: underline; }
+.shelf__note { font-size: 0.98rem; color: var(--ink-soft); }
+
+/* Walking: the track is pinned and slides one bay per step. */
+.walk.is-walking { height: calc(var(--n) * 100vh); }
+.walk.is-walking .walk__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+.walk.is-walking .walk__track {
+  flex: 1;
+  flex-direction: row;
+  width: calc(var(--n) * 100vw);
+  transform: translate3d(calc(var(--x, 0) * -100vw), 0, 0);
+  will-change: transform;
+}
+.walk.is-walking .bay {
+  flex: 0 0 100vw;
+  height: 100%;
+  grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  padding: 1rem clamp(2rem, 6vw, 7rem) 3rem;
+}
+.walk.is-walking .bay__niche { width: min(30vw, calc(66vh * 840 / 1237)); justify-self: end; }
+.walk.is-walking .shelf { --h: min(26vh, 240px); overflow: visible; }
+
+/* The walk's choreography: when a niche's light comes on, its words settle in and
+   its pieces stand up on the ledge one after another. Leaving bays fade back. */
+.walk.is-walking .bay__body > :not(.shelf),
+.walk.is-walking .shelf__item {
+  opacity: 0.18;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.walk.is-walking .bay.is-lit .bay__body > :not(.shelf),
+.walk.is-walking .bay.is-lit .shelf__item {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.9s;
+}
+.walk.is-walking .bay.is-lit .bay__line { transition-delay: 0.08s; }
+.walk.is-walking .bay.is-lit .pill {
+  transition: opacity 0.9s var(--ease-out) 0.14s, transform 0.9s var(--ease-out) 0.14s,
+    background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+}
+.walk.is-walking .bay.is-lit .shelf__item { transition-delay: calc(0.22s + var(--i, 0) * 0.09s); }
+
+/* ---------- visit band ---------- */
+.visit-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--ground-lit);
+}
+.visit-band__photo { width: 100%; height: 62vh; object-fit: cover; object-position: 50% 40%; }
+.visit-band__body { padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; justify-content: center; }
+.visit-band__body h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); }
+.visit-band__body p { margin: 0; max-width: 40ch; font-size: 1.3rem; line-height: 1.5; }
+.visit-band__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.visit-band__more { font-size: 1.0625rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .visit-band { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr); height: min(78vh, 720px); min-height: 520px; }
+  .visit-band__body { padding-block: 3rem; }
+  .visit-band__photo { height: 100%; }
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem) 2rem;
+  background: var(--wall);
+  color: var(--ink);
+}
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer__mark { display: flex; align-items: center; gap: 1rem; }
+.site-footer__mark .monogram { font-size: 3.5rem; }
+.site-footer__mark .wordmark { font-size: 1.6rem; color: var(--ink); }
+.site-footer__line { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+.site-footer__cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem 5rem; }
+.site-footer__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 1.1rem; }
+.site-footer__legal { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ---------- collection page ---------- */
+.col-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem) 2rem;
+  align-items: center;
+}
+.col-intro__niche { width: min(70vw, 340px); justify-self: center; }
+.col-intro h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
+.col-intro .lede { max-width: 32ch; margin: 1.25rem 0 0; }
+.col-intro__count { color: var(--ink-soft); margin: 1rem 0 0; }
+@media (min-width: 900px) {
+  .col-intro { grid-template-columns: minmax(0, 26vw) minmax(0, 1fr); gap: clamp(3rem, 6vw, 7rem); }
+  .col-intro__niche { width: 100%; }
+}
+
+.pieces {
+  list-style: none;
+  margin: 0;
+  padding: 2rem clamp(1.25rem, 6vw, 6rem) 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+}
+.piece-card { display: grid; gap: 0.3rem; align-content: start; }
+.piece-card__link { display: grid; gap: 0.8rem; color: var(--ink); text-decoration: none; }
+.piece-card__mat {
+  display: block;
+  aspect-ratio: 4 / 5;
+  padding: 14px;
+  background: #f6f4f0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 28px -18px rgba(40, 32, 24, 0.5), 0 3px 8px -3px rgba(40, 32, 24, 0.2);
+  transition: transform 0.6s var(--ease-out);
+}
+.piece-card__mat img { width: 100%; height: 100%; object-fit: cover; }
+.piece-card__link:hover .piece-card__mat { transform: translateY(-6px); }
+.piece-card__name { font-family: var(--serif-display); font-size: 1.6rem; line-height: 1.15; }
+.piece-card__link:hover .piece-card__name { text-decoration: underline; text-decoration-thickness: 1px; }
+.piece-card__note { margin: 0; color: var(--ink-soft); }
+.piece-card__ask { justify-self: start; margin-top: 0.4rem; color: var(--ink); font-weight: 500; text-decoration-color: var(--shelf); text-decoration-thickness: 2px; }
+
+.other-niches { padding: 3rem clamp(1.25rem, 6vw, 6rem) 5rem; background: var(--ground-deep); }
+.other-niches h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2rem; }
+.other-niches ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }
+.other-niches a { display: grid; gap: 0.75rem; justify-items: center; color: var(--plaque); text-decoration: none; font-size: 1.15rem; }
+.other-niches .niche-seat { width: 100%; max-width: 220px; }
+.other-niches img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.6s var(--ease-out); }
+.other-niches a:hover img { filter: brightness(1.06); }
+.other-niches a:hover span { text-decoration: underline; }
+
+/* ---------- piece page ---------- */
+.piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 6rem);
+  align-items: center;
+}
+.piece__mat {
+  padding: clamp(14px, 2vw, 24px);
+  background: #f6f4f0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 40px -24px rgba(40, 32, 24, 0.55), 0 4px 10px -4px rgba(40, 32, 24, 0.2);
+  justify-self: center;
+}
+.piece__mat img { max-height: 76vh; width: auto; max-width: 100%; }
+.piece__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 36rem; }
+.piece__body h1 { font-size: clamp(2.8rem, 5vw, 4.75rem); }
+.piece__body .lede { margin: 0; }
+.piece__body p { margin: 0; max-width: 40ch; font-size: 1.15rem; line-height: 1.55; }
+.piece__body .pill { margin-top: 0.75rem; }
+.piece__visit { color: var(--ink-soft); }
+@media (min-width: 900px) { .piece { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.more { padding: 2rem clamp(1.25rem, 6vw, 6rem) 4rem; background: var(--ground-deep); }
+.more h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+
+/* ---------- visit page ---------- */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr); }
+.visit__photo { width: 100%; height: 56vh; object-fit: cover; object-position: 50% 40%; }
+.visit__body { padding: clamp(2rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; justify-content: center; }
+.visit__body h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
+.visit__body p { margin: 0; max-width: 42ch; font-size: 1.2rem; line-height: 1.55; }
+.visit__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.visit__ig { color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .visit { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: calc(100vh - 70px); }
+  .visit__photo { height: 100%; }
+}
+
+/* ---------- empty ---------- */
+.empty { min-height: 70vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.25rem; padding: 4rem clamp(1.25rem, 6vw, 6rem); }
+.empty h1 { font-size: clamp(3rem, 6vw, 5rem); }
+.empty .lede { margin: 0; max-width: 36ch; }
+
+@media (min-width: 900px) {
+  .bay { grid-template-columns: minmax(0, 30vw) minmax(0, 1fr); align-items: center; gap: 4rem; }
+}
+
+/* Phones: the monogram alone carries the brand in the inner-page header. */
+@media (max-width: 519px) {
+  .site-header { padding-inline: 1.1rem; }
+  .site-header__brand .wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-header__nav { gap: 1.25rem; font-size: 1rem; }
+}
+
+/* Each piece on the collection page stands on its own floating glass shelf, as in the store. */
+.piece-card__stand { position: relative; display: block; padding-bottom: 20px; }
+.piece-card__stand::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: 22px;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(214, 228, 226, 0.5)) 0 0 / 100% 15px no-repeat,
+    linear-gradient(to bottom, #fff 0 1px, rgba(150, 182, 178, 0.85) 1px, rgba(118, 150, 146, 0.7)) 0 15px / 100% 6px no-repeat;
+  box-shadow: 0 16px 18px -14px rgba(40, 36, 30, 0.4);
+  z-index: -1;
+}
+.piece-card__link { isolation: isolate; }
+.piece-card__mat { position: relative; -webkit-box-reflect: below 2px linear-gradient(transparent 95%, rgba(0, 0, 0, 0.18)); }
+
+/* Niches away from the first screen sit on a plaster sill, so they read as part of the wall. */
+.niche-seat { display: block; position: relative; }
+.niche-seat::after {
+  content: '';
+  display: block;
+  height: clamp(8px, 1.1vw, 14px);
+  /* Lift the sill to the arch's own floor: the plate's bottom inset, as a share of its width. */
+  margin: calc(var(--cb, 0%) * -1237 / 840 - 2px) -5% 0;
+  position: relative;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #f3f2ef, #dedcd8 70%, #cfccc7);
+  box-shadow: 0 10px 14px -10px rgba(40, 35, 30, 0.35);
+}
