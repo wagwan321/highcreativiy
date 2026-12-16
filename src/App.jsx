@@ -6,11 +6,13 @@ import Visit from './pages/Visit.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import { useSmoothScroll } from './lib/scroll.js'
+import { useTilt } from './lib/tilt.js'
 import './styles/site.css'
 import './styles/motion.css'
 
 function Root() {
   useSmoothScroll()
+  useTilt()
   return (
     <>
       <Outlet />

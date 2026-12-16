@@ -28,7 +28,7 @@ export default function Collection() {
           {c.pieces.map((p) => (
             <li key={p.slug} className="piece-card">
               <MorphLink to={`/collections/${c.slug}/${p.slug}`} morph="piece" className="piece-card__link">
-                <span className="piece-card__stand"><span className="piece-card__mat" data-morph="piece"><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 42vw, 90vw" /></span></span>
+                <span className="piece-card__stand"><span className="piece-card__mat" data-morph="piece" data-tilt><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 42vw, 90vw" /></span></span>
                 <span className="piece-card__name">{p.name}</span>
               </MorphLink>
               <p className="piece-card__note">{p.note}</p>

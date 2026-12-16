@@ -166,14 +166,45 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 }
 .shelf__mat picture { height: 100%; }
 .shelf__mat img { width: 100%; height: 100%; object-fit: cover; }
-.shelf__link:hover .shelf__mat { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
+.shelf__link:hover .shelf__mat { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
 .shelf__name { font-size: 1.125rem; font-weight: 500; }
 .shelf__link:hover .shelf__name { text-decoration: underline; }
 .shelf__note { font-size: 0.98rem; color: var(--ink-soft); }
 
 /* Walking: the track is pinned and slides one bay per step. */
-.walk.is-walking { height: calc(var(--n) * 100vh); }
+.walk.is-walking { height: calc(var(--n) * 115vh + 35vh); }
 .walk.is-walking .walk__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+/* The lacquer shelf carries on along the whole walk. It is cut from the wall photograph and hung where the
+   dive leaves it: its place follows from the niche width (--w), as both were measured in that photograph. */
+.walk.is-walking {
+  --w: min(32vw, 50vh);
+  --bar: 92px;
+  --beam-h: calc(var(--w) * 0.2355);
+  --beam-y: calc(50vh + var(--bar) / 2 - 1rem - (var(--w) * 1.404 - 2px + clamp(8px, 1.1vw, 14px)) / 2 - var(--w) * 0.2785);
+}
+.walk.is-walking .walk__track::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--beam-y) - var(--bar)) 0 auto;
+  height: var(--beam-h);
+  background: url('/assets/ground/shelf.webp') 0 0 / auto 100% repeat-x;
+  background: image-set(url('/assets/ground/shelf.avif') type('image/avif'), url('/assets/ground/shelf.webp') type('image/webp')) 0 0 / auto 100% repeat-x;
+  box-shadow: 0 26px 34px -18px rgba(52, 40, 32, 0.4);
+  z-index: -1;
+}
+/* The collection names are lettered on the shelf's front face. */
+.walk.is-walking .walk__plaques {
+  box-sizing: border-box;
+  height: var(--bar);
+  padding: calc(var(--beam-y) + var(--beam-h) * 0.34 - 1.35rem) 1.25rem 0;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+.walk.is-walking .walk__plaque { color: #fff8f0; font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
+.walk.is-walking .walk__plaque:hover { border-bottom-color: rgba(255, 248, 240, 0.5); }
+.walk.is-walking .walk__plaque[aria-current='true'] { color: #fff8f0; border-bottom-color: #fff8f0; }
+.walk.is-walking .walk__plaque:focus-visible { outline-color: #fff8f0; }
 .walk.is-walking .walk__track {
   flex: 1;
   flex-direction: row;
@@ -188,29 +219,33 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   gap: clamp(2.5rem, 5vw, 6rem);
   padding: 1rem clamp(2rem, 6vw, 7rem) 3rem;
 }
-.walk.is-walking .bay__niche { width: min(32vw, 50vh); justify-self: end; transform: translate3d(calc(var(--d, 0) * 8vw), 0, 0); }
-.walk.is-walking .shelf { --h: min(31vh, 22vw, 360px); overflow: visible; }
+.walk.is-walking .bay__niche { width: var(--w); justify-self: end; transform: perspective(1300px) translate3d(calc(var(--d, 0) * 8vw), 0, 0) rotateY(calc(var(--d, 0) * -38deg)); }
+.walk.is-walking .shelf { --h: min(26vh, 20vw, 340px); overflow: visible; }
 
-/* The walk's choreography: when a niche's light comes on, its words settle in and
-   its pieces stand up on the ledge one after another. Leaving bays fade back. */
-.walk.is-walking .bay__body > :not(.shelf),
-.walk.is-walking .shelf__item {
-  opacity: 0.18;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-.walk.is-walking .bay.is-lit .bay__body > :not(.shelf),
-.walk.is-walking .bay.is-lit .shelf__item {
+/* The walk's choreography: when a niche's light comes on, its name rises, its words follow,
+   and its pieces swing round to face you and stand on the ledge one after another. */
+.bay__title a { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.bay__name { display: inline-block; }
+.walk.is-walking .bay__name { transform: translate3d(0, 112%, 0) rotate(4deg); transform-origin: 0 100%; transition: transform 0.45s var(--ease-soft); }
+.walk.is-walking .bay__line,
+.walk.is-walking .bay .pill { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 0.35s var(--ease-soft), transform 0.35s var(--ease-soft); }
+.walk.is-walking .bay__body { padding-top: 2.25rem; }
+.walk.is-walking .bay__line { max-width: 48ch; }
+.walk.is-walking .shelf { perspective: 1400px; perspective-origin: 30% 40%; }
+.walk.is-walking .shelf__item { opacity: 0; transform: translate3d(90px, 0, 0) rotateY(-72deg); transform-origin: 0 50%; transition: opacity 0.35s var(--ease-soft), transform 0.35s var(--ease-soft); }
+[data-arrived] .walk.is-walking .bay.is-lit .bay__name { transform: none; transition: transform 1s var(--ease-out) 0.05s; }
+[data-arrived] .walk.is-walking .bay.is-lit .bay__line { opacity: 1; transform: none; transition: opacity 0.8s var(--ease-out) 0.18s, transform 0.9s var(--ease-out) 0.18s; }
+[data-arrived] .walk.is-walking .bay.is-lit .pill {
   opacity: 1;
   transform: none;
-  transition-duration: 0.9s;
-}
-.walk.is-walking .bay.is-lit .bay__line { transition-delay: 0.08s; }
-.walk.is-walking .bay.is-lit .pill {
-  transition: opacity 0.9s var(--ease-out) 0.14s, transform 0.9s var(--ease-out) 0.14s,
+  transition: opacity 0.8s var(--ease-out) 0.26s, transform 0.9s var(--ease-out) 0.26s,
     background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
 }
-.walk.is-walking .bay.is-lit .shelf__item { transition-delay: calc(0.22s + var(--i, 0) * 0.09s); }
+[data-arrived] .walk.is-walking .bay.is-lit .shelf__item {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s var(--ease-soft) calc(0.22s + var(--i, 0) * 0.11s), transform 1.15s var(--ease-out) calc(0.22s + var(--i, 0) * 0.11s);
+}
 
 /* ---------- visit band ---------- */
 .visit-band {
@@ -288,7 +323,6 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 }
 .piece-card__mat picture { height: 100%; }
 .piece-card__mat img { width: 100%; height: 100%; object-fit: cover; }
-.piece-card__link:hover .piece-card__mat { transform: translateY(-6px); }
 .piece-card__name { font-family: var(--serif-display); font-size: 1.6rem; line-height: 1.15; }
 .piece-card__link:hover .piece-card__name { text-decoration: underline; text-decoration-thickness: 1px; }
 .piece-card__note { margin: 0; color: var(--ink-soft); }

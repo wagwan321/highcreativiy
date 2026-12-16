@@ -13,3 +13,40 @@
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- pieces you can lean ----------
+   A mount turns towards the pointer, lifts off its ledge, and catches a glint of light. */
+[data-tilt] { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.9s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+[data-tilt][data-held] { transform: perspective(900px) translate3d(0, -8px, 30px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition-duration: 0.25s, 0.6s; }
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 246, 230, 0.42), rgba(255, 246, 230, 0) 55%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft);
+}
+[data-tilt][data-held]::after { opacity: 1; }
+
+/* ---------- page titles ----------
+   On the inner pages the title rises out of its own line as you arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  main h1:not(.stage__headline) { animation: hc-title 1s var(--ease-out) 0.25s backwards; }
+}
+@keyframes hc-title { from { clip-path: inset(0 -5% 100% -5%); transform: translate3d(0, 70%, 0); } to { clip-path: inset(-10% -5% -25% -5%); transform: none; } }
+
+/* ---------- pages coming into view ----------
+   Tied to the scroll itself, in browsers that can; everywhere else things are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .piece-card__stand { animation: hc-stand linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .other-niches .niche-seat .arch::after { content: ''; position: absolute; inset: 0; background: rgba(38, 32, 28, 0.6); animation: hc-lamp-on linear both; animation-timeline: view(); animation-range: entry 70% cover 42%; }
+    .visit-band__photo img { animation: hc-drift linear both; animation-timeline: view(); }
+    .visit-band__photo { animation: hc-open linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
+  }
+}
+@keyframes hc-stand { from { transform: perspective(1100px) translate3d(0, 70px, 0) rotateX(-24deg); opacity: 0.2; } }
+@keyframes hc-lamp-on { to { opacity: 0; } }
+@keyframes hc-drift { from { transform: scale(1.22) translate3d(0, -5%, 0); } to { transform: scale(1.08) translate3d(0, 3%, 0); } }
+@keyframes hc-open { from { clip-path: inset(18% 14% 0 14%); } to { clip-path: inset(0); } }

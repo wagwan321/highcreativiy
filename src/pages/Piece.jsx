@@ -16,7 +16,7 @@ export default function Piece() {
       <SiteHeader />
       <main className="page">
         <article className="piece" key={p.slug}>
-          <div className="piece__mat" data-morph="piece" style={{ viewTransitionName: 'piece' }}><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 900px) 52vw, 92vw" loading="eager" fetchPriority="high" /></div>
+          <div className="piece__mat" data-tilt data-morph="piece" style={{ viewTransitionName: 'piece' }}><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 900px) 52vw, 92vw" loading="eager" fetchPriority="high" /></div>
           <div className="piece__body">
             <h1>{p.name}</h1>
             <p className="lede">{p.note}</p>

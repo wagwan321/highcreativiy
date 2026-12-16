@@ -24,6 +24,9 @@ function photo(name) {
 
 export const wallLit = photo('wall/wall-lit')
 export const wallDusk = photo('wall/wall-dusk')
+// The same wall before anything was put on it: lamps on with empty niches, lamps off with no shelf either.
+export const wallBare = photo('wall/wall-bare')
+export const wallBareDusk = photo('wall/wall-bare-dusk')
 export const nichePhoto = (slug) => photo(`wall/niche-${slug}`)
 export const piecePhoto = (slug) => photo(`pieces/${slug}`)
 export const storePhoto = photo('pieces/store')

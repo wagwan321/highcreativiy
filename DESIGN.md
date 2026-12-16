@@ -119,7 +119,7 @@ components:
 
 **Creative North Star: "The Niche Wall"**
 
-The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, a glass ledge at the floor), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
+The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
 The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
@@ -166,7 +166,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 **Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
 
 ### Hierarchy
-- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set separately in comp units (68/2560 of the width, line 90) and on phones at clamp(2.6rem, 11.5vw, 3.4rem), 10ch, left-aligned.
+- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set separately in comp units (112/2560 of the width, line 134) and on phones at clamp(2.6rem, 11.5vw, 3.4rem), 10ch, left-aligned.
 - **Headline** (400, clamp(2.6rem, 5vw, 4.75rem)): bay titles in the walk and the piece page title. Section headings in closing bands step down to clamp(2rem, 3.4vw, 3rem).
 - **Title** (400, 1.6rem, 1.15): piece names on the collection grid.
 - **Lede** (400, 1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
@@ -181,7 +181,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 
 ## Layout
 
-Two spatial systems. The first screen is a fixed-ratio stage (2560 x 1440) where every element is absolutely placed in comp units: brand top-left, headline and one pill centred, three nav links top-right, five niches at eye height across the width with plaques beneath. Below 699px the words leave the stage and stack in a grid (brand and nav, headline, pill), and the wall becomes a sideways swipe strip (`clamp(1040px, 285vw, 1700px)` wide, snap per niche) that ends on a 12px plaster ledge.
+Two spatial systems. The first screen is a fixed-ratio stage (2560 x 1440; the photograph runs on to 1760 so taller windows see more plaster) where every element is absolutely placed in comp units: brand top-left, headline and one pill centred, three nav links top-right, five niches at eye height across the width with plaques beneath. Below 699px the words leave the stage and stack in a grid (brand and nav, headline, pill), and the wall becomes a sideways swipe strip (`clamp(1040px, 285vw, 1700px)` wide, snap per niche) that ends on a 12px plaster ledge.
 
 Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one full-width bay per step, niche at up to 32vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection, piece and visit pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr; photo 5fr / text 6fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
 
@@ -217,7 +217,7 @@ Quiet outlined capsules that fill with ink on hover.
 - **Hero pill:** the same capsule in comp units (2/2560 border, 42/2560 type); only one pill on the first screen.
 
 ### Piece Mount
-A photograph on mount white with 10-24px of mat, square corners, the mount-on-ledge shadow, and a faint reflection below (`-webkit-box-reflect`). On hover it rises 6px (0.6s). Name below in the title serif (grid) or label sans (shelf), note in soft graphite.
+A photograph on mount white with 10-24px of mat, square corners, the mount-on-ledge shadow, and a faint reflection below (`-webkit-box-reflect`). It leans towards the pointer, lifts 8px and catches a glint (`data-tilt`, lib/tilt.js). Name below in the title serif (grid) or label sans (shelf), note in soft graphite.
 
 ### Glass Ledge
 The surface pieces stand on: a pale glass top, a green-white front edge (white 1px over `rgba(150,182,178,0.85)` to `rgba(118,150,146,0.7)`) and a soft drop. Drawn with layered gradients behind the shelf strip in the walk, and as a pseudo-element under each piece card on collection pages.
@@ -228,20 +228,23 @@ An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfc
 ### Navigation
 - **Hero:** Roboto 400 links in comp units, top-right; underline on hover. On phones the Collections link hides (the strip is right below).
 - **Inner header:** sticky, translucent ground with blur, 1px hairline bottom border (`rgba(74,72,69,0.14)`); monogram plus wordmark left, three links right; underline on hover and on the active route. Under 520px the wordmark is visually hidden and the monogram carries the brand.
-- **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink.
+- **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
 
 ### Footer
 Store-wall background, large monogram (4.25rem wide) and wordmark at left, link columns at right from 900px, a soft-graphite line, link columns in Barlow 1.1rem, underline on hover.
 
 ### The Lamps (signature)
-The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.82 over 0.9s and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening uses the same parts: dark room, lamps catch left to right 0.26s apart, the camera eases in from 1.055, the rest of the light comes up at 2.1s, then the words. Never fake this light with gradients or filters.
+The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.82 over 0.9s and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (5.1s) dresses the wall in front of you: bare plaster in the dark, the shelf slides home, then the camera travels along the wall while each lamp fires (0.42s apart) and its pieces arrive in their own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. The camera pulls back, daylight comes up, the headline rises word by word. Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.
+
+### The pieces perform (signature)
+Point at, focus or swipe to a niche and its pieces move once (1.5s), then the photograph closes over them again with its real shadows. Left alone, the wall shows each niche once and then rests. Nothing but the five niches and the shelf stands on this wall: the lower ledge with its statue, candles and box was removed at the owner's request because it read as clutter under the collection names.
 
 ### Moving Between Pages
 A dissolve, with the chosen niche or piece carried to its new place by a view transition (`MorphLink`, names `niche` and `piece`, 0.85s). Scrolling is eased site-wide with Lenis; touch keeps native momentum. Both are off under reduced motion.
 
 ### The Wall Walk (signature)
 The track trails the scroll slightly, each niche drifts 8vw against its words, and the plaster texture rides on the track so the wall itself goes by.
-A pinned horizontal walk through the five bays. Choreography: the active bay's niche comes up from dim (0.9s), its words settle from 0.18 opacity and 14px down, the line follows at 0.08s, the pill at 0.14s, and shelf pieces stand up one after another at `0.22s + i x 0.09s`. Leaving bays fade back in 0.5s. Reduced motion or narrow screens: stacked, all lit, no pinning.
+The first screen stays pinned for 1.3 viewport heights while the camera flies into the Paintings niche and lands exactly on that niche's close-up (within about a pixel); the rest of the wall is then swept clean from the far side. The lacquer shelf, cut from the same photograph, carries on along the whole walk. From there, a pinned horizontal walk through the five bays: the wall trails the scroll slightly, each niche turns in perspective as it passes, its name rises, its words follow, and its pieces swing round to face you one after another, 0.11s apart. Timings live in lib/walk.js and must match the query in stage.css. Reduced motion or narrow screens: stacked, all lit, no pinning.
 
 ## Do's and Don'ts
 

@@ -1,11 +1,11 @@
 {
  "wall/wall-lit": [
   5440,
-  3060
+  3740
  ],
  "wall/wall-dusk": [
   5440,
-  3060
+  3740
  ],
  "wall/niche-paintings": [
   3328,
@@ -86,5 +86,13 @@
  "pieces/tic-tac-toe": [
   1400,
   1409
+ ],
+ "wall/wall-bare": [
+  5440,
+  3740
+ ],
+ "wall/wall-bare-dusk": [
+  5440,
+  3740
  ]
 }
