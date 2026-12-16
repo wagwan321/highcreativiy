@@ -11,7 +11,7 @@ colors:
   mat-white: "#f6f4f0"
   shelf: "#e2611f"
   shelf-deep: "#b7481c"
-  monogram-orange: "#ef5a14"
+  monogram-orange: "#e2611f"
   ink: "#171513"
   ink-soft: "#4a4845"
   plaque: "#3a2f22"
@@ -119,7 +119,7 @@ components:
 
 **Creative North Star: "The Niche Wall"**
 
-The site is the store's own wall, seen straight on and then walked along. The first screen is a photographic stage built from measured plates: a warm grey plaster wall, five chalk-white arched niches at eye height, one lacquered orange shelf, a glass ledge at the floor. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
+The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, a glass ledge at the floor), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
 The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
@@ -137,7 +137,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 ### Primary
 - **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Ask about this piece".
 - **Kiln Orange, deep** (`shelf-deep`): hover fill of the solid pill only.
-- **Monogram Orange** (`monogram-orange`): the "H" of the monogram in every header and the footer. Kept distinct from the shelf orange; it is the brand mark's own colour.
+- **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is graphite ink. Never set the mark in type.
 
 ### Neutral
 - **Gallery Ground** (`ground`): the body background and every page ground; the inner-page header sits on it at 88% opacity.
@@ -183,7 +183,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 
 Two spatial systems. The first screen is a fixed-ratio stage (2560 x 1440) where every element is absolutely placed in comp units: brand top-left, headline and one pill centred, three nav links top-right, five niches at eye height across the width with plaques beneath. Below 699px the words leave the stage and stack in a grid (brand and nav, headline, pill), and the wall becomes a sideways swipe strip (`clamp(1040px, 285vw, 1700px)` wide, snap per niche) that ends on a 12px plaster ledge.
 
-Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one 100vw bay per step, niche at 30vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection, piece and visit pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr; photo 5fr / text 6fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
+Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one full-width bay per step, niche at up to 32vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection, piece and visit pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr; photo 5fr / text 6fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
 
 Breakpoints in use: 519px (header drops the wordmark), 699px (hero becomes stacked intro plus swipe strip), 900px (two-column pages and the walking wall).
 
@@ -201,7 +201,7 @@ Depth is physical and belongs to objects, not interface. Mounts cast short, low,
 
 ## Shapes
 
-Rectangles everywhere except two forms: the arch and the pill. Niches are cut to their own arch with an inset clip rounded only at the top (`round 50% 50% 0 0 / 33%`), each plate carrying its own inset values so the cut follows its photographed arch exactly; on the first screen the niche plates instead fade out along a soft blurred arch mask so they melt into the wall. Pills are fully round. Sills get a barely-there 2px corner; mounts, bands and photos are square.
+Rectangles everywhere except two forms: the arch and the pill. The five niche close-ups share one framing, so one inset clip rounded only at the top (`round 50% 50% 0 0 / 32%`) cuts them all. On the first screen nothing is cut: the niches are part of the photograph, and only their light is masked, along a blurred arch. Pills are fully round. Sills get a barely-there 2px corner; mounts, bands and photos are square.
 
 **The One Arch Rule.** The arch is reserved for niches (collections). Pieces are square mounts; never put a piece photograph in an arch.
 
@@ -223,7 +223,7 @@ A photograph on mount white with 10-24px of mat, square corners, the mount-on-le
 The surface pieces stand on: a pale glass top, a green-white front edge (white 1px over `rgba(150,182,178,0.85)` to `rgba(118,150,146,0.7)`) and a soft drop. Drawn with layered gradients behind the shelf strip in the walk, and as a pseudo-element under each piece card on collection pages.
 
 ### Niche on a Sill
-An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by the plate's bottom inset. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
+An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by `--cb`. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
 
 ### Navigation
 - **Hero:** Roboto 400 links in comp units, top-right; underline on hover. On phones the Collections link hides (the strip is right below).
@@ -231,9 +231,16 @@ An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfc
 - **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink.
 
 ### Footer
-Store-wall background, large monogram (3.5rem) and wordmark, a soft-graphite line, link columns in Barlow 1.1rem, underline on hover.
+Store-wall background, large monogram (4.25rem wide) and wordmark at left, link columns at right from 900px, a soft-graphite line, link columns in Barlow 1.1rem, underline on hover.
+
+### The Lamps (signature)
+The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.82 over 0.9s and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening uses the same parts: dark room, lamps catch left to right 0.26s apart, the camera eases in from 1.055, the rest of the light comes up at 2.1s, then the words. Never fake this light with gradients or filters.
+
+### Moving Between Pages
+A dissolve, with the chosen niche or piece carried to its new place by a view transition (`MorphLink`, names `niche` and `piece`, 0.85s). Scrolling is eased site-wide with Lenis; touch keeps native momentum. Both are off under reduced motion.
 
 ### The Wall Walk (signature)
+The track trails the scroll slightly, each niche drifts 8vw against its words, and the plaster texture rides on the track so the wall itself goes by.
 A pinned horizontal walk through the five bays. Choreography: the active bay's niche comes up from dim (0.9s), its words settle from 0.18 opacity and 14px down, the line follows at 0.08s, the pill at 0.14s, and shelf pieces stand up one after another at `0.22s + i x 0.09s`. Leaving bays fade back in 0.5s. Reduced motion or narrow screens: stacked, all lit, no pinning.
 
 ## Do's and Don'ts
@@ -241,7 +248,7 @@ A pinned horizontal walk through the five bays. Choreography: the active bay's n
 ### Do:
 - **Do** set first-screen boxes in comp units (`calc(N * var(--u))`) read from the approved comp, and restack them in rem only below 699px.
 - **Do** put every piece photograph on a mount-white mat with the warm mount shadow, standing on a glass ledge.
-- **Do** cut niches to their own arch with per-plate inset variables and seat them on a plaster sill.
+- **Do** frame any new niche close-up exactly like the other five, so the shared arch clip fits it, and seat it on a plaster sill.
 - **Do** use the house ease (`cubic-bezier(0.16, 1, 0.3, 1)`) for every transition, 0.35s for controls, 0.6s for objects, 0.9s for lighting.
 - **Do** end pages on the store-wall footer, with a shadowed-ground band before it.
 - **Do** keep orange to 2px lines, outlines, the monogram and one pill hover.

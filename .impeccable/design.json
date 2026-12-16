@@ -142,7 +142,7 @@
       "monogram-orange": {
         "role": "primary",
         "displayName": "Monogram Orange",
-        "canonical": "#ef5a14",
+        "canonical": "#e2611f",
         "tonalRamp": [
           "#1c0200",
           "#460c00",
@@ -350,7 +350,7 @@
       "refersTo": "site-header",
       "description": "Sticky translucent ground header with monogram, wordmark and three links.",
       "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mono\">H</span><span class=\"ds-word\">HIGH CREATIVITY</span></a><nav class=\"ds-nav\"><a href=\"#\">Collections</a><a href=\"#\" class=\"active\">Visit</a><a href=\"#\">WhatsApp</a></nav></header>",
-      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 2rem;background:rgba(217,216,212,.88);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid rgba(74,72,69,.14);color:#171513}.ds-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit}.ds-mono{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#ef5a14}.ds-word{font-family:'Inria Serif',Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;line-height:1;white-space:nowrap}.ds-nav{display:flex;gap:2rem;font-family:'Roboto','Helvetica Neue',sans-serif;font-size:1.0625rem}.ds-nav a{color:#171513;text-decoration:none;padding:.4rem 0;text-underline-offset:.22em;text-decoration-thickness:1px}.ds-nav a:hover,.ds-nav a.active{text-decoration:underline}.ds-nav a:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 2rem;background:rgba(217,216,212,.88);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid rgba(74,72,69,.14);color:#171513}.ds-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit}.ds-mono{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#e2611f}.ds-word{font-family:'Inria Serif',Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;line-height:1;white-space:nowrap}.ds-nav{display:flex;gap:2rem;font-family:'Roboto','Helvetica Neue',sans-serif;font-size:1.0625rem}.ds-nav a{color:#171513;text-decoration:none;padding:.4rem 0;text-underline-offset:.22em;text-decoration-thickness:1px}.ds-nav a:hover,.ds-nav a.active{text-decoration:underline}.ds-nav a:focus-visible{outline:2px solid #e2611f;outline-offset:4px}"
     },
     {
       "name": "Walk Plaques",

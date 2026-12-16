@@ -1,0 +1,15 @@
+/* ---------- moving between pages ----------
+   The page dissolves; the niche or piece you picked is carried across to its new place. */
+::view-transition-old(root) { animation: hc-page-out 0.32s var(--ease-soft) both; }
+::view-transition-new(root) { animation: hc-page-in 0.6s var(--ease-soft) 0.08s both; }
+::view-transition-group(niche),
+::view-transition-group(piece) { animation-duration: 0.85s; animation-timing-function: cubic-bezier(0.3, 0.05, 0.1, 1); z-index: 2; }
+::view-transition-old(niche), ::view-transition-new(niche),
+::view-transition-old(piece), ::view-transition-new(piece) { height: 100%; width: 100%; object-fit: cover; animation-duration: 0.5s; }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 3; }
+@keyframes hc-page-out { to { opacity: 0; } }
+@keyframes hc-page-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

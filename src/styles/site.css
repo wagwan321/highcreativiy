@@ -1,12 +1,9 @@
 /* Everything after the first screen: the same wall, closer up. */
 
 /* ---------- shared marks and controls ---------- */
-.monogram {
-  font-family: var(--serif-display);
-  font-weight: 700;
-  color: #ef5a14;
-  line-height: 1;
-}
+.monogram { display: block; flex: none; width: 2.5rem; height: auto; }
+.monogram__h { fill: var(--shelf); }
+.monogram__c { fill: var(--ink); }
 .wordmark {
   font-family: var(--serif-mark);
   font-weight: 700;
@@ -57,34 +54,32 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   border-bottom: 1px solid rgba(74, 72, 69, 0.14);
 }
 .site-header__brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
-.site-header__brand .monogram { font-size: 2.1rem; }
+.site-header__brand .monogram { width: 2.5rem; }
 .site-header__brand .wordmark { font-size: 1.35rem; white-space: nowrap; }
 .site-header__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-family: var(--sans-wide); font-size: 1.0625rem; }
 .site-header__nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; }
 .site-header__nav a:hover, .site-header__nav a.active { text-decoration: underline; }
 
-.page { background: var(--ground); }
+.page { background: url('/assets/ground/plaster.webp') 0 0 / 900px 780px, var(--ground); }
 
 /* ---------- niches off the wall ----------
-   Each plate is a lit arch on a strip of wall. Away from the first screen the strip
-   would read as a grey halo, so the plate is cut to its arch and sits in the plaster. */
+   Each close-up is a lit arch on a strip of wall, all five framed alike. Away from the first
+   screen the photo is cut to its arch and sits in the page's own plaster. */
 .arch {
   display: block;
-  aspect-ratio: 840 / 1237;
-  clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round 50% 50% 0 0 / var(--ry) var(--ry) 0 0);
+  position: relative;
+  aspect-ratio: 2 / 3;
+  clip-path: inset(6.4% 7.5% var(--cb) 7.3% round 50% 50% 0 0 / 32% 32% 0 0);
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; }
-.arch--paintings { --ct: 2.6%; --cr: 3.4%; --cb: 2%; --cl: 3.8%; --ry: 33%; }
-.arch--wall-sculpture { --ct: 3.4%; --cr: 4.2%; --cb: 2.4%; --cl: 5%; --ry: 33%; }
-.arch--art-objects { --ct: 1.6%; --cr: 10.6%; --cb: 4.4%; --cl: 10.8%; --ry: 33%; }
-.arch--chocolate { --ct: 3.2%; --cr: 5%; --cb: 2.4%; --cl: 5.6%; --ry: 32%; }
-.arch--faith-and-keepsakes { --ct: 4%; --cr: 3%; --cb: 5.2%; --cl: 3%; --ry: 33%; }
+.arch picture, .arch img { width: 100%; height: 100%; object-fit: cover; }
+.niche-seat { --cb: 6.4%; }
 
 /* ---------- the wall walk ---------- */
 .walk {
   position: relative;
   background:
     radial-gradient(120% 70% at 50% 0%, var(--ground-lit) 0%, rgba(230, 229, 226, 0) 70%),
+    url('/assets/ground/plaster.webp') 0 0 / 900px 780px,
     var(--ground);
 }
 .walk__sticky { position: relative; }
@@ -110,7 +105,12 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .walk__plaque:hover { border-bottom-color: rgba(58, 47, 34, 0.35); }
 .walk__plaque[aria-current='true'] { border-bottom-color: var(--shelf); color: var(--ink); }
 
-.walk__track { display: flex; flex-direction: column; }
+.walk__track { display: flex; flex-direction: column; position: relative; }
+.walk__plaques { position: relative; z-index: 1; }
+/* Walking, the plaster itself goes by: the texture rides on the moving track, not on the page. */
+.walk.is-walking { background: var(--ground); }
+.walk.is-walking .walk__track::before { content: ''; position: absolute; inset: -30vh 0 0; background: url('/assets/ground/plaster.webp') 0 0 / 900px 780px; z-index: -1; }
+.walk__sticky { isolation: isolate; }
 .bay {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -122,9 +122,9 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   justify-self: center;
   width: min(78vw, 360px);
 }
-.bay__niche picture, .bay__niche img { width: 100%; height: 100%; object-fit: cover; }
-.bay__niche img { filter: brightness(0.78) saturate(0.85); transition: filter 0.9s var(--ease-out); }
-.bay.is-lit .bay__niche img { filter: none; }
+/* The niche's lamp: a shade over the photo that lifts when you arrive. */
+.bay__niche .arch::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(38, 32, 28, 0.62), rgba(38, 32, 28, 0.38)); transition: opacity 1.1s var(--ease-soft); }
+.bay.is-lit .bay__niche .arch::after { opacity: 0; }
 .bay__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; min-width: 0; }
 .bay__title { font-size: clamp(2.6rem, 5vw, 4.75rem); }
 .bay__title a { color: inherit; text-decoration: none; }
@@ -164,6 +164,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   -webkit-box-reflect: below 1px linear-gradient(transparent 94%, rgba(0, 0, 0, 0.2));
   transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
 }
+.shelf__mat picture { height: 100%; }
 .shelf__mat img { width: 100%; height: 100%; object-fit: cover; }
 .shelf__link:hover .shelf__mat { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
 .shelf__name { font-size: 1.125rem; font-weight: 500; }
@@ -176,20 +177,19 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .walk.is-walking .walk__track {
   flex: 1;
   flex-direction: row;
-  width: calc(var(--n) * 100vw);
-  transform: translate3d(calc(var(--x, 0) * -100vw), 0, 0);
+  width: calc(var(--n) * 100%);
   will-change: transform;
 }
 .walk.is-walking .bay {
-  flex: 0 0 100vw;
+  flex: 0 0 calc(100% / var(--n));
   height: 100%;
   grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2.5rem, 5vw, 6rem);
   padding: 1rem clamp(2rem, 6vw, 7rem) 3rem;
 }
-.walk.is-walking .bay__niche { width: min(30vw, calc(66vh * 840 / 1237)); justify-self: end; }
-.walk.is-walking .shelf { --h: min(26vh, 240px); overflow: visible; }
+.walk.is-walking .bay__niche { width: min(32vw, 50vh); justify-self: end; transform: translate3d(calc(var(--d, 0) * 8vw), 0, 0); }
+.walk.is-walking .shelf { --h: min(31vh, 22vw, 360px); overflow: visible; }
 
 /* The walk's choreography: when a niche's light comes on, its words settle in and
    its pieces stand up on the ledge one after another. Leaving bays fade back. */
@@ -218,7 +218,8 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   grid-template-columns: minmax(0, 1fr);
   background: var(--ground-lit);
 }
-.visit-band__photo { width: 100%; height: 62vh; object-fit: cover; object-position: 50% 40%; }
+.visit-band__photo { width: 100%; height: 62vh; overflow: hidden; }
+.visit-band__photo img, .visit__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .visit-band__body { padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; justify-content: center; }
 .visit-band__body h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); }
 .visit-band__body p { margin: 0; max-width: 40ch; font-size: 1.3rem; line-height: 1.5; }
@@ -238,10 +239,12 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   background: var(--wall);
   color: var(--ink);
 }
+.site-footer__legal { grid-column: 1 / -1; }
+@media (min-width: 900px) { .site-footer { grid-template-columns: 1fr auto; } }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer__mark { display: flex; align-items: center; gap: 1rem; }
-.site-footer__mark .monogram { font-size: 3.5rem; }
+.site-footer__mark .monogram { width: 4.25rem; }
 .site-footer__mark .wordmark { font-size: 1.6rem; color: var(--ink); }
 .site-footer__line { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 1.05rem; }
 .site-footer__cols { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem 5rem; }
@@ -283,6 +286,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 28px -18px rgba(40, 32, 24, 0.5), 0 3px 8px -3px rgba(40, 32, 24, 0.2);
   transition: transform 0.6s var(--ease-out);
 }
+.piece-card__mat picture { height: 100%; }
 .piece-card__mat img { width: 100%; height: 100%; object-fit: cover; }
 .piece-card__link:hover .piece-card__mat { transform: translateY(-6px); }
 .piece-card__name { font-family: var(--serif-display); font-size: 1.6rem; line-height: 1.15; }
@@ -313,7 +317,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 40px -24px rgba(40, 32, 24, 0.55), 0 4px 10px -4px rgba(40, 32, 24, 0.2);
   justify-self: center;
 }
-.piece__mat img { max-height: 76vh; width: auto; max-width: 100%; }
+.piece__mat img { max-height: 76vh; width: auto; height: auto; max-width: 100%; }
 .piece__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; max-width: 36rem; }
 .piece__body h1 { font-size: clamp(2.8rem, 5vw, 4.75rem); }
 .piece__body .lede { margin: 0; }
@@ -326,7 +330,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 
 /* ---------- visit page ---------- */
 .visit { display: grid; grid-template-columns: minmax(0, 1fr); }
-.visit__photo { width: 100%; height: 56vh; object-fit: cover; object-position: 50% 40%; }
+.visit__photo { width: 100%; height: 56vh; overflow: hidden; }
 .visit__body { padding: clamp(2rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; justify-content: center; }
 .visit__body h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
 .visit__body p { margin: 0; max-width: 42ch; font-size: 1.2rem; line-height: 1.55; }
@@ -378,7 +382,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   display: block;
   height: clamp(8px, 1.1vw, 14px);
   /* Lift the sill to the arch's own floor: the plate's bottom inset, as a share of its width. */
-  margin: calc(var(--cb, 0%) * -1237 / 840 - 2px) -5% 0;
+  margin: calc(var(--cb, 0%) * -1.5 - 2px) 1% 0;
   position: relative;
   border-radius: 2px;
   background: linear-gradient(to bottom, #f3f2ef, #dedcd8 70%, #cfccc7);

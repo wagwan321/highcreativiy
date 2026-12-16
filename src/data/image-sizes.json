@@ -1,0 +1,90 @@
+{
+ "wall/wall-lit": [
+  5440,
+  3060
+ ],
+ "wall/wall-dusk": [
+  5440,
+  3060
+ ],
+ "wall/niche-paintings": [
+  3328,
+  4992
+ ],
+ "wall/niche-wall-sculpture": [
+  3328,
+  4992
+ ],
+ "wall/niche-art-objects": [
+  3328,
+  4992
+ ],
+ "wall/niche-chocolate": [
+  3328,
+  4992
+ ],
+ "wall/niche-faith-and-keepsakes": [
+  3328,
+  4992
+ ],
+ "pieces/woman-with-umbrella": [
+  3634,
+  4544
+ ],
+ "pieces/layered-faces": [
+  3634,
+  4544
+ ],
+ "pieces/calligraphy-relief": [
+  3196,
+  4096
+ ],
+ "pieces/sculpted-vase": [
+  3634,
+  4544
+ ],
+ "pieces/embrace-sculpture": [
+  3634,
+  4544
+ ],
+ "pieces/monogram-box": [
+  3634,
+  4544
+ ],
+ "pieces/sleeve-box": [
+  3634,
+  4544
+ ],
+ "pieces/baptism-plaques": [
+  3634,
+  4544
+ ],
+ "pieces/figurines": [
+  3634,
+  4544
+ ],
+ "pieces/pillar-candles": [
+  3634,
+  4544
+ ],
+ "pieces/store": [
+  2561,
+  4544
+ ],
+ "pieces/lady-in-red": [
+  3072,
+  4096
+ ],
+ "pieces/orange-domes": [
+  3072,
+  4096
+ ],
+ "pieces/cubist-portrait": [
+  3072,
+  4096
+ ],
+ "pieces/tic-tac-toe": [
+  1400,
+  1409
+ ]
+}

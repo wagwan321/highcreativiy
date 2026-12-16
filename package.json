@@ -14,9 +14,10 @@
     "@fontsource/inria-serif": "^5.3.1",
     "@fontsource/libre-caslon-text": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
+    "lenis": "^1.3.31",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.2"
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",

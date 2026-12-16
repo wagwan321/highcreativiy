@@ -1,41 +1,52 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Plate from './Plate.jsx'
-import { wallPlate, glassPlate, nichePlates } from '../data/plates.js'
+import Photo from './Photo.jsx'
+import Monogram from './Monogram.jsx'
+import MorphLink from './MorphLink.jsx'
+import { wallLit, wallDusk } from '../data/photos.js'
 import { collections, whatsappLink } from '../data/collections.js'
 
-// The first viewport: the store's own wall, seen straight on.
-// Every box below is measured from the approved comp (2560 x 1440) and set in comp pixels via --u.
+// The first viewport: the store wall, photographed twice from the same spot, lamps on and lamps off.
+// The two frames line up exactly, so any niche can be lit on its own by showing its piece of the lit frame.
 const INTRO_KEY = 'hc-intro-seen'
 
-// The one-time opening: once per visit the room's light comes up, the five downlights switch on
-// in turn and the words settle. It waits for the wall photo so it never plays over an empty frame.
-function useIntro(ref) {
-  const [intro] = useState(() => {
-    try { return !sessionStorage.getItem(INTRO_KEY) } catch { return false }
-  })
-  const [ready, setReady] = useState(false)
+const firstVisit = () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  try { return !sessionStorage.getItem(INTRO_KEY) } catch { return true }
+}
+
+// 'waiting' holds the opening until both frames are decoded, 'playing' runs it, 'done' is the resting page.
+function useOpening(lit, dusk) {
+  const [phase, setPhase] = useState(() => (firstVisit() ? 'waiting' : 'done'))
+  const [frame, setFrame] = useState('')
   useEffect(() => {
-    if (!intro) return
-    try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* private mode: play every time */ }
-    const img = ref.current?.querySelector('.stage__wall img')
-    const go = () => setReady(true)
-    const fallback = setTimeout(go, 2500)
-    if (!img || (img.complete && img.naturalWidth)) go()
-    else img.addEventListener('load', go, { once: true })
-    return () => { clearTimeout(fallback); img?.removeEventListener('load', go) }
-  }, [intro, ref])
-  return intro ? (ready ? ' hero--intro is-ready' : ' hero--intro') : ''
+    let live = true
+    const decoded = (img) => (img ? img.decode().catch(() => {}) : Promise.resolve())
+    const patience = new Promise((r) => setTimeout(r, 3000))
+    Promise.race([Promise.all([decoded(lit.current), decoded(dusk.current)]), patience]).then(() => {
+      if (!live) return
+      setFrame(lit.current?.currentSrc || wallLit.src)
+      setPhase((p) => (p === 'waiting' ? 'playing' : p))
+    })
+    return () => { live = false }
+  }, [lit, dusk])
+  const finish = (e) => {
+    if (e.animationName !== 'hc-dusk-lifts') return
+    try { sessionStorage.setItem(INTRO_KEY, '1') } catch { /* private mode: it plays again */ }
+    setPhase('done')
+  }
+  return { phase, frame, finish }
 }
 
 export default function StoreWall() {
-  const ref = useRef(null)
-  const introClass = useIntro(ref)
+  const lit = useRef(null)
+  const dusk = useRef(null)
+  const { phase, frame, finish } = useOpening(lit, dusk)
   return (
-    <section ref={ref} className={`hero${introClass}`} aria-labelledby="stage-title">
+    <section className={`hero is-${phase}`} aria-labelledby="stage-title">
       <div className="hero__intro">
         <Link to="/" className="stage__brand" aria-label="High Creativity, home">
-          <span className="stage__monogram" aria-hidden="true">H</span>
+          <Monogram className="stage__monogram" />
           <span className="stage__wordmark">HIGH CREATIVITY</span>
         </Link>
 
@@ -44,35 +55,30 @@ export default function StoreWall() {
 
         <nav className="stage__nav" aria-label="Main">
           <a className="stage__nav-link stage__nav-link--collections" href="#collections">Collections</a>
-          <Link className="stage__nav-link stage__nav-link--visit" to="/visit">Visit</Link>
+          <Link viewTransition className="stage__nav-link stage__nav-link--visit" to="/visit">Visit</Link>
           <a className="stage__nav-link stage__nav-link--whatsapp" href={whatsappLink('Hello High Creativity, I have a question.')} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
       </div>
 
       {/* On phones this strip scrolls sideways: you walk along the wall niche by niche. */}
       <div className="hero__wall">
-      <div className="stage">
-      {/* The wall plate is scaled so its built-in arches sit exactly under the five niche plates;
-          like the comp, the orange shelf stops short of both edges and the plaster fades into the wall colour. */}
-      <Plate plate={wallPlate} className="stage__wall" sizes="96vw" fetchPriority="high" />
-      <Plate plate={glassPlate} className="stage__glass" sizes="100vw" />
-
-
-      <span className="stage__dusk" aria-hidden="true" />
-      <span className="stage__gloss" aria-hidden="true" />
-
-      <ul className="stage__niches" aria-label="Collections">
-        {collections.map((c, i) => (
-          <li key={c.slug} className={`niche niche--${c.slug}`} style={{ '--i': i }}>
-            <Link to={`/collections/${c.slug}`} className="niche__link">
-              <span className="niche__glow" aria-hidden="true" />
-              <Plate plate={nichePlates[c.slug]} className={`niche__plate arch--${c.slug}`} sizes="(min-width: 1200px) 17vw, 40vw" />
-              <span className="niche__label">{c.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      </div>
+        <div className="stage" style={frame ? { '--lit-frame': `url("${frame}")` } : undefined}>
+          <Photo ref={lit} photo={wallLit} className="stage__frame stage__frame--lit" sizes="(max-width: 699px) 1300px, 100vw" loading="eager" fetchPriority="high" />
+          <div className="stage__frame stage__frame--dusk" onAnimationEnd={finish}>
+            <Photo ref={dusk} photo={wallDusk} sizes="(max-width: 699px) 1300px, 100vw" loading="eager" />
+          </div>
+          <ul className="stage__niches" aria-label="Collections">
+            {collections.map((c, i) => (
+              <li key={c.slug} className={`niche niche--${c.slug}`} style={{ '--i': i }}>
+                <MorphLink to={`/collections/${c.slug}`} morph="niche" className="niche__link">
+                  <span className="niche__light" aria-hidden="true" />
+                  <span className="niche__opening" data-morph="niche" aria-hidden="true" />
+                  <span className="niche__label">{c.name}</span>
+                </MorphLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

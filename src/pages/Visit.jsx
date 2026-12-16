@@ -1,6 +1,8 @@
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
-import { storeWall, whatsappLink, MAPS_URL, INSTAGRAM_URL, STORE_PLACE } from '../data/collections.js'
+import Photo from '../components/Photo.jsx'
+import { storePhoto } from '../data/photos.js'
+import { whatsappLink, MAPS_URL, INSTAGRAM_URL, STORE_PLACE } from '../data/collections.js'
 
 export default function Visit() {
   return (
@@ -8,7 +10,7 @@ export default function Visit() {
       <SiteHeader />
       <main className="page">
         <section className="visit">
-          <img className="visit__photo" src={storeWall} alt="Inside the High Creativity store: white niches and glass shelves of sculpture and keepsakes under an orange shelf" />
+          <Photo photo={storePhoto} className="visit__photo" sizes="(min-width: 900px) 46vw, 100vw" loading="eager" alt="Inside the High Creativity store: white niches and glass shelves of sculpture and keepsakes under an orange shelf" />
           <div className="visit__body">
             <h1>Visit the store</h1>
             <p className="lede">High Creativity, {STORE_PLACE}.</p>

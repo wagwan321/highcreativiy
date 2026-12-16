@@ -1,9 +1,9 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
-import Plate from '../components/Plate.jsx'
+import Photo from '../components/Photo.jsx'
+import MorphLink from '../components/MorphLink.jsx'
 import NotFound from './NotFound.jsx'
-import { nichePlates } from '../data/plates.js'
 import { collections, findCollection, whatsappLink, pieceMessage } from '../data/collections.js'
 
 export default function Collection() {
@@ -15,8 +15,8 @@ export default function Collection() {
     <>
       <SiteHeader />
       <main className="page">
-        <section className="col-intro">
-          <span className={`niche-seat col-intro__niche arch--${c.slug}`}><Plate plate={nichePlates[c.slug]} className="arch" sizes="(min-width: 900px) 28vw, 70vw" /></span>
+        <section className="col-intro" key={c.slug}>
+          <span className="niche-seat col-intro__niche"><span className="arch" data-morph="niche" style={{ viewTransitionName: 'niche' }}><Photo photo={c.niche} sizes="(min-width: 900px) 28vw, 70vw" loading="eager" fetchPriority="high" /></span></span>
           <div className="col-intro__body">
             <h1>{c.name}</h1>
             <p className="lede">{c.line}</p>
@@ -27,10 +27,10 @@ export default function Collection() {
         <ul className="pieces" aria-label={`${c.name} pieces`}>
           {c.pieces.map((p) => (
             <li key={p.slug} className="piece-card">
-              <Link to={`/collections/${c.slug}/${p.slug}`} className="piece-card__link">
-                <span className="piece-card__stand"><span className="piece-card__mat"><img src={p.image} alt={p.alt} loading="lazy" decoding="async" /></span></span>
+              <MorphLink to={`/collections/${c.slug}/${p.slug}`} morph="piece" className="piece-card__link">
+                <span className="piece-card__stand"><span className="piece-card__mat" data-morph="piece"><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 42vw, 90vw" /></span></span>
                 <span className="piece-card__name">{p.name}</span>
-              </Link>
+              </MorphLink>
               <p className="piece-card__note">{p.note}</p>
               <a className="piece-card__ask" href={whatsappLink(pieceMessage(p, c))} target="_blank" rel="noreferrer">Ask about this piece</a>
             </li>
@@ -42,10 +42,10 @@ export default function Collection() {
           <ul>
             {others.map((o) => (
               <li key={o.slug}>
-                <Link to={`/collections/${o.slug}`}>
-                  <span className={`niche-seat arch--${o.slug}`}><Plate plate={nichePlates[o.slug]} className="arch" sizes="(min-width: 900px) 14vw, 40vw" loading="lazy" /></span>
+                <MorphLink to={`/collections/${o.slug}`} morph="niche">
+                  <span className="niche-seat"><span className="arch" data-morph="niche"><Photo photo={o.niche} sizes="(min-width: 900px) 220px, 40vw" /></span></span>
                   <span>{o.name}</span>
-                </Link>
+                </MorphLink>
               </li>
             ))}
           </ul>

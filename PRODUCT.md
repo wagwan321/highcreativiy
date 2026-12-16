@@ -37,7 +37,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 - English only.
 - Open decisions (TODO owner): the WhatsApp business number, opening hours, exact address line, real piece names, sizes and materials. Do not invent them; leave clearly marked placeholders.
 - A home intro film will be produced in Higgsfield later; the home intro must accept a video when it exists.
-- Image generation: Higgsfield web app, Seedream 4.5 in Unlimited mode (the API account has no credits).
+- Image generation: Higgsfield, Nano Banana 3 in 4K (2 credits an image), always from the store's real photos. Tell the owner the cost before spending. The calligraphy relief is only ever enlarged, never regenerated.
 
 ## Brand Commitments
 
@@ -48,7 +48,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 
 ## Evidence on Hand
 
-- Instagram post images and reel frames in assets/img (paintings, wall faces, calligraphy relief, vase, sculpture, tic-tac-toe set, chocolate domes, gift boxes, baptism plaques, figurines, candles, store interior). Originals in assets/ig.
+- Site photos in assets/wall and assets/pieces, re-photographed with Higgsfield on 2026-12-17 from the Instagram originals; full-size masters in assets/masters (not in git). Instagram post images and reel frames in assets/img (paintings, wall faces, calligraphy relief, vase, sculpture, tic-tac-toe set, chocolate domes, gift boxes, baptism plaques, figurines, candles, store interior). Originals in assets/ig.
 - No testimonials, prices, press or customer counts exist. Do not fabricate any.
 - Custom family line-art portraits appear in a reel but show real customers' likenesses; do not use those frames.
 
