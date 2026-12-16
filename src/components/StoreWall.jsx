@@ -140,15 +140,14 @@ function useWarmWalk(ready) {
   }, [ready])
 }
 
-// The pieces perform: point at a niche and what stands in it moves. Left alone, the wall shows each
-// niche once, one after another, and then rests. On phones the niche you swipe to does it.
+// The pieces perform only when asked: point at a niche, or reach it by keyboard, and what stands in it
+// moves once. Nothing on the wall moves by itself.
 const ACT = 1500
 
 function useActs(stage, ready) {
   useEffect(() => {
     if (!ready || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const niches = [...stage.current.querySelectorAll('.niche')]
-    const strip = stage.current.parentElement
+    const el = stage.current
     const timers = new Set()
     const act = (li) => {
       if (!li || li.hasAttribute('data-act')) return
@@ -156,36 +155,19 @@ function useActs(stage, ready) {
       const t = setTimeout(() => { li.removeAttribute('data-act'); timers.delete(t) }, ACT)
       timers.add(t)
     }
-    const point = (e) => { if (e.pointerType === 'mouse') act(e.target.closest('.niche')) }
-    const focus = (e) => act(e.target.closest('.niche'))
-    const centred = () => {
-      const mid = window.innerWidth / 2
-      return niches.reduce((a, b) => {
-        const off = (n) => { const q = n.getBoundingClientRect(); return Math.abs(q.left + q.width / 2 - mid) }
-        return off(b) < off(a) ? b : a
-      })
+    const point = (e) => {
+      const li = e.pointerType === 'mouse' && e.target.closest('.niche')
+      // Only on arriving at the niche, not on crossing from one part of it to another.
+      if (li && !li.contains(e.relatedTarget)) act(li)
     }
-    const swiped = () => act(centred())
-    const show = [2, 0, 3, 1, 4]
-    const idle = setInterval(() => {
-      if (!show.length) { clearInterval(idle); return }
-      const phone = strip.scrollWidth > strip.clientWidth + 4
-      if (document.hidden || window.scrollY > 60 || stage.current.querySelector('.niche:hover')) return
-      const next = show.shift()
-      act(phone ? centred() : niches[next])
-      if (phone && show.length > 2) show.length = 2
-    }, 3200)
-    const el = stage.current
+    const focus = (e) => { if (e.target.matches(':focus-visible')) act(e.target.closest('.niche')) }
     el.addEventListener('pointerover', point)
     el.addEventListener('focusin', focus)
-    strip.addEventListener('scrollend', swiped)
     return () => {
-      clearInterval(idle)
       timers.forEach(clearTimeout)
-      niches.forEach((n) => n.removeAttribute('data-act'))
+      el.querySelectorAll('[data-act]').forEach((n) => n.removeAttribute('data-act'))
       el.removeEventListener('pointerover', point)
       el.removeEventListener('focusin', focus)
-      strip.removeEventListener('scrollend', swiped)
     }
   }, [stage, ready])
 }
