@@ -17,35 +17,35 @@ colors:
   plaque: "#3a3531"
 typography:
   display:
-    fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
+    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif\"
     fontSize: "clamp(3rem, 6vw, 5.5rem)"
     fontWeight: 400
     lineHeight: 1.08
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.012em"
   headline:
-    fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
+    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif\"
     fontSize: "clamp(2.6rem, 5vw, 4.75rem)"
     fontWeight: 400
     lineHeight: 1.08
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.012em"
   title:
     fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
-    fontSize: "1.6rem"
+    fontSize: "1.4rem"
     fontWeight: 400
     lineHeight: 1.15
   lede:
-    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "1.375rem"
+    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 400
     lineHeight: 1.45
   body:
-    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "'Barlow Semi Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontSize: "1.2rem"
     fontWeight: 500
     lineHeight: 1.2
   nav:
@@ -121,7 +121,7 @@ components:
 
 The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (white plaster by day and the logo's brown with the lamps off, five lit arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
-The palette is the store's Instagram logo and nothing else: orange #e66020, white #eeece9, brown #3a3531, read off the picture itself. White carries almost every surface, brown carries the words, the solid buttons and the footer, and orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask the price or order" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
+The palette is the store's Instagram logo and nothing else: orange #e66020, white #eeece9, brown #3a3531, read off the picture itself. White carries almost every surface, brown carries the words, the solid buttons and the footer, and orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask the price or order" underline). Type is Caslon, its hairline display cut for headlines and its text cut for names, with a warm humanist sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
 **Key Characteristics:**
 - A photographic first screen composed in comp pixels, not a stock hero.
@@ -142,7 +142,7 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 ### Neutral
 - **Gallery Ground** (`ground`): the body background and every page ground; the inner-page header sits on it at 90% opacity.
 - **Shadowed Ground** (`ground-deep`): closing bands ("More from this collection", "Other niches"), one step darker to end a page.
-- **Lit Ground** (`ground-lit`): the visit band and the top-lit radial wash above the wall walk.
+- **Lit Ground** (`ground-lit`): the top-lit radial wash above the wall walk.
 - **Day Wall** (`wall`, `--wall-day`): behind the wall photograph. The footer is brown, with the logo in orange and white on it.
 - **Stone Shadow** (`wall-deep`): scrollbar thumb only.
 - **Chalk Plaster** (`plaster`): text on ink (pill hover, solid pill, selection), scrollbar track.
@@ -158,8 +158,8 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 
 ## Typography
 
-**Display Font:** Libre Caslon Text 400/700 (with Iowan Old Style, Georgia)
-**Body Font:** Barlow Semi Condensed 400/500 (with Arial Narrow)
+**Display Font:** Libre Caslon Display 400 from about 2rem up; Libre Caslon Text 400 for names below that (its hairlines would break up small)
+**Body Font:** Alegreya Sans 400/500, lining numerals. No condensed or technical sans: the owner found Barlow cheap beside the logo.
 **Wordmark Font:** Inria Serif 700, for the wordmark, the header links that sit beside it, and the store's name on the map
 
 **Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
@@ -174,7 +174,7 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 - **Nav** (Inria Serif 700, 1.2rem; smaller on phones; the same face as the wordmark): header links, underlined on hover and when active.
 
 ### Named Rules
-**The Naming Serif Rule.** Libre Caslon names things; Barlow says things. A piece, a collection or a page title is always the serif at 400; instructions, notes, buttons and plaques are always the sans.
+**The Naming Serif Rule.** Libre Caslon names things; Alegreya Sans says things. A piece, a collection or a page title is always the serif at 400; so are the collection names on the wall, on the shelf and in the footer, and the address, hours and phone; instructions, notes and buttons are always the sans.
 
 **The Measured Hero Rule.** On the first screen every type box is set in comp units (`--u` = 1/2560 of the width) read straight off the approved comp. Do not restyle the hero with rem sizes above 699px.
 
@@ -182,7 +182,7 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 
 Two spatial systems. The first screen is a fixed-ratio stage (2560 x 1440; the photograph runs on to 1760 so taller windows see more plaster) where every element is absolutely placed in comp units: brand top-left, headline and one pill centred, three nav links top-right, five niches at eye height across the width with plaques beneath. Below 699px the words leave the stage and stack in a grid (brand and nav, headline, pill), and the wall becomes a sideways swipe strip (`clamp(1040px, 285vw, 1700px)` wide, snap per niche) that ends on a 12px plaster ledge.
 
-Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one full-width bay per step, niche at up to 32vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection, piece and visit pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr; photo 5fr / text 6fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
+Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one full-width bay per step, niche at up to 32vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection and piece pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
 
 Breakpoints in use: 519px (header drops the wordmark), 699px (hero becomes stacked intro plus swipe strip), 900px (two-column pages and the walking wall).
 
@@ -209,10 +209,10 @@ Rectangles everywhere except two forms: the arch and the pill. The five niche cl
 ### Buttons (Pills)
 Quiet outlined capsules that fill with ink on hover.
 - **Shape:** fully round (999px), 1.5px border in soft brown.
-- **Default:** transparent, ink text, Barlow 500 at 1.125rem, min height 48px.
+- **Default:** transparent, ink text, Alegreya Sans 500 at 1.2rem, min height 48px.
 - **Hover:** fills ink, border ink, text plaster, 0.35s on the house ease-out.
 - **Solid:** ink fill and plaster text at rest; hover goes to deep kiln orange.
-- **Large:** 1.25rem, min height 56px, for the main actions on visit surfaces.
+- **Large:** 1.35rem, min height 56px, for the main actions on visit surfaces.
 - **Hero pill:** the same capsule in comp units (2/2560 border, 42/2560 type); only one pill on the first screen.
 
 ### Piece Mount
@@ -230,7 +230,10 @@ An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfc
 - **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
 
 ### Footer
-Brown background, white and orange logo, large monogram (4.25rem wide) and wordmark at left, link columns at right from 900px, a soft-brown line, link columns in Barlow 1.1rem, underline on hover.
+The foot of the wall. The orange shelf (cut from the wall photograph) runs across the top edge and throws a shadow on the logo's brown; under it, on the centre line and in a soft pool of light that comes up with the scroll, stand the monogram (up to 10.5rem), the wordmark and the line. Below: the five collection names in one row of Caslon, then a hairline and one quiet row with address and hours, the year, phone and Instagram. Links underline in orange on hover.
+
+### The visit (VisitBand, home and Visit page)
+Two niches of one size on one line, with the invitation centred between them: the shop's photograph in the left arch, the drawn map in the right. Address, hours and phone are set like the foot of an invitation, without visible labels. Below 1000px the words come first and the two niches stand side by side; on phones the drawing is magnified so the store's name stays readable, and the live map takes the full width.
 
 ### The Lamps (signature)
 The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.38 over 0.4s (0.95 during the flight) and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (3.8s) dresses the wall in front of you with the whole wall in view from the start, never zoomed in: bare plaster in the dark, the shelf slides home, the lamps ripple along the wall 0.17s apart and the pieces arrive nearly together, each in its own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. The headline rises word by word in white on the brown wall, then daylight turns the wall white and the words brown. Upright screens (TALL_QUERY in src/lib/walk.js: phones and portrait tablets) get the same wall put together two niches over three under a shorter shelf (assets/wall/tall-*, 1600 x 2700 units, composed from the wide photographs, not drawn), so all five are in view and the same opening plays. They also get the same scroll story: the flight into the Paintings niche, always inwards, then the walk with one collection to a screen, moved by scrolling or by a sideways swipe. Sizes there use svh so nothing hides behind the phone's toolbar. Phones on their side and reduced motion get the stacked version. Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.

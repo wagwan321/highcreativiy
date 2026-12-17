@@ -21,9 +21,12 @@
   --ink-soft: #6a5f56;
   --plaque: var(--brown);
 
-  --serif-display: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
+  /* Caslon in two cuts: the display cut, all hairlines like the logo's own letters, from about 2rem up;
+     the sturdier text cut for names below that. The logo's lettering and the menu keep Inria. */
+  --serif-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --serif-text: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
   --serif-mark: 'Inria Serif', 'Libre Caslon Text', Georgia, serif;
-  --sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --sans: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.33, 0.1, 0.15, 1);

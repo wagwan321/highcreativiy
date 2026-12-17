@@ -42,11 +42,11 @@
   @supports (animation-timeline: view()) {
     .piece-card__stand { animation: hc-stand linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
     .other-niches .niche-seat .arch::after { content: ''; position: absolute; inset: 0; background: rgba(38, 32, 28, 0.6); animation: hc-lamp-on linear both; animation-timeline: view(); animation-range: entry 70% cover 42%; }
-    .visit-band__photo img { animation: hc-drift linear both; animation-timeline: view(); }
-    .visit-band__photo { animation: hc-open linear both; animation-timeline: view(); animation-range: entry 5% entry 95%; }
+    .visit__photo img { animation: hc-drift linear both; animation-timeline: view(); }
+    .visit__photo::after { content: ''; position: absolute; inset: 0; background: rgba(38, 32, 28, 0.6); animation: hc-lamp-on linear both; animation-timeline: view(); animation-range: entry 55% entry 100%; }
+    .site-footer::after { animation: hc-fade-in linear both; animation-timeline: view(); animation-range: entry 35% entry 95%; }
   }
 }
 @keyframes hc-stand { from { transform: perspective(1100px) translate3d(0, 70px, 0) rotateX(-24deg); opacity: 0.2; } }
 @keyframes hc-lamp-on { to { opacity: 0; } }
-@keyframes hc-drift { from { transform: scale(1.22) translate3d(0, -5%, 0); } to { transform: scale(1.08) translate3d(0, 3%, 0); } }
-@keyframes hc-open { from { clip-path: inset(18% 14% 0 14%); } to { clip-path: inset(0); } }
+@keyframes hc-drift { from { transform: scale(1.12) translate3d(0, -3%, 0); } to { transform: scale(1.04) translate3d(0, 1.5%, 0); } }

@@ -56,9 +56,9 @@
   height: calc(134 * var(--u));
   font-family: var(--serif-display);
   font-weight: 400;
-  font-size: calc(112 * var(--u));
+  font-size: calc(124 * var(--u));
   line-height: calc(134 * var(--u));
-  letter-spacing: -0.026em;
+  letter-spacing: -0.016em;
   text-align: center;
   white-space: nowrap;
   color: var(--on-wall);
@@ -75,7 +75,8 @@
   border: max(1px, calc(2 * var(--u))) solid var(--on-wall);
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: calc(42 * var(--u));
+  font-weight: 500;
+  font-size: calc(44 * var(--u));
   line-height: 1;
   color: var(--on-wall);
   text-decoration: none;
@@ -159,9 +160,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: calc(40 * var(--u));
+  font-family: var(--serif-text);
+  font-size: calc(37 * var(--u));
   letter-spacing: -0.012em;
   line-height: 1;
   white-space: nowrap;
@@ -454,7 +454,7 @@
     background-position: calc(50 * var(--u) - var(--cx) * var(--pu)) calc(50 * var(--u) - var(--cy) * var(--pu));
     background-size: calc(1600 * var(--pu)) calc(2700 * var(--pu));
   }
-  .niche__label { top: calc(596 * var(--u)); height: calc(52 * var(--pu)); font-size: calc(42 * var(--pu)); }
+  .niche__label { top: calc(596 * var(--u)); height: calc(52 * var(--pu)); font-size: calc(38 * var(--pu)); }
   .sprite.stage__shelf { left: calc(280 * var(--pu)); top: calc(896 * var(--pu)); width: calc(1040 * var(--pu)); height: calc(88 * var(--pu)); }
   .stage__gloss { left: calc(288 * var(--pu)); top: calc(900 * var(--pu)); width: calc(1024 * var(--pu)); height: calc(53 * var(--pu)); }
 
