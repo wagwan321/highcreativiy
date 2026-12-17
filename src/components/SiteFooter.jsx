@@ -20,7 +20,7 @@ export default function SiteFooter() {
       </nav>
       <div className="site-footer__base">
         <p><Link viewTransition to="/visit">{STORE_ADDRESS}</Link><br />{STORE_HOURS}</p>
-        <p className="site-footer__legal">© {new Date().getFullYear()} High Creativity</p>
+        <p className="site-footer__legal">© {new Date().getFullYear()} High Creativity<br />Made with Envision</p>
         <p><a href={PHONE_URL}>{PHONE}</a><br /><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a></p>
       </div>
     </footer>
