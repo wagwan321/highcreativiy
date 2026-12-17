@@ -1,6 +1,9 @@
-// Where the full scroll choreography runs: wide, tall enough, and motion welcome.
-// The same query is written out in stage.css for the pinned first screen.
-export const WALK_QUERY = '(min-width: 900px) and (min-height: 560px) and (max-aspect-ratio: 23/10) and (prefers-reduced-motion: no-preference)'
+// Screens held upright, phones and small tablets: they get the wall put together two niches over three.
+export const TALL_QUERY = '(max-width: 899px) and (max-aspect-ratio: 4/5)'
+
+// Where the full scroll choreography runs: wide and tall enough, or upright; and motion welcome.
+// Both queries are written out again in stage.css and site.css.
+export const WALK_QUERY = '(min-width: 900px) and (min-height: 560px) and (max-aspect-ratio: 23/10) and (prefers-reduced-motion: no-preference), (max-width: 899px) and (max-aspect-ratio: 4/5) and (min-height: 480px) and (prefers-reduced-motion: no-preference)'
 
 // The dive from the wall into the first niche, in viewport heights. The wall stays pinned for DIVE;
 // during the last LEAD of it the collections are already pinned underneath, so the two can cross-fade.

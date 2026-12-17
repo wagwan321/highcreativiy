@@ -1,20 +1,20 @@
 ---
 name: High Creativity
-description: The Dbayeh store's own wall, walked niche by niche, in warm plaster, graphite type and one lacquered orange.
+description: The Dbayeh store's own wall, walked niche by niche, in the three colours of its own logo: orange, white and brown.
 colors:
-  ground: "#d9d8d4"
-  ground-deep: "#cdcbc6"
-  ground-lit: "#e6e5e2"
-  wall: "#c9c5bf"
-  wall-deep: "#9b9288"
-  plaster: "#f3f1ed"
-  mat-white: "#f6f4f0"
-  shelf: "#e2611f"
-  shelf-deep: "#b7481c"
-  monogram-orange: "#e2611f"
-  ink: "#171513"
-  ink-soft: "#4a4845"
-  plaque: "#3a2f22"
+  ground: "#f3f0ec"
+  ground-deep: "#e8e2db"
+  ground-lit: "#faf8f5"
+  wall: "#eae5e0"
+  wall-deep: "#a3968a"
+  plaster: "#eeece9"
+  mat-white: "#fffefc"
+  shelf: "#e66020"
+  shelf-deep: "#b8440f"
+  monogram-orange: "#e66020"
+  ink: "#3a3531"
+  ink-soft: "#6a5f56"
+  plaque: "#3a3531"
 typography:
   display:
     fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
@@ -101,8 +101,8 @@ components:
     backgroundColor: "{colors.mat-white}"
     padding: "{spacing.mat-md}"
   site-footer:
-    backgroundColor: "{colors.wall}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.plaster}"
     padding: "clamp(3rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem) 2rem"
   walk-plaque:
     backgroundColor: "transparent"
@@ -119,42 +119,42 @@ components:
 
 **Creative North Star: "The Niche Wall"**
 
-The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
+The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (white plaster by day and the logo's brown with the lamps off, five lit arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
-The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask the price or order" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
+The palette is the store's Instagram logo and nothing else: orange #e66020, white #eeece9, brown #3a3531, read off the picture itself. White carries almost every surface, brown carries the words, the solid buttons and the footer, and orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask the price or order" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
 **Key Characteristics:**
 - A photographic first screen composed in comp pixels, not a stock hero.
 - Arched niches as the one recurring silhouette, cut to each plate's own arch.
-- Plaster, stone and graphite; orange is lacquer, not paint.
+- Orange, white and brown only; orange is lacquer, not paint. No cool grey, no green glass, no black type.
 - Physical props as components: matte mounts, plaster sills, glass ledges with reflections.
 - Motion as lighting: niches dim and come up, words settle, pieces stand up one by one.
 
 ## Colors
 
-A warm-neutral plaster palette with a single burnt-orange lacquer accent and graphite type.
+The logo's orange, white and brown, with lighter and deeper steps of each. The wall photographs are regraded to the same three (white wall, orange shelf, brown when unlit); the lit niches and the pieces keep their true colours.
 
 ### Primary
 - **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Ask the price or order".
 - **Kiln Orange, deep** (`shelf-deep`): hover fill of the solid pill only.
-- **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is graphite ink. Never set the mark in type.
+- **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is brown on white and white on brown, as on Instagram. Never set the mark in type.
 
 ### Neutral
-- **Gallery Ground** (`ground`): the body background and every page ground; the inner-page header sits on it at 88% opacity.
+- **Gallery Ground** (`ground`): the body background and every page ground; the inner-page header sits on it at 90% opacity.
 - **Shadowed Ground** (`ground-deep`): closing bands ("More from this collection", "Other niches"), one step darker to end a page.
 - **Lit Ground** (`ground-lit`): the visit band and the top-lit radial wash above the wall walk.
-- **Store Wall** (`wall`): the footer, the wall's own colour, so pages end on the wall.
+- **Day Wall** (`wall`, `--wall-day`): behind the wall photograph. The footer is brown, with the logo in orange and white on it.
 - **Stone Shadow** (`wall-deep`): scrollbar thumb only.
 - **Chalk Plaster** (`plaster`): text on ink (pill hover, solid pill, selection), scrollbar track.
 - **Mount White** (`mat-white`): the matte mount behind every piece photograph.
-- **Graphite Ink** (`ink`): headlines, body, nav, pill borders on hover.
-- **Soft Graphite** (`ink-soft`): secondary notes, counts, legal, the resting pill border.
+- **Logo Brown** (`ink`): headlines, body, nav, pill borders on hover.
+- **Soft Brown** (`ink-soft`): secondary notes, counts, legal, the resting pill border.
 - **Plaque Brown** (`plaque`): collection names read as plaques under niches (hero labels, walk plaques, other-niches links).
 
 ### Named Rules
 **The Lacquer Rule.** Orange is a mark, never a field. Outside the wall photograph and the monogram it appears only as a 2px line or outline, or a hover fill on one pill. No orange backgrounds, cards or banners.
 
-**The Plaster Floor Rule.** Every surface is one of the grounds, the wall, or mount white. No pure white (#fff) or pure black surfaces; ink is #171513, not black.
+**The Plaster Floor Rule.** Every surface is one of the grounds, the wall, or mount white. No pure white (#fff) or pure black surfaces; ink is the logo's brown #3a3531, not black.
 
 ## Typography
 
@@ -165,7 +165,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 **Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
 
 ### Hierarchy
-- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set separately in comp units (112/2560 of the width, line 134) and on phones at clamp(2.6rem, 11.5vw, 3.4rem), 10ch, left-aligned.
+- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set separately in comp units (112/2560 of the width, line 134) and on upright screens at min(11.6vw, 7.4svh, 5rem), two balanced lines, centred above the shelf.
 - **Headline** (400, clamp(2.6rem, 5vw, 4.75rem)): bay titles in the walk and the piece page title. Section headings in closing bands step down to clamp(2rem, 3.4vw, 3rem).
 - **Title** (400, 1.6rem, 1.15): piece names on the collection grid.
 - **Lede** (400, 1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
@@ -192,7 +192,7 @@ Depth is physical and belongs to objects, not interface. Mounts cast short, low,
 
 ### Shadow Vocabulary
 - **Mount on ledge** (`0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 22px -14px rgba(40,32,24,0.45), 0 3px 6px -2px rgba(40,32,24,0.18)`): shelf mounts in the walk; the collection grid and piece page use the same recipe deepened (18/28/-18 and 30/40/-24).
-- **Sill drop** (`0 10px 14px -10px rgba(40,35,30,0.35)`): plaster sills under niches and the phone hero's ledge.
+- **Sill drop** (`0 10px 14px -10px rgba(40,35,30,0.35)`): plaster sills under niches.
 - **Glass ledge drop** (`0 16px 18px -14px rgba(40,36,30,0.4)`): the floating glass shelf under each piece card.
 
 ### Named Rules
@@ -208,7 +208,7 @@ Rectangles everywhere except two forms: the arch and the pill. The five niche cl
 
 ### Buttons (Pills)
 Quiet outlined capsules that fill with ink on hover.
-- **Shape:** fully round (999px), 1.5px border in soft graphite.
+- **Shape:** fully round (999px), 1.5px border in soft brown.
 - **Default:** transparent, ink text, Barlow 500 at 1.125rem, min height 48px.
 - **Hover:** fills ink, border ink, text plaster, 0.35s on the house ease-out.
 - **Solid:** ink fill and plaster text at rest; hover goes to deep kiln orange.
@@ -216,10 +216,10 @@ Quiet outlined capsules that fill with ink on hover.
 - **Hero pill:** the same capsule in comp units (2/2560 border, 42/2560 type); only one pill on the first screen.
 
 ### Piece Mount
-A photograph on mount white with 10-24px of mat, square corners, the mount-on-ledge shadow, and a faint reflection below (`-webkit-box-reflect`). It leans towards the pointer, lifts 8px and catches a glint (`data-tilt`, lib/tilt.js). Name below in the title serif (grid) or label sans (shelf), note in soft graphite.
+A photograph on mount white with 10-24px of mat, square corners, the mount-on-ledge shadow, and a faint reflection below (`-webkit-box-reflect`). It leans towards the pointer, lifts 8px and catches a glint (`data-tilt`, lib/tilt.js). Name below in the title serif (grid) or label sans (shelf), note in soft brown.
 
 ### Glass Ledge
-The surface pieces stand on: a pale glass top, a green-white front edge (white 1px over `rgba(150,182,178,0.85)` to `rgba(118,150,146,0.7)`) and a soft drop. Drawn with layered gradients behind the shelf strip in the walk, and as a pseudo-element under each piece card on collection pages.
+The surface pieces stand on: a pale glass top, a brown front edge (white 1px over `rgba(176,158,142,0.9)` to `rgba(128,110,95,0.75)`) and a soft drop. Drawn with layered gradients behind the shelf strip in the walk, and as a pseudo-element under each piece card on collection pages.
 
 ### Niche on a Sill
 An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by `--cb`. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
@@ -230,10 +230,10 @@ An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfc
 - **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
 
 ### Footer
-Store-wall background, large monogram (4.25rem wide) and wordmark at left, link columns at right from 900px, a soft-graphite line, link columns in Barlow 1.1rem, underline on hover.
+Brown background, white and orange logo, large monogram (4.25rem wide) and wordmark at left, link columns at right from 900px, a soft-brown line, link columns in Barlow 1.1rem, underline on hover.
 
 ### The Lamps (signature)
-The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.82 over 0.9s and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (3.8s) dresses the wall in front of you with the whole wall in view from the start, never zoomed in: bare plaster in the dark, the shelf slides home, the lamps ripple along the wall 0.17s apart and the pieces arrive nearly together, each in its own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. Daylight comes up and the headline rises word by word. On phones, which see one niche at a time, the camera walks the wall instead (5.1s). Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.
+The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.38 over 0.4s (0.95 during the flight) and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (3.8s) dresses the wall in front of you with the whole wall in view from the start, never zoomed in: bare plaster in the dark, the shelf slides home, the lamps ripple along the wall 0.17s apart and the pieces arrive nearly together, each in its own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. The headline rises word by word in white on the brown wall, then daylight turns the wall white and the words brown. Upright screens (TALL_QUERY in src/lib/walk.js: phones and portrait tablets) get the same wall put together two niches over three under a shorter shelf (assets/wall/tall-*, 1600 x 2700 units, composed from the wide photographs, not drawn), so all five are in view and the same opening plays. They also get the same scroll story: the flight into the Paintings niche, always inwards, then the walk with one collection to a screen, moved by scrolling or by a sideways swipe. Sizes there use svh so nothing hides behind the phone's toolbar. Phones on their side and reduced motion get the stacked version. Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.
 
 ### The pieces perform (signature)
 Point at a niche, or reach it by keyboard, and its pieces move once (1.5s), then the photograph closes over them again with its real shadows. Nothing on the wall ever moves by itself (owner's request). Nothing but the five niches and the shelf stands on this wall: the lower ledge with its statue, candles and box was removed at the owner's request because it read as clutter under the collection names.

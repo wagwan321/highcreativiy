@@ -27,6 +27,11 @@ export const wallDusk = photo('wall/wall-dusk')
 // The same wall before anything was put on it: lamps on with empty niches, lamps off with no shelf either.
 export const wallBare = photo('wall/wall-bare')
 export const wallBareDusk = photo('wall/wall-bare-dusk')
+// The same wall put together upright for phones: two niches over three under a shorter shelf, 1600 x 2700 units.
+export const tallLit = photo('wall/tall-lit')
+export const tallDusk = photo('wall/tall-dusk')
+export const tallBare = photo('wall/tall-bare')
+export const tallBareDusk = photo('wall/tall-bare-dusk')
 export const nichePhoto = (slug) => photo(`wall/niche-${slug}`)
 export const piecePhoto = (slug) => photo(`pieces/${slug}`)
 export const storePhoto = photo('pieces/store')

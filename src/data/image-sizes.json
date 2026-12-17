@@ -118,5 +118,21 @@
  "pieces/merry-and-bright": [
   3053,
   3818
+ ],
+ "wall/tall-lit": [
+  1800,
+  3037
+ ],
+ "wall/tall-dusk": [
+  1800,
+  3037
+ ],
+ "wall/tall-bare": [
+  1800,
+  3037
+ ],
+ "wall/tall-bare-dusk": [
+  1800,
+  3037
  ]
 }

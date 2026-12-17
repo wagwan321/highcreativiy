@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom'
 import Photo from './Photo.jsx'
 import Monogram from './Monogram.jsx'
 import MorphLink from './MorphLink.jsx'
-import { wallLit, wallDusk, wallBare, wallBareDusk } from '../data/photos.js'
-import { shelfSprite, spritesFor } from '../data/sprites.js'
+import { wallLit, wallDusk, wallBare, wallBareDusk, tallLit, tallDusk, tallBare, tallBareDusk } from '../data/photos.js'
+import { shelfSprite, tallShelf, spritesFor } from '../data/sprites.js'
 import { collections } from '../data/collections.js'
 import { scrollToY } from '../lib/scroll.js'
 import { GLIDE, gliding } from '../lib/still.js'
-import { WALK_QUERY, DIVE, LEAD, clamp01, ease, trail } from '../lib/walk.js'
+import { WALK_QUERY, TALL_QUERY, DIVE, LEAD, clamp01, ease, trail } from '../lib/walk.js'
 
 // The first viewport: the store wall, photographed twice from the same spot, lamps on and lamps off.
 // The two frames line up exactly, so any niche can be lit on its own by showing its piece of the lit frame.
@@ -22,16 +22,16 @@ const firstVisit = () => {
 // 'waiting' holds the opening until every picture is decoded, 'playing' runs it, 'done' is the resting page.
 function useOpening(lit, stage) {
   const [phase, setPhase] = useState(() => (firstVisit() ? 'waiting' : 'done'))
-  const [frame, setFrame] = useState('')
+  const [frame, setFrame] = useState(null)
   useEffect(() => {
     let live = true
     const bare = new Image()
-    bare.src = wallBare.src
+    bare.src = window.matchMedia(TALL_QUERY).matches ? tallBare.src : wallBare.src
     const decoded = [bare, ...stage.current.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))
     const patience = new Promise((r) => setTimeout(r, 4000))
     Promise.race([Promise.all(decoded), patience]).then(() => {
       if (!live) return
-      setFrame(lit.current?.currentSrc || wallLit.src)
+      setFrame({ '--lit-frame': `url("${lit.current?.currentSrc || wallLit.src}")`, '--bare-frame': `url("${bare.src}")` })
       setPhase((p) => (p === 'waiting' ? 'playing' : p))
     })
     return () => { live = false }
@@ -53,9 +53,9 @@ function useOpening(lit, stage) {
 }
 
 // Scrolling off the first screen flies the camera into the Paintings niche. The close-up of that niche
-// further down was framed as 441.6 x 662.4 of this photograph's 2560 x 1440, starting at 114.4, 542,
-// so the dive can land exactly on it and hand over without a cut.
-const SHOT = { x: 114.4, y: 542, w: 441.6 }
+// further down was framed as 441.6 x 662.4 of the photograph's units, starting 29.6 left of the niche's own
+// box and 40 above it (the box is 382 wide), so the dive can land exactly on it and hand over without a cut.
+const SHOT = { x: -29.6 / 382, y: -40 / 382, w: 441.6 / 382 }
 
 function useDive(hero, stage) {
   useEffect(() => {
@@ -74,16 +74,19 @@ function useDive(hero, stage) {
       const sticky = document.querySelector('.walk__sticky')
       if (!target || !sticky) return
       const e = ease(go)
-      const u = el.clientWidth / 2560
       const a = target.getBoundingClientRect()
       const s = sticky.getBoundingClientRect()
-      const end = a.width / (SHOT.w * u)
+      const n = getComputedStyle(wall.querySelector('.niche'))
+      const nw = parseFloat(n.width)
+      const x = wall.offsetLeft + parseFloat(n.left) + SHOT.x * nw
+      const y = wall.offsetTop + parseFloat(n.top) + SHOT.y * nw
+      const end = a.width / (SHOT.w * nw)
       // One straight push: the scale only ever grows, and the shift grows with it, so every point of the
       // wall travels along a line and nothing swings past its mark and back.
       const scale = Math.pow(end, e)
       const part = Math.abs(end - 1) > 0.001 ? (scale - 1) / (end - 1) : e
-      const dx = (a.left - s.left - end * SHOT.x * u) * part
-      const dy = (a.top - s.top - end * SHOT.y * u) * part
+      const dx = (a.left - s.left - wall.offsetLeft - end * (x - wall.offsetLeft)) * part
+      const dy = (a.top - s.top - wall.offsetTop - end * (y - wall.offsetTop)) * part
       wall.style.transform = e ? `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` : ''
       put('--words', clamp01(go * 3.2).toFixed(3))
       // The rest of the wall is swept clean from the far side, leaving the niche we came for.
@@ -93,7 +96,7 @@ function useDive(hero, stage) {
       el.toggleAttribute('data-diving', go > 0.12)
       document.documentElement.toggleAttribute('data-arrived', leave > 0.6)
     }
-    const run = trail(() => clamp01(window.scrollY / (window.innerHeight * DIVE)), draw, 14)
+    const run = trail(() => clamp01(window.scrollY / (el.offsetHeight * DIVE)), draw, 14)
     const wake = () => { if (mq.matches) run.wake() }
     const reset = () => {
       run.stop()
@@ -229,18 +232,17 @@ export default function StoreWall() {
         </nav>
       </div>
 
-      {/* On phones this strip scrolls sideways: you walk along the wall niche by niche. */}
       <div className="hero__wall">
         <div ref={stage} className="stage" onPointerMove={followGloss}>
-        <div className="stage__camera" style={frame ? { '--lit-frame': `url("${frame}")`, '--bare-frame': `url("${wallBare.src}")` } : undefined}>
-          <Photo ref={lit} photo={wallLit} className="stage__frame stage__frame--lit" sizes="(max-width: 699px) 1300px, 170vw" loading="eager" fetchPriority="high" />
+        <div className="stage__camera" style={frame ?? undefined}>
+          <Photo ref={lit} photo={wallLit} tall={tallLit} tallSizes="148vw" className="stage__frame stage__frame--lit" sizes="170vw" loading="eager" fetchPriority="high" />
           <div className="stage__frame stage__frame--dusk">
-            <Photo photo={wallDusk} sizes="(max-width: 699px) 1300px, 100vw" loading="eager" />
+            <Photo photo={wallDusk} tall={tallDusk} tallSizes="75vw" sizes="100vw" loading="eager" />
           </div>
           {opening && (
             <>
-              <div className="stage__frame stage__bare"><Photo photo={wallBareDusk} sizes="(max-width: 699px) 1300px, 130vw" loading="eager" /></div>
-              <Sprite s={shelfSprite} className="stage__shelf" />
+              <div className="stage__frame stage__bare"><Photo photo={wallBareDusk} tall={tallBareDusk} tallSizes="75vw" sizes="130vw" loading="eager" /></div>
+              <picture><source media={TALL_QUERY} srcSet={tallShelf} /><Sprite s={shelfSprite} className="stage__shelf" /></picture>
             </>
           )}
           <span className="stage__gloss" aria-hidden="true"><i /></span>

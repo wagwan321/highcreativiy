@@ -11,6 +11,8 @@ const sprite = (name) => {
 }
 
 export const shelfSprite = sprite('shelf')
+// The shorter shelf of the upright wall. Its place is in stage.css.
+export const tallShelf = urls['/assets/sprites/shelf-tall.webp']
 
 // Back to front, as they stand.
 export const spritesFor = Object.fromEntries(Object.entries({

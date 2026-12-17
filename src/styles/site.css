@@ -48,17 +48,17 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   justify-content: space-between;
   gap: 1.5rem;
   padding: 0.9rem clamp(1.25rem, 3vw, 2.5rem);
-  background: rgba(217, 216, 212, 0.88);
+  background: rgba(243, 240, 236, 0.9);
   backdrop-filter: blur(10px) saturate(1.2);
   -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  border-bottom: 1px solid rgba(74, 72, 69, 0.14);
+  border-bottom: 1px solid rgba(58, 53, 49, 0.14);
 }
 .site-header__brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
 .site-header__brand .monogram { width: 2.5rem; }
 .site-header__brand .wordmark { font-size: 1.35rem; white-space: nowrap; }
 .site-header__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-family: var(--serif-mark); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
 .site-header__nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; }
-.site-header__nav a:hover, .site-header__nav a.active { text-decoration: underline; }
+.site-header__nav a:hover, .site-header__nav a.active { text-decoration: underline; text-decoration-color: var(--shelf); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
 .page { background: url('/assets/ground/plaster.webp') 0 0 / 900px 780px, var(--ground); }
 
@@ -78,7 +78,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .walk {
   position: relative;
   background:
-    radial-gradient(120% 70% at 50% 0%, var(--ground-lit) 0%, rgba(230, 229, 226, 0) 70%),
+    radial-gradient(120% 70% at 50% 0%, var(--ground-lit) 0%, rgba(250, 248, 245, 0) 70%),
     url('/assets/ground/plaster.webp') 0 0 / 900px 780px,
     var(--ground);
 }
@@ -146,8 +146,8 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   position: relative;
   /* A glass ledge: the top surface the mats stand on, its green-white front edge, a soft shadow. */
   background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(214, 228, 226, 0.5)) 0 calc(var(--h) - 4px) / 100% 12px no-repeat,
-    linear-gradient(to bottom, #fff 0 1px, rgba(150, 182, 178, 0.85) 1px, rgba(118, 150, 146, 0.7)) 0 calc(var(--h) + 8px) / 100% 5px no-repeat,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(228, 218, 208, 0.55)) 0 calc(var(--h) - 4px) / 100% 12px no-repeat,
+    linear-gradient(to bottom, #fff 0 1px, rgba(176, 158, 142, 0.9) 1px, rgba(128, 110, 95, 0.75)) 0 calc(var(--h) + 8px) / 100% 5px no-repeat,
     linear-gradient(to bottom, rgba(60, 56, 50, 0.16), rgba(60, 56, 50, 0)) 0 calc(var(--h) + 13px) / 100% 18px no-repeat;
 }
 .shelf::-webkit-scrollbar { display: none; }
@@ -158,7 +158,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   display: block;
   height: var(--h);
   padding: 10px;
-  background: #f6f4f0;
+  background: var(--mat);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 14px 22px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18);
   margin-bottom: 2.1rem;
   -webkit-box-reflect: below 1px linear-gradient(transparent 94%, rgba(0, 0, 0, 0.2));
@@ -201,10 +201,10 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   align-items: flex-start;
   white-space: nowrap;
 }
-.walk.is-walking .walk__plaque { color: #fff8f0; font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
+.walk.is-walking .walk__plaque { color: var(--mat); text-shadow: 0 1px 3px rgba(84, 28, 0, 0.5); font-weight: 600; font-size: 1.25rem; line-height: 1.5; }
 .walk.is-walking .walk__plaque:hover { border-bottom-color: rgba(255, 248, 240, 0.5); }
-.walk.is-walking .walk__plaque[aria-current='true'] { color: #fff8f0; border-bottom-color: #fff8f0; }
-.walk.is-walking .walk__plaque:focus-visible { outline-color: #fff8f0; }
+.walk.is-walking .walk__plaque[aria-current='true'] { color: var(--mat); border-bottom-color: var(--mat); }
+.walk.is-walking .walk__plaque:focus-visible { outline-color: var(--mat); }
 .walk.is-walking .walk__track {
   flex: 1;
   flex-direction: row;
@@ -247,6 +247,40 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   transition: opacity 0.5s var(--ease-soft) calc(0.22s + var(--i, 0) * 0.11s), transform 1.15s var(--ease-out) calc(0.22s + var(--i, 0) * 0.11s);
 }
 
+/* Upright screens walk the same wall, one niche to a screen: the shelf with the names, the niche the flight
+   lands in, its name, and its pieces on the glass. Everything fits above the phone's toolbar (svh). Sizes follow
+   from the niche width (--w) as on wide screens, so the hand-over from the first screen stays exact. */
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) {
+  .walk.is-walking {
+    height: calc(var(--n) * 80vh + 55vh);
+    --w: min(64vw, calc((100svh - 18.6rem) / 1.69));
+    --beam-y: calc(0.9rem + max(0px, 100svh - 1.69 * var(--w) - 22.5rem) * 0.35);
+    --beam-h: calc(var(--w) * 0.2355);
+    --bar: calc(var(--beam-y) + var(--beam-h));
+  }
+  .walk.is-walking .walk__sticky { touch-action: pan-y; }
+  .walk.is-walking .walk__plaques {
+    justify-content: safe center;
+    gap: 1.15rem;
+    padding: calc(var(--beam-y) + var(--beam-h) * 0.335 - 1.15rem) 1.25rem 0;
+    overflow: hidden;
+  }
+  .walk.is-walking .walk__plaque { flex: none; padding: 0.35rem 0.1rem 0.1rem; font-size: 1.0625rem; transform: translate3d(var(--slide, 0px), 0, 0); }
+  .walk.is-walking .bay { display: flex; flex-direction: column; align-items: center; gap: 0; padding: calc(var(--w) * 0.043) 1.25rem 0; }
+  .walk.is-walking .bay__niche { align-self: center; justify-self: auto; transform: perspective(900px) translate3d(calc(var(--d, 0) * 22vw), 0, 0) rotateY(calc(var(--d, 0) * -42deg)); }
+  .walk.is-walking .bay__body { align-items: center; gap: 0.7rem; padding-top: 0.8rem; width: 100%; text-align: center; }
+  .walk.is-walking .bay__title { font-size: clamp(2rem, 10.4vw, 3.4rem); line-height: 1.08; white-space: nowrap; }
+  .walk.is-walking .bay__line { display: none; }
+  .walk.is-walking .shelf { --h: 104px; order: 2; justify-content: center; gap: 0.9rem; margin: 0.1rem 0 0; padding: 0 0 0.9rem; }
+  .walk.is-walking .shelf__mat { padding: 6px; margin-bottom: 0; }
+  .walk.is-walking .shelf__name, .walk.is-walking .shelf__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .walk.is-walking .bay .pill { order: 3; }
+}
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) and (min-height: 760px) {
+  .walk.is-walking { --w: min(64vw, calc((100svh - 23rem) / 1.69)); --beam-y: calc(0.9rem + max(0px, 100svh - 1.69 * var(--w) - 25.5rem) * 0.3); }
+  .walk.is-walking .bay__line { display: block; max-width: 32ch; font-size: 1.15rem; line-height: 1.4; }
+}
+
 /* ---------- the store: where, when, how to call ---------- */
 .store-facts { margin: 0.4rem 0; display: grid; gap: 0.9rem; font-size: 1.2rem; line-height: 1.45; }
 .store-facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
@@ -265,9 +299,9 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   border: 0;
   overflow: hidden;
   cursor: pointer;
-  background: #e8e3db;
+  background: #efe9e2;
   border-radius: 50% 50% 0 0 / 33.3% 33.3% 0 0;
-  box-shadow: 0 10px 0 -1px #efedea, 0 11px 0 -1px #cfccc7, 0 24px 20px -14px rgba(40, 32, 24, 0.35);
+  box-shadow: 0 10px 0 -1px #ffffff, 0 11px 0 -1px #d8cfc6, 0 24px 20px -14px rgba(40, 32, 24, 0.35);
   transition: border-radius 0.7s var(--ease-out);
 }
 .store-map__frame::after {
@@ -282,18 +316,18 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 }
 .store-map__frame:focus-visible { outline-offset: 6px; }
 .store-map svg { display: block; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.store-map__sea { fill: #d3d6d3; stroke: #b9beba; stroke-width: 2; }
-.store-map__river { stroke: #c7ccc9; stroke-width: 6; }
-.store-map__road { stroke: #bdb4a8; stroke-width: 2; stroke-dasharray: 1.02; }
-.store-map__road--b { stroke: #aba195; stroke-width: 3.4; }
-.store-map__road--a { stroke: #9b9288; stroke-width: 2.6; }
+.store-map__sea { fill: #dfd5ca; stroke: #c9bbad; stroke-width: 2; }
+.store-map__river { stroke: #dfd5ca; stroke-width: 6; }
+.store-map__road { stroke: #cbbcae; stroke-width: 2; stroke-dasharray: 1.02; }
+.store-map__road--b { stroke: #b39f8e; stroke-width: 3.4; }
+.store-map__road--a { stroke: #a28c7a; stroke-width: 2.6; }
 .store-map__pin { fill: var(--shelf); }
 .store-map__pin circle { fill: var(--plaster); }
 .store-map__ring { stroke: var(--shelf); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .store-map__shade { fill: rgba(58, 47, 34, 0.28); }
-.store-map text { fill: #6f675d; font-family: var(--serif-display); font-size: 23px; }
+.store-map text { fill: var(--ink-soft); font-family: var(--serif-display); font-size: 23px; }
 .store-map .store-map__small { font-size: 20px; }
-.store-map .store-map__here { fill: var(--ink); font-family: var(--serif-mark); font-weight: 700; font-size: 31px; letter-spacing: -0.02em; paint-order: stroke; stroke: #e8e3db; stroke-width: 8px; }
+.store-map .store-map__here { fill: var(--ink); font-family: var(--serif-mark); font-weight: 700; font-size: 31px; letter-spacing: -0.02em; paint-order: stroke; stroke: #efe9e2; stroke-width: 8px; }
 .store-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.5) sepia(0.14); animation: hc-map-live 0.7s var(--ease-soft) backwards; }
 .store-map.is-live .store-map__frame { border-radius: 6px; cursor: auto; }
 .store-map.is-live .store-map__frame::after { opacity: 0; }
@@ -346,7 +380,10 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   display: grid;
   gap: 2.5rem;
   padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem) 2rem;
-  background: var(--wall);
+  /* The logo as the store shows it: orange and white, standing on its brown. */
+  --ink: var(--white);
+  --ink-soft: #c6bab0;
+  background: var(--brown);
   color: var(--ink);
 }
 .site-footer__legal { grid-column: 1 / -1; }
@@ -399,7 +436,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   display: block;
   aspect-ratio: 4 / 5;
   padding: 14px;
-  background: #f6f4f0;
+  background: var(--mat);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 28px -18px rgba(40, 32, 24, 0.5), 0 3px 8px -3px rgba(40, 32, 24, 0.2);
   transition: transform 0.6s var(--ease-out);
 }
@@ -429,7 +466,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 }
 .piece__mat {
   padding: clamp(14px, 2vw, 24px);
-  background: #f6f4f0;
+  background: var(--mat);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 40px -24px rgba(40, 32, 24, 0.55), 0 4px 10px -4px rgba(40, 32, 24, 0.2);
   justify-self: center;
 }
@@ -498,8 +535,8 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   bottom: 0;
   height: 22px;
   background:
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(214, 228, 226, 0.5)) 0 0 / 100% 15px no-repeat,
-    linear-gradient(to bottom, #fff 0 1px, rgba(150, 182, 178, 0.85) 1px, rgba(118, 150, 146, 0.7)) 0 15px / 100% 6px no-repeat;
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.75), rgba(228, 218, 208, 0.55)) 0 0 / 100% 15px no-repeat,
+    linear-gradient(to bottom, #fff 0 1px, rgba(176, 158, 142, 0.9) 1px, rgba(128, 110, 95, 0.75)) 0 15px / 100% 6px no-repeat;
   box-shadow: 0 16px 18px -14px rgba(40, 36, 30, 0.4);
   z-index: -1;
 }
@@ -516,6 +553,64 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   margin: calc(var(--cb, 0%) * -1.5 - 2px) 1% 0;
   position: relative;
   border-radius: 2px;
-  background: linear-gradient(to bottom, #f3f2ef, #dedcd8 70%, #cfccc7);
+  background: linear-gradient(to bottom, #ffffff, #ece6df 70%, #d8cfc6);
   box-shadow: 0 10px 14px -10px rgba(40, 35, 30, 0.35);
+}
+
+/* ---------- inner pages on a phone ----------
+   Last in the file, so it wins over the page rules above. Two pieces across, the collection's niche beside its
+   name, and photos sized so the words and the button come into view without a long scroll. */
+@media (max-width: 699px) {
+  .piece, .more, .other-niches, .season > h2, .season__line, .visit-band__body, .visit__body, .site-footer { padding-inline: 1.25rem; }
+  .col-intro { grid-template-columns: minmax(0, 38vw) minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 1.25rem 1rem; }
+  .col-intro__niche { width: 100%; }
+  .col-intro h1 { font-size: clamp(2rem, 9.4vw, 3.6rem); line-height: 1.04; }
+  .col-intro .lede { margin-top: 0.75rem; font-size: 1.1rem; line-height: 1.4; }
+  .col-intro__count { margin-top: 0.6rem; }
+  .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.9rem 1.1rem; padding: 1.5rem 1.25rem 3rem; }
+  .piece-card__link { gap: 0.55rem; }
+  .piece-card__mat { padding: 8px; }
+  .piece-card__stand { padding-bottom: 16px; }
+  .piece-card__name { font-size: 1.25rem; }
+  .piece-card__note { font-size: 1rem; line-height: 1.35; }
+  .piece-card__ask { padding-block: 0.35rem; margin-top: 0; }
+  .season > h2 { padding-top: 1.5rem; }
+
+  .piece { gap: 1.5rem; padding-block: 1.25rem 2.5rem; }
+  .piece__mat { padding: 10px; }
+  .piece__mat img { max-height: 54svh; }
+  .piece__body { gap: 0.75rem; }
+  .piece__body h1 { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+
+  /* Where the wall is simply stacked: rows of pieces run off the edge of the screen, and the bar names the rest. */
+  .walk:not(.is-walking) .walk__plaques { display: none; }
+  .walk:not(.is-walking) .shelf, .more .shelf { width: calc(100% + 2.5rem); margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .other-niches { padding-block: 2.25rem 3rem; }
+  .other-niches h2 { margin-bottom: 1.25rem; }
+  .other-niches ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .other-niches .niche-seat { max-width: 130px; }
+
+  .visit-band__photo, .visit__photo { height: 38svh; }
+  .visit-band__body, .visit__body { padding-block: 2rem; }
+  .visit-band .store-map, .visit .store-map { margin-bottom: 2.5rem; }
+  .site-footer { gap: 2rem; padding-block: 2.5rem 1.5rem; }
+}
+
+/* Tablets held upright: a little more air under the button, and larger pieces on the glass. */
+@media (min-width: 600px) and (max-width: 899px) and (max-aspect-ratio: 4/5) and (min-height: 900px) {
+  .walk.is-walking { --w: min(64vw, calc((100svh - 30rem) / 1.69)); }
+  .walk.is-walking .shelf { --h: 150px; }
+  .walk.is-walking .bay__line { font-size: 1.3rem; }
+}
+
+/* A phone on its side: niche and words next to each other, so each collection fits the short screen. */
+@media (max-height: 559px) and (min-aspect-ratio: 4/3) {
+  .walk:not(.is-walking) .walk__plaques { display: none; }
+  .bay { grid-template-columns: minmax(0, 46vh) minmax(0, 1fr); align-items: center; gap: 2.5rem; padding-block: 1.5rem; }
+  .bay__niche { width: 100%; }
+  .bay__body { gap: 0.7rem; }
+  .bay__title { font-size: 2.4rem; }
+  .bay__line { font-size: 1.1rem; }
+  .bay .shelf { --h: 120px; margin-top: 0.4rem; }
+  .bay .shelf__name, .bay .shelf__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

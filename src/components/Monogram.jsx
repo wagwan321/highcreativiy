@@ -1,4 +1,4 @@
-// The store's own HC monogram, traced from its Instagram artwork: orange H, dark C crossing its foot.
+// The store's own HC monogram, traced from its Instagram artwork: orange H, and a C crossing its foot that is brown on white and white on brown.
 export default function Monogram({ className = '' }) {
   return (
     <svg className={`monogram ${className}`} viewBox="17 15 250 220" aria-hidden="true" focusable="false">

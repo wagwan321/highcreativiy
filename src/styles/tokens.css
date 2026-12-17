@@ -1,19 +1,25 @@
 :root {
-  /* Grounds below the first screen: the comp's neutral plaster, lightened a step so the site stays bright. */
-  --ground: #d9d8d4;
-  --ground-deep: #cdcbc6;
-  --ground-lit: #e6e5e2;
-  /* The store: warm grey plaster wall, chalk-white niches, one lacquered orange shelf, graphite type. */
-  --wall: #c9c5bf;
-  --wall-deep: #9b9288;
-  --plaster: #f3f1ed;
-  --plaster-warm: #e9e4dc;
-  --shelf: #e2611f;
-  --shelf-deep: #b7481c;
-  --ink: #171513;
-  --ink-soft: #4a4845;
-  --plaque: #3a2f22;
-  --glass: rgba(214, 228, 226, 0.55);
+  /* The three colours of the store's own logo, read off its Instagram picture: the orange H, the white C and
+     the brown they stand on. Everything else here is one of them, lightened or deepened. */
+  --orange: #e66020;
+  --white: #eeece9;
+  --brown: #3a3531;
+
+  /* White: the wall by day and every page ground. */
+  --ground: #f3f0ec;
+  --ground-deep: #e8e2db;
+  --ground-lit: #faf8f5;
+  --wall-day: #eae5e0;
+  --wall-deep: #a3968a;
+  --plaster: var(--white);
+  --mat: #fffefc;
+  /* Orange: the lacquered shelf, and small touches. */
+  --shelf: var(--orange);
+  --shelf-deep: #b8440f;
+  /* Brown: type, solid buttons, the footer, and the wall with its lamps off. */
+  --ink: var(--brown);
+  --ink-soft: #6a5f56;
+  --plaque: var(--brown);
 
   --serif-display: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
   --serif-mark: 'Inria Serif', 'Libre Caslon Text', Georgia, serif;
