@@ -11,8 +11,8 @@ export default function Shelf({ collection, pieces = collection.pieces, size = '
             <span className="shelf__mat" data-morph="piece" data-tilt>
               <Photo photo={p.photo} alt={p.alt} sizes="240px" />
             </span>
-            <span className="shelf__name">{p.name}</span>
-            <span className="shelf__note">{p.note}</span>
+            {p.name && <span className="shelf__name">{p.name}</span>}
+            {p.note && <span className="shelf__note">{p.note}</span>}
           </MorphLink>
         </li>
       ))}

@@ -18,9 +18,11 @@ export default function Piece() {
         <article className="piece" key={p.slug}>
           <div className="piece__mat" data-tilt data-morph="piece" style={{ viewTransitionName: 'piece' }}><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 900px) 52vw, 92vw" loading="eager" fetchPriority="high" /></div>
           <div className="piece__body">
-            <h1>{p.name}</h1>
-            <p className="lede">{p.note}</p>
-            <p className="piece__from">From the <Link viewTransition to={`/collections/${c.slug}`}>{c.name.toLowerCase()}</Link> collection</p>
+            <h1>{p.name ?? c.name}</h1>
+            {p.note && <p className="lede">{p.note}</p>}
+            {p.name
+              ? <p className="piece__from">From the <Link viewTransition to={`/collections/${c.slug}`}>{c.name.toLowerCase()}</Link> collection</p>
+              : <p className="piece__from">One of {c.pieces.length} pieces in this collection. <Link viewTransition to={`/collections/${c.slug}`}>See them all</Link></p>}
             <p>Sizes, finishes and availability change with each piece. Message us on WhatsApp for the price or to order, and we will answer with the details and a photo from the store.</p>
             <a className="pill pill--solid pill--large" href={orderLink(p, c)} target="_blank" rel="noreferrer">Ask the price or order</a>
             <p className="piece__visit">Or see it in person at our store. <Link viewTransition to="/visit">Plan your visit</Link></p>

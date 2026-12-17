@@ -50,6 +50,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 ## Evidence on Hand
 
 - Site photos in assets/wall and assets/pieces, re-photographed with Higgsfield on 2026-12-17 from the Instagram originals; full-size masters in assets/masters (not in git). Instagram post images and reel frames in assets/img (paintings, wall faces, calligraphy relief, vase, sculpture, tic-tac-toe set, chocolate domes, gift boxes, baptism plaques, figurines, candles, store interior). Originals in assets/ig.
+- Piece names: only the store's own. Every post, caption, on-screen title and reel was read on 2026-12-17; they name the painted metal faces, the chocolate gift box, the tic-tac-toe game, the baptism souvenirs and (as slogans) the six Christmas arrangements. The other ten pieces have no published name, so the site shows none (owner, 2026-12-17). Never invent one.
 - No testimonials, prices, press or customer counts exist. Do not fabricate any.
 - Christmas: six chocolate arrangements from the store's posts of 14 December 2026, named with the words on those posts, re-photographed with Higgsfield from the originals (assets/ig/x-dec14-*). They leave the site by themselves after 6 January 2027 (CHRISTMAS_ENDS in src/data/collections.js).
 - Custom family line-art portraits appear in a reel but show real customers' likenesses; do not use those frames.

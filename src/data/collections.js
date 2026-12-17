@@ -1,6 +1,6 @@
-// Store content. The painted metal faces, the chocolate gift box and the tic-tac-toe game carry the store's own
-// wording from Instagram. The other names and notes describe what the photos show; the owner still has to
-// confirm them, and all sizes: none are posted (see PRODUCT.md).
+// Store content. A piece has a name only when the store has given it one: every name here is the store's own
+// wording from Instagram. The rest go without (the owner's rule, 2026-12-17). To name one, add
+// name: '...' (and note: '...' for a line under it). No sizes are posted either (see PRODUCT.md).
 import { nichePhoto, piecePhoto } from './photos.js'
 
 export const PHONE = '+961 3 686 473'
@@ -25,10 +25,13 @@ export const STORE_CLOSED = 'Closed on Sunday'
 // The Christmas arrangements take themselves off the site after this day. Bring them back next year by moving it.
 const CHRISTMAS_ENDS = new Date(2027, 0, 6, 23, 59)
 
-// WhatsApp is for prices and orders only (the owner's rule): every WhatsApp link names the piece it is about.
+// WhatsApp is for prices and orders only (the owner's rule): every message says which piece it is about,
+// by its name, or by a link to its page when it has none.
 export function orderLink(piece, collection) {
   const what = piece.season ? `"${piece.name}" ${piece.season} arrangement` : `${piece.name} (${collection.name})`
-  const message = `Hello High Creativity, I saw the ${what} on your website. I'd like to ask about the price and how to order it.`
+  const page = `${window.location.origin}/collections/${collection.slug}/${piece.slug}`
+  const seen = piece.name ? `I saw the ${what} on your website.` : `I saw this piece on your website, in ${collection.name}: ${page}`
+  const message = `Hello High Creativity, ${seen}${piece.name ? ' ' : '\n'}I'd like to ask about the price and how to order it.`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
@@ -38,12 +41,9 @@ const catalogue = [
     name: 'Paintings',
     line: 'Figures in motion, bold colour and a little drama, framed and ready to hang.',
     pieces: [
-      { slug: 'lady-in-red', name: 'Lady in red', note: 'Framed painting',
-        alt: 'Framed painting of a seated woman in a red dress with a glass of wine under a street lamp' },
-      { slug: 'woman-with-umbrella', name: 'Woman with umbrella', note: 'Painting, wood frame',
-        alt: 'Framed painting of a dancing woman with a blue umbrella, her blue skirt covered in yellow flowers' },
-      { slug: 'cubist-portrait', name: 'Cubist portrait', note: 'Art print',
-        alt: 'Cubist-style portrait print in blue, green, red and black' },
+      { slug: 'painting-1', alt: 'Framed painting of a seated woman in a red dress with a glass of wine under a street lamp' },
+      { slug: 'painting-2', alt: 'Framed painting of a dancing woman with a blue umbrella, her blue skirt covered in yellow flowers' },
+      { slug: 'painting-3', alt: 'Cubist-style portrait print in blue, green, red and black' },
     ],
   },
   {
@@ -53,8 +53,7 @@ const catalogue = [
     pieces: [
       { slug: 'layered-faces', name: 'Painted metal faces', note: 'Wall pieces, from a set of six',
         alt: 'Two painted metal wall faces in a cubist style, painted in blue, ochre, orange and black' },
-      { slug: 'calligraphy-relief', name: 'Calligraphy relief', note: 'Arabic script over a geometric field',
-        alt: 'Geometric relief panel with gold Arabic calligraphy over grey, red and blue blocks' },
+      { slug: 'wall-sculpture-2', alt: 'Geometric relief panel with gold Arabic calligraphy over grey, red and blue blocks' },
     ],
   },
   {
@@ -62,10 +61,8 @@ const catalogue = [
     name: 'Art objects',
     line: 'Things for a shelf or a table that change the room around them.',
     pieces: [
-      { slug: 'sculpted-vase', name: 'Sculpted vase', note: 'Glazed ceramic, gloss red',
-        alt: 'Glossy red ceramic vase with sharp sculpted ridges on one side, on a plaster ledge' },
-      { slug: 'embrace-sculpture', name: 'Embrace sculpture', note: 'Black lacquer on a stone base',
-        alt: 'Tall black lacquered sculpture, an upright figure of eight with two spheres, on a stone base' },
+      { slug: 'art-object-1', alt: 'Glossy red vase with sharp sculpted ridges on one side, on a plaster ledge' },
+      { slug: 'art-object-2', alt: 'Tall glossy black sculpture, an upright figure of eight with two spheres' },
       { slug: 'tic-tac-toe', name: 'Tic-tac-toe game', note: 'A little fun for the table when guests come over',
         alt: 'Black tic-tac-toe board with orange crosses and teal rings on an orange surface' },
     ],
@@ -75,12 +72,10 @@ const catalogue = [
     name: 'Chocolate',
     line: 'Arrangements for every celebration, in the slate and orange boxes that carry the house monogram.',
     pieces: [
-      { slug: 'orange-domes', name: 'Orange domes', note: 'Filled chocolates, speckled shell',
-        alt: 'Close-up of glossy orange chocolate domes with a speckled finish' },
+      { slug: 'chocolate-1', alt: 'Close-up of glossy orange chocolate domes with a speckled finish' },
       { slug: 'monogram-box', name: 'Chocolate gift box', note: 'Slate lid, orange edge',
         alt: 'Two slate gift boxes with an orange stripe and the HC High Creativity monogram on the lid' },
-      { slug: 'sleeve-box', name: 'Sleeve box', note: 'A slim line of wrapped pieces',
-        alt: 'Long orange sleeve box printed with the HC monogram, slid open on a row of wrapped chocolates' },
+      { slug: 'chocolate-3', alt: 'Long orange sleeve box printed with the HC monogram, slid open on a row of wrapped chocolates' },
       // Named with the store's own words, from its posts of 14 December 2026.
       { slug: 'merry-and-bright', season: 'Christmas', name: 'Merry and bright', note: 'Glass bowl, red bauble, our own ribbon',
         alt: 'Wide glass bowl of chocolates wrapped in green, orange and brown, with a red glitter bauble on top and an orange High Creativity ribbon around the rim' },
@@ -103,12 +98,10 @@ const catalogue = [
     name: 'Faith & keepsakes',
     line: 'A symbol of faith, a memory to keep. Souvenirs for baptisms and communions, figurines and candles.',
     pieces: [
-      { slug: 'baptism-plaques', name: 'Baptism plaques', note: 'Gold relief on white, wheat motif',
+      { slug: 'baptism-souvenirs', name: 'Baptism souvenirs', note: 'Gold relief on white, wheat motif',
         alt: 'White plaque with a gold relief of the Virgin Mary and ears of wheat' },
-      { slug: 'figurines', name: 'Figurines', note: 'The Holy Family, the Virgin and more',
-        alt: 'White porcelain figurines of the Holy Family and the Virgin and Child on a glass shelf' },
-      { slug: 'pillar-candles', name: 'Pillar candles', note: 'Ivory, ribbed, several heights',
-        alt: 'Four ivory ribbed pillar candles of different heights' },
+      { slug: 'keepsake-2', alt: 'White figurines of the Holy Family and the Virgin and Child on a glass shelf' },
+      { slug: 'keepsake-3', alt: 'Four ivory ribbed pillar candles of different heights' },
     ],
   },
 ]
