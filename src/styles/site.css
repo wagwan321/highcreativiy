@@ -247,6 +247,16 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   transition: opacity 0.5s var(--ease-soft) calc(0.22s + var(--i, 0) * 0.11s), transform 1.15s var(--ease-out) calc(0.22s + var(--i, 0) * 0.11s);
 }
 
+/* ---------- the store: where, when, how to call ---------- */
+.store-facts { margin: 0.4rem 0; display: grid; gap: 0.9rem; font-size: 1.2rem; line-height: 1.45; }
+.store-facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
+.store-facts dt { color: var(--ink-soft); }
+.store-facts dd { margin: 0; font-weight: 500; }
+.store-facts a { color: inherit; text-underline-offset: 0.2em; }
+/* Google's map, with its colours quietened to sit beside the plaster. */
+.store-map { background: var(--ground-deep); }
+.store-map iframe { display: block; width: 100%; height: clamp(340px, 58vh, 560px); border: 0; filter: saturate(0.55) sepia(0.14); }
+
 /* ---------- visit band ---------- */
 .visit-band {
   display: grid;
@@ -258,9 +268,6 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .visit-band__body { padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; justify-content: center; }
 .visit-band__body h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); }
 .visit-band__body p { margin: 0; max-width: 40ch; font-size: 1.3rem; line-height: 1.5; }
-.visit-band__body .visit-band__hours { font-weight: 500; }
-.visit-band__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
-.visit-band__more { font-size: 1.0625rem; color: var(--ink-soft); }
 @media (min-width: 900px) {
   .visit-band { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr); height: min(78vh, 720px); min-height: 520px; }
   .visit-band__body { padding-block: 3rem; }
@@ -311,6 +318,13 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem);
+}
+/* With a season on show the page has two groups; both keep to three across, so the cards match. */
+.season > h2, .season__line { margin: 0; padding-inline: clamp(1.25rem, 6vw, 6rem); }
+.season > h2 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); padding-top: 2rem; }
+.season__line { margin-top: 0.8rem; font-size: 1.2rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .season .pieces, .season + .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .piece-card { display: grid; gap: 0.3rem; align-content: start; }
 .piece-card__link { display: grid; gap: 0.8rem; color: var(--ink); text-decoration: none; }
@@ -369,15 +383,9 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .visit__body { padding: clamp(2rem, 6vw, 6rem) clamp(1.25rem, 6vw, 6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; justify-content: center; }
 .visit__body h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
 .visit__body p { margin: 0; max-width: 42ch; font-size: 1.2rem; line-height: 1.55; }
-.visit__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
-.visit__facts { margin: 0.4rem 0; display: grid; gap: 0.9rem; font-size: 1.2rem; line-height: 1.45; }
-.visit__facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
-.visit__facts dt { color: var(--ink-soft); }
-.visit__facts dd { margin: 0; font-weight: 500; }
-.visit__facts a { color: inherit; text-underline-offset: 0.2em; }
 .visit__ig { color: var(--ink-soft); }
 @media (min-width: 900px) {
-  .visit { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: calc(100vh - 70px); }
+  .visit { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: min(74vh, 720px); }
   /* The words set the height, so the buttons stay on the first screen; the photo fills whatever that is. */
   .visit__photo { height: 100%; position: relative; }
   .visit__photo img { position: absolute; inset: 0; }

@@ -101,9 +101,8 @@
   pointer-events: auto;
 }
 .stage__nav-link:hover { text-decoration: underline; }
-.stage__nav-link--collections { left: calc(1922 * var(--u)); width: calc(218 * var(--u)); }
-.stage__nav-link--visit { left: calc(2176 * var(--u)); width: calc(96 * var(--u)); }
-.stage__nav-link--whatsapp { left: calc(2310 * var(--u)); width: calc(204 * var(--u)); }
+.stage__nav-link--collections { left: calc(2164 * var(--u)); width: calc(218 * var(--u)); }
+.stage__nav-link--visit { left: calc(2418 * var(--u)); width: calc(96 * var(--u)); }
 
 /* Five niches at eye height. --l is each arch's left edge in the photograph. */
 .stage__niches { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
@@ -209,7 +208,6 @@
   .stage__monogram { width: 2.5rem; }
   .stage__wordmark { font-size: 1.15rem; white-space: nowrap; }
   .stage__nav { inset: auto; pointer-events: auto; display: flex; gap: 1.1rem; justify-self: end; }
-  .stage__nav-link--collections { display: none; }
   .stage__nav-link { position: static; width: auto; height: auto; font-size: 1rem; line-height: 1.6; padding-block: 0.6rem; }
   .stage__headline {
     margin: 2.4rem 0 0;

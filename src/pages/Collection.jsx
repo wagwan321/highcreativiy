@@ -4,12 +4,31 @@ import SiteFooter from '../components/SiteFooter.jsx'
 import Photo from '../components/Photo.jsx'
 import MorphLink from '../components/MorphLink.jsx'
 import NotFound from './NotFound.jsx'
-import { collections, findCollection, whatsappLink, pieceMessage } from '../data/collections.js'
+import { collections, findCollection, orderLink } from '../data/collections.js'
+
+function Pieces({ collection: c, pieces, label }) {
+  return (
+    <ul className="pieces" aria-label={label}>
+      {pieces.map((p) => (
+        <li key={p.slug} className="piece-card">
+          <MorphLink to={`/collections/${c.slug}/${p.slug}`} morph="piece" className="piece-card__link">
+            <span className="piece-card__stand"><span className="piece-card__mat" data-morph="piece" data-tilt><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 42vw, 90vw" /></span></span>
+            <span className="piece-card__name">{p.name}</span>
+          </MorphLink>
+          <p className="piece-card__note">{p.note}</p>
+          <a className="piece-card__ask" href={orderLink(p, c)} target="_blank" rel="noreferrer">Order on WhatsApp</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function Collection() {
   const { slug } = useParams()
   const c = findCollection(slug)
   if (!c) return <NotFound />
+  const seasonal = c.pieces.filter((p) => p.season)
+  const everyday = c.pieces.filter((p) => !p.season)
   const others = collections.filter((o) => o.slug !== c.slug)
   return (
     <>
@@ -20,22 +39,19 @@ export default function Collection() {
           <div className="col-intro__body">
             <h1>{c.name}</h1>
             <p className="lede">{c.line}</p>
-            <p className="col-intro__count">{c.pieces.length} pieces on the shelf. Ask us about any of them on WhatsApp.</p>
+            <p className="col-intro__count">{c.pieces.length} pieces on the shelf. Order any of them on WhatsApp.</p>
           </div>
         </section>
 
-        <ul className="pieces" aria-label={`${c.name} pieces`}>
-          {c.pieces.map((p) => (
-            <li key={p.slug} className="piece-card">
-              <MorphLink to={`/collections/${c.slug}/${p.slug}`} morph="piece" className="piece-card__link">
-                <span className="piece-card__stand"><span className="piece-card__mat" data-morph="piece" data-tilt><Photo photo={p.photo} alt={p.alt} sizes="(min-width: 1100px) 28vw, (min-width: 700px) 42vw, 90vw" /></span></span>
-                <span className="piece-card__name">{p.name}</span>
-              </MorphLink>
-              <p className="piece-card__note">{p.note}</p>
-              <a className="piece-card__ask" href={whatsappLink(pieceMessage(p, c))} target="_blank" rel="noreferrer">Ask about this piece</a>
-            </li>
-          ))}
-        </ul>
+        {seasonal.length > 0 && (
+          <section className="season" aria-labelledby="season-title">
+            <h2 id="season-title">For {seasonal[0].season}</h2>
+            <p className="season__line">Arrangements made to give, or to put in the middle of the table.</p>
+            <Pieces collection={c} pieces={seasonal} label={`${seasonal[0].season} ${c.name.toLowerCase()}`} />
+            <h2>All year round</h2>
+          </section>
+        )}
+        <Pieces collection={c} pieces={everyday} label={`${c.name} pieces`} />
 
         <section className="other-niches" aria-labelledby="other-title">
           <h2 id="other-title">Further along the wall</h2>

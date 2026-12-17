@@ -5,7 +5,7 @@ import Monogram from './Monogram.jsx'
 import MorphLink from './MorphLink.jsx'
 import { wallLit, wallDusk, wallBare, wallBareDusk } from '../data/photos.js'
 import { shelfSprite, spritesFor } from '../data/sprites.js'
-import { collections, whatsappLink } from '../data/collections.js'
+import { collections } from '../data/collections.js'
 import { scrollToY } from '../lib/scroll.js'
 import { GLIDE, gliding } from '../lib/still.js'
 import { WALK_QUERY, DIVE, LEAD, clamp01, ease, trail } from '../lib/walk.js'
@@ -226,7 +226,6 @@ export default function StoreWall() {
         <nav className="stage__nav" aria-label="Main">
           <a className="stage__nav-link stage__nav-link--collections" href="#collections" onClick={flyIn}>Collections</a>
           <Link viewTransition className="stage__nav-link stage__nav-link--visit" to="/visit">Visit</Link>
-          <a className="stage__nav-link stage__nav-link--whatsapp" href={whatsappLink('Hello High Creativity, I have a question.')} target="_blank" rel="noreferrer">WhatsApp</a>
         </nav>
       </div>
 

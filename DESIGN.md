@@ -121,7 +121,7 @@ components:
 
 The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
-The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
+The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Order on WhatsApp" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
 **Key Characteristics:**
 - A photographic first screen composed in comp pixels, not a stock hero.
@@ -135,7 +135,7 @@ The palette is architectural and quiet. Plaster and stone greys carry almost eve
 A warm-neutral plaster palette with a single burnt-orange lacquer accent and graphite type.
 
 ### Primary
-- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Ask about this piece".
+- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Order on WhatsApp".
 - **Kiln Orange, deep** (`shelf-deep`): hover fill of the solid pill only.
 - **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is graphite ink. Never set the mark in type.
 

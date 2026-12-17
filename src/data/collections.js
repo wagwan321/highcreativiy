@@ -8,7 +8,8 @@ export const PHONE_URL = `tel:${PHONE.replace(/\s/g, '')}`
 // The same number, the way WhatsApp links want it: digits only.
 export const WHATSAPP_NUMBER = PHONE.replace(/\D/g, '')
 export const INSTAGRAM_URL = 'https://www.instagram.com/highcreativity.lb/'
-export const MAPS_URL = 'https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6'
+// Google's own embed of the store's listing (https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6), with its pin and name.
+export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3300!2d35.5990292!3d33.9484699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f3f242fa3c1ef%3A0x2ac73f4a510fe71d!2sHigh%20Creativity%20Lebanon!5e0!3m2!1sen!2slb'
 
 // TODO(owner): the Higgsfield intro film for the first screen. Drop the file in assets/film/ and
 // import it here (e.g. `import introFilm from '/assets/film/intro.mp4'`); the store wall still is its poster.
@@ -21,11 +22,13 @@ export const STORE_ADDRESS = 'Zouq El Kharab, Dbayeh, Lebanon'
 export const STORE_HOURS = 'Monday to Saturday, 10:00\u00a0to\u00a019:00'
 export const STORE_CLOSED = 'Closed on Sunday'
 
-export function pieceMessage(piece, collection) {
-  return `Hello High Creativity, I'd like to ask about the ${piece.name} (${collection.name}) I saw on your website.`
-}
+// The Christmas arrangements take themselves off the site after this day. Bring them back next year by moving it.
+const CHRISTMAS_ENDS = new Date(2027, 0, 6, 23, 59)
 
-export function whatsappLink(message) {
+// WhatsApp is for orders only (the owner's rule): every WhatsApp link names the piece being ordered.
+export function orderLink(piece, collection) {
+  const what = piece.season ? `"${piece.name}" ${piece.season} arrangement` : `${piece.name} (${collection.name})`
+  const message = `Hello High Creativity, I'd like to order the ${what} I saw on your website.`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
@@ -78,7 +81,22 @@ const catalogue = [
         alt: 'Two slate gift boxes with an orange stripe and the HC High Creativity monogram on the lid' },
       { slug: 'sleeve-box', name: 'Sleeve box', note: 'A slim line of wrapped pieces',
         alt: 'Long orange sleeve box printed with the HC monogram, slid open on a row of wrapped chocolates' },
+      // Named with the store's own words, from its posts of 14 December 2026.
+      { slug: 'merry-and-bright', season: 'Christmas', name: 'Merry and bright', note: 'Glass bowl, red bauble, our own ribbon',
+        alt: 'Wide glass bowl of chocolates wrapped in green, orange and brown, with a red glitter bauble on top and an orange High Creativity ribbon around the rim' },
+      { slug: 'cheers-to-christmas', season: 'Christmas', name: 'Cheers to Christmas', note: 'White bowl with a bottle and a tree',
+        alt: 'Large white bowl of cube chocolates with a bottle of red wine, a cream Christmas tree with a gold star and an orange ribbon bow' },
+      { slug: 'starlit-and-sweet', season: 'Christmas', name: 'Starlit and sweet', note: 'Pink faceted bowl, a star on top',
+        alt: 'Pink faceted footed bowl with a red collar, filled with foil-wrapped chocolates under a clear star' },
+      { slug: 'jewel-of-the-table', season: 'Christmas', name: 'Jewel of the table', note: 'Turquoise and amber, on a black foot',
+        alt: 'Wide faceted bowl in turquoise and amber on a tall black foot, filled with blue, teal, gold and silver wrapped chocolates' },
+      { slug: 'wrapped-with-a-bow', season: 'Christmas', name: 'Wrapped with a bow', note: 'Glass handbag with a little tree',
+        alt: 'Clear glass vase shaped like a handbag, filled with red, gold and green wrapped chocolates, with a small snowy tree and an orange bow' },
+      { slug: 'festive-to-the-brim', season: 'Christmas', name: 'Festive to the brim', note: 'Orange and green glass jar with its lid',
+        alt: 'Glass jar streaked in orange and green, filled with foil-wrapped chocolates, red and pearl baubles at its rim and the lid leaning behind' },
     ],
+    // What stands on this collection's shelf on the home page.
+    shelf: ['merry-and-bright', 'monogram-box', 'cheers-to-christmas'],
   },
   {
     slug: 'faith-and-keepsakes',
@@ -96,11 +114,15 @@ const catalogue = [
 ]
 
 // Photos are matched by slug: assets/wall/niche-<collection>, assets/pieces/<piece>.
-export const collections = catalogue.map((c) => ({
-  ...c,
-  niche: nichePhoto(c.slug),
-  pieces: c.pieces.map((p) => ({ ...p, photo: piecePhoto(p.slug) })),
-}))
+const inSeason = (p) => !p.season || new Date() <= CHRISTMAS_ENDS
+
+export const collections = catalogue.map((c) => {
+  const pieces = c.pieces.filter(inSeason).map((p) => ({ ...p, photo: piecePhoto(p.slug) }))
+  // Three to a shelf: the chosen ones that are in season, then the others.
+  const chosen = (c.shelf ?? []).map((slug) => pieces.find((p) => p.slug === slug)).filter(Boolean)
+  const shelf = [...chosen, ...pieces.filter((p) => !chosen.includes(p))].slice(0, 3)
+  return { ...c, niche: nichePhoto(c.slug), pieces, shelf }
+})
 
 export function findCollection(slug) {
   return collections.find((c) => c.slug === slug)

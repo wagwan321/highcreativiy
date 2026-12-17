@@ -16,7 +16,7 @@ People in Lebanon looking for a gift or a statement piece: someone preparing a b
 
 ## Product Purpose
 
-A showcase of everything High Creativity carries, grouped into collections. Success is a visitor finding a piece they want and asking about it on WhatsApp, or coming to the store. There is no online checkout and no prices on the site.
+A showcase of everything High Creativity carries, grouped into collections. Success is a visitor finding a piece they want and ordering it on WhatsApp, or coming to the store. There is no online checkout and no prices on the site.
 
 ## Positioning
 
@@ -25,7 +25,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 ## Operating Context
 
 - Discovery happens on Instagram; the site is linked from the bio.
-- Inquiries go to WhatsApp with the piece name prefilled.
+- Orders go to WhatsApp with the piece name prefilled. WhatsApp is for orders only (owner, 2026-12-17): the map, address, hours and phone are shown on the site itself, never behind a button.
 - The physical store is in Dbayeh, Lebanon (Google Maps: https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6).
 - The studio also takes on architectural and interior design projects.
 
@@ -33,7 +33,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 
 - Pages: home (intro, then collections immediately after), one page per collection, one page per piece, visit/contact.
 - Collections: Paintings, Wall sculpture, Art objects, Chocolate, Faith & keepsakes.
-- Every piece has an "Ask about this piece" WhatsApp action.
+- Every piece has an "Order on WhatsApp" action.
 - English only.
 - Confirmed 2026-12-17: phone and WhatsApp +961 3 686 473 (owner). Address Zouq El Kharab, Dbayeh, open Monday to Saturday 10:00 to 19:00, closed Sunday (the store's Google Maps listing). The wall faces are painted metal, a set of six (Instagram, 16 December).
 - Open decisions (TODO owner): piece sizes (none are posted on Instagram), and the real names and materials of the other pieces. Do not invent them.
@@ -51,6 +51,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 
 - Site photos in assets/wall and assets/pieces, re-photographed with Higgsfield on 2026-12-17 from the Instagram originals; full-size masters in assets/masters (not in git). Instagram post images and reel frames in assets/img (paintings, wall faces, calligraphy relief, vase, sculpture, tic-tac-toe set, chocolate domes, gift boxes, baptism plaques, figurines, candles, store interior). Originals in assets/ig.
 - No testimonials, prices, press or customer counts exist. Do not fabricate any.
+- Christmas: six chocolate arrangements from the store's posts of 14 December 2026, named with the words on those posts, re-photographed with Higgsfield from the originals (assets/ig/x-dec14-*). They leave the site by themselves after 6 January 2027 (CHRISTMAS_ENDS in src/data/collections.js).
 - Custom family line-art portraits appear in a reel but show real customers' likenesses; do not use those frames.
 
 ## Product Principles

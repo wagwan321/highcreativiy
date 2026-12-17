@@ -113,7 +113,7 @@ export default function WallWalk() {
                 </h3>
                 <p className="bay__line">{c.line}</p>
                 <Link viewTransition className="pill" to={`/collections/${c.slug}`}>See the {c.name.toLowerCase()} collection</Link>
-                <Shelf collection={c} label={`${c.name} pieces`} />
+                <Shelf collection={c} pieces={c.shelf} label={`${c.name} pieces`} />
               </div>
             </article>
           ))}
