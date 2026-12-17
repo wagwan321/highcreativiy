@@ -25,7 +25,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 ## Operating Context
 
 - Discovery happens on Instagram; the site is linked from the bio.
-- Orders go to WhatsApp with the piece name prefilled. WhatsApp is for orders only (owner, 2026-12-17): the map, address, hours and phone are shown on the site itself, never behind a button.
+- Orders go to WhatsApp with the piece name prefilled. WhatsApp is for prices and orders only (owner, 2026-12-17): the message says hello, asks the price and asks how to order. The map, address, hours and phone are shown on the site itself, never behind a button.
 - The physical store is in Dbayeh, Lebanon (Google Maps: https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6).
 - The studio also takes on architectural and interior design projects.
 
@@ -33,7 +33,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 
 - Pages: home (intro, then collections immediately after), one page per collection, one page per piece, visit/contact.
 - Collections: Paintings, Wall sculpture, Art objects, Chocolate, Faith & keepsakes.
-- Every piece has an "Order on WhatsApp" action.
+- Every piece has an "Ask the price or order" WhatsApp action.
 - English only.
 - Confirmed 2026-12-17: phone and WhatsApp +961 3 686 473 (owner). Address Zouq El Kharab, Dbayeh, open Monday to Saturday 10:00 to 19:00, closed Sunday (the store's Google Maps listing). The wall faces are painted metal, a set of six (Instagram, 16 December).
 - Open decisions (TODO owner): piece sizes (none are posted on Instagram), and the real names and materials of the other pieces. Do not invent them.

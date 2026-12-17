@@ -18,7 +18,6 @@
   --serif-display: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
   --serif-mark: 'Inria Serif', 'Libre Caslon Text', Georgia, serif;
   --sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --sans-wide: 'Roboto', 'Helvetica Neue', sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.33, 0.1, 0.15, 1);

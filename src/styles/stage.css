@@ -91,17 +91,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--sans-wide);
-  font-weight: 400;
-  font-size: calc(43 * var(--u));
-  letter-spacing: -0.012em;
+  font-family: var(--serif-mark);
+  font-weight: 700;
+  font-size: calc(46 * var(--u));
+  letter-spacing: -0.02em;
   line-height: 1;
   color: #111;
   text-decoration: none;
   pointer-events: auto;
 }
 .stage__nav-link:hover { text-decoration: underline; }
-.stage__nav-link--collections { left: calc(2164 * var(--u)); width: calc(218 * var(--u)); }
+.stage__nav-link--collections { left: calc(2122 * var(--u)); width: calc(236 * var(--u)); }
 .stage__nav-link--visit { left: calc(2418 * var(--u)); width: calc(96 * var(--u)); }
 
 /* Five niches at eye height. --l is each arch's left edge in the photograph. */

@@ -25,10 +25,10 @@ export const STORE_CLOSED = 'Closed on Sunday'
 // The Christmas arrangements take themselves off the site after this day. Bring them back next year by moving it.
 const CHRISTMAS_ENDS = new Date(2027, 0, 6, 23, 59)
 
-// WhatsApp is for orders only (the owner's rule): every WhatsApp link names the piece being ordered.
+// WhatsApp is for prices and orders only (the owner's rule): every WhatsApp link names the piece it is about.
 export function orderLink(piece, collection) {
   const what = piece.season ? `"${piece.name}" ${piece.season} arrangement` : `${piece.name} (${collection.name})`
-  const message = `Hello High Creativity, I'd like to order the ${what} I saw on your website.`
+  const message = `Hello High Creativity, I saw the ${what} on your website. I'd like to ask about the price and how to order it.`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 

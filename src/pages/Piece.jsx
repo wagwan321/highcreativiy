@@ -21,8 +21,8 @@ export default function Piece() {
             <h1>{p.name}</h1>
             <p className="lede">{p.note}</p>
             <p className="piece__from">From the <Link viewTransition to={`/collections/${c.slug}`}>{c.name.toLowerCase()}</Link> collection</p>
-            <p>Sizes, finishes and availability change with each piece. Order on WhatsApp and we will confirm the details with you, with a photo from the store.</p>
-            <a className="pill pill--solid pill--large" href={orderLink(p, c)} target="_blank" rel="noreferrer">Order on WhatsApp</a>
+            <p>Sizes, finishes and availability change with each piece. Message us on WhatsApp for the price or to order, and we will answer with the details and a photo from the store.</p>
+            <a className="pill pill--solid pill--large" href={orderLink(p, c)} target="_blank" rel="noreferrer">Ask the price or order</a>
             <p className="piece__visit">Or see it in person at our store. <Link viewTransition to="/visit">Plan your visit</Link></p>
           </div>
         </article>

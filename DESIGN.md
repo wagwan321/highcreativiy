@@ -49,9 +49,9 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
   nav:
-    fontFamily: "'Roboto', 'Helvetica Neue', sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
+    fontFamily: "'Inria Serif', 'Libre Caslon Text', Georgia, serif"
+    fontSize: "1.2rem"
+    fontWeight: 700
   wordmark:
     fontFamily: "'Inria Serif', 'Libre Caslon Text', Georgia, serif"
     fontSize: "1.35rem"
@@ -121,7 +121,7 @@ components:
 
 The site is the store's own wall, seen straight on and then walked along. The first screen is one photograph of that wall (warm grey plaster, five chalk-white arched niches at eye height, one lacquered orange shelf, clear plaster below), taken twice from the same spot: lamps on and lamps off. Everything after the first screen is the same wall, closer up: each collection is a lit niche on a strip of ground, its pieces stand on matte mounts on a glass ledge, and the niches sit on plaster sills so they read as part of the wall rather than as cut-out images.
 
-The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Order on WhatsApp" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
+The palette is architectural and quiet. Plaster and stone greys carry almost every surface; graphite ink carries the words; orange appears in the shelf photograph and the monogram, and otherwise only in small marks (focus ring, selection, the active plaque underline, the "Ask the price or order" underline). Type is a book serif for names and headlines, a condensed sans for everything spoken, set large and unhurried. Depth comes from the objects themselves (mounts, sills, glass) casting soft, low shadows, never from floating UI cards.
 
 **Key Characteristics:**
 - A photographic first screen composed in comp pixels, not a stock hero.
@@ -135,7 +135,7 @@ The palette is architectural and quiet. Plaster and stone greys carry almost eve
 A warm-neutral plaster palette with a single burnt-orange lacquer accent and graphite type.
 
 ### Primary
-- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Order on WhatsApp".
+- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Ask the price or order".
 - **Kiln Orange, deep** (`shelf-deep`): hover fill of the solid pill only.
 - **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is graphite ink. Never set the mark in type.
 
@@ -160,8 +160,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 
 **Display Font:** Libre Caslon Text 400/700 (with Iowan Old Style, Georgia)
 **Body Font:** Barlow Semi Condensed 400/500 (with Arial Narrow)
-**Nav Font:** Roboto 400 (with Helvetica Neue), navigation links only
-**Wordmark Font:** Inria Serif 700, wordmark only
+**Wordmark Font:** Inria Serif 700, for the wordmark, the header links that sit beside it, and the store's name on the map
 
 **Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
 
@@ -172,7 +171,7 @@ A warm-neutral plaster palette with a single burnt-orange lacquer accent and gra
 - **Lede** (400, 1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
 - **Body** (400, 1.125rem, 1.5): running text, kept to 40-42ch.
 - **Label** (500, 1.125rem): pills, shelf piece names, plaque labels.
-- **Nav** (Roboto 400, 1.0625rem; 1rem on phones): header links, underlined on hover and when active.
+- **Nav** (Inria Serif 700, 1.2rem; smaller on phones; the same face as the wordmark): header links, underlined on hover and when active.
 
 ### Named Rules
 **The Naming Serif Rule.** Libre Caslon names things; Barlow says things. A piece, a collection or a page title is always the serif at 400; instructions, notes, buttons and plaques are always the sans.
@@ -226,7 +225,7 @@ The surface pieces stand on: a pale glass top, a green-white front edge (white 1
 An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by `--cb`. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
 
 ### Navigation
-- **Hero:** Roboto 400 links in comp units, top-right; underline on hover. On phones the Collections link hides (the strip is right below).
+- **Hero:** Inria Serif 700 links in comp units, top-right; underline on hover.
 - **Inner header:** sticky, translucent ground with blur, 1px hairline bottom border (`rgba(74,72,69,0.14)`); monogram plus wordmark left, three links right; underline on hover and on the active route. Under 520px the wordmark is visually hidden and the monogram carries the brand.
 - **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
 

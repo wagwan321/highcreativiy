@@ -19,8 +19,8 @@ export default function Visit() {
             <StoreFacts />
             <p className="visit__ig">New pieces arrive on <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram</a> first.</p>
           </div>
+          <StoreMap />
         </section>
-        <StoreMap />
       </main>
       <SiteFooter />
     </>
