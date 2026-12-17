@@ -8,7 +8,8 @@ export const DIVE = 1.3
 export const LEAD = 0.35
 
 export const clamp01 = (v) => Math.min(1, Math.max(0, v))
-export const ease = (t) => t * t * t * (t * (6 * t - 15) + 10)
+// Moves off with the first turn of the wheel, keeps an even pace, and comes to rest. Never past its mark.
+export const ease = (t) => 0.5 * (1 - (1 - t) ** 2) + 0.5 * t * t * (3 - 2 * t)
 
 // Runs draw(value) on a spring-like trail behind a scroll-driven target, and sleeps when it arrives.
 export function trail(target, draw, speed = 11) {

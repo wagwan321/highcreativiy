@@ -54,7 +54,7 @@ function useOpening(lit, stage) {
 // Scrolling off the first screen flies the camera into the Paintings niche. The close-up of that niche
 // further down was framed as 441.6 x 662.4 of this photograph's 2560 x 1440, starting at 114.4, 542,
 // so the dive can land exactly on it and hand over without a cut.
-const SHOT = { x: 114.4, y: 542, w: 441.6, cx: 335, cy: 873 }
+const SHOT = { x: 114.4, y: 542, w: 441.6 }
 
 function useDive(hero, stage) {
   useEffect(() => {
@@ -65,8 +65,10 @@ function useDive(hero, stage) {
     const was = {}
     const put = (name, value) => { if (was[name] !== value) { was[name] = value; el.style.setProperty(name, value) } }
     const draw = (t) => {
-      const go = clamp01(t / (1 - LEAD / DIVE))
-      const leave = clamp01((t - (1 - LEAD / DIVE)) / (LEAD / DIVE))
+      const handover = 1 - LEAD / DIVE
+      const leave = clamp01((t - handover) / (1 - handover))
+      // The flight runs on into the hand-over, and lands just before the sweep reaches the niche.
+      const go = clamp01(t / (handover + 0.42 * (1 - handover)))
       const target = document.querySelector('.bay .arch')
       const sticky = document.querySelector('.walk__sticky')
       if (!target || !sticky) return
@@ -75,13 +77,13 @@ function useDive(hero, stage) {
       const a = target.getBoundingClientRect()
       const s = sticky.getBoundingClientRect()
       const end = a.width / (SHOT.w * u)
-      const px = SHOT.cx * u
-      const py = SHOT.cy * u
-      const ex = a.left - s.left + end * (SHOT.cx - SHOT.x) * u
-      const ey = a.top - s.top + end * (SHOT.cy - SHOT.y) * u
-      // Push in past the mark, then settle back onto it.
-      const scale = Math.pow(end, e) * (1 + 0.7 * Math.sin(Math.PI * e) ** 2)
-      wall.style.transform = e ? `translate3d(${px + (ex - px) * e - scale * px}px, ${py + (ey - py) * e - scale * py}px, 0) scale(${scale})` : ''
+      // One straight push: the scale only ever grows, and the shift grows with it, so every point of the
+      // wall travels along a line and nothing swings past its mark and back.
+      const scale = Math.pow(end, e)
+      const part = Math.abs(end - 1) > 0.001 ? (scale - 1) / (end - 1) : e
+      const dx = (a.left - s.left - end * SHOT.x * u) * part
+      const dy = (a.top - s.top - end * SHOT.y * u) * part
+      wall.style.transform = e ? `translate3d(${dx}px, ${dy}px, 0) scale(${scale})` : ''
       put('--words', clamp01(go * 3.2).toFixed(3))
       // The rest of the wall is swept clean from the far side, leaving the niche we came for.
       put('--sweep', `${(135 - 135 * leave).toFixed(2)}%`)

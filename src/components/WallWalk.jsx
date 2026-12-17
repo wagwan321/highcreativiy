@@ -9,12 +9,14 @@ import { collections } from '../data/collections.js'
 
 const N = collections.length
 
-// Ease within each step so the walk pauses at every niche: hold, glide, hold.
+// Ease within each step so the walk pauses at every niche: hold, glide, hold. The first hold is short,
+// because the visitor has only just flown in and is already moving.
 function walkPosition(p) {
   const raw = p * (N - 1)
   const i = Math.min(N - 2, Math.floor(raw))
   const f = raw - i
-  const t = Math.min(1, Math.max(0, (f - 0.3) / 0.4))
+  const from = i === 0 ? 0.16 : 0.3
+  const t = Math.min(1, Math.max(0, (f - from) / (0.7 - from)))
   return i + t * t * (3 - 2 * t)
 }
 
