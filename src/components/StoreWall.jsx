@@ -2,11 +2,13 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from './Photo.jsx'
 import Monogram from './Monogram.jsx'
+import Wordmark from './Wordmark.jsx'
 import MorphLink from './MorphLink.jsx'
 import { wallLit, wallDusk, wallBare, wallBareDusk, tallLit, tallDusk, tallBare, tallBareDusk } from '../data/photos.js'
 import { shelfSprite, tallShelf, spritesFor } from '../data/sprites.js'
 import { collections } from '../data/collections.js'
 import { scrollToY } from '../lib/scroll.js'
+import { striding, strideTo } from '../lib/strides.js'
 import { GLIDE, gliding } from '../lib/still.js'
 import { WALK_QUERY, TALL_QUERY, DIVE, LEAD, clamp01, ease, trail } from '../lib/walk.js'
 
@@ -125,7 +127,9 @@ function useDive(hero, stage) {
 // The long way down to the collections is the dive itself, so it gets time to play.
 const flyIn = (e) => {
   e.preventDefault()
-  scrollToY(document.getElementById('collections').getBoundingClientRect().top + window.scrollY, { duration: 2.8, easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2) })
+  const y = document.getElementById('collections').getBoundingClientRect().top + window.scrollY
+  if (striding()) { strideTo(y, 1800); return }
+  scrollToY(y, { duration: 2.8, easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2) })
 }
 
 // While the visitor takes in the wall, fetch and decode the collections' pictures, so none of that
@@ -218,7 +222,7 @@ export default function StoreWall() {
       <div className="hero__intro">
         <Link to="/" className="stage__brand" aria-label="High Creativity, home">
           <Monogram className="stage__monogram" />
-          <span className="stage__wordmark">HIGH CREATIVITY</span>
+          <Wordmark className="stage__wordmark" />
         </Link>
 
         <h1 id="stage-title" className="stage__headline" aria-label={HEADLINE}>

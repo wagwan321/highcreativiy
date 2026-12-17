@@ -5,6 +5,7 @@ import MorphLink from './MorphLink.jsx'
 import Shelf from './Shelf.jsx'
 import { scrollToY } from '../lib/scroll.js'
 import { WALK_QUERY, LEAD, clamp01, trail } from '../lib/walk.js'
+import { striding, strideTo } from '../lib/strides.js'
 import { glide } from '../lib/still.js'
 import { collections } from '../data/collections.js'
 
@@ -40,7 +41,9 @@ export default function WallWalk() {
       const screen = pin.current.offsetHeight
       const lead = screen * LEAD
       const total = el.offsetHeight - screen - lead
-      return walkPosition(clamp01((-el.getBoundingClientRect().top - lead) / total))
+      const p = clamp01((-el.getBoundingClientRect().top - lead) / total)
+      // Upright screens move from stop to stop by themselves, with an ease of their own.
+      return striding() ? p * (N - 1) : walkPosition(p)
     }
     // The wall trails the scroll by a breath, and each niche turns and drifts as you pass it.
     let shown = null
@@ -64,7 +67,7 @@ export default function WallWalk() {
       names.current.style.setProperty('--slide', `${(-over * x / (N - 1)).toFixed(2)}px`)
       setActive(Math.round(x))
     }
-    const run = trail(target, draw)
+    const run = trail(target, draw, striding() ? 18 : 11)
     const wake = () => { if (mq.matches) run.wake() }
     const refit = () => { measure(); wake() }
     const setMode = () => {
@@ -99,7 +102,9 @@ export default function WallWalk() {
     const screen = pin.current.offsetHeight
     const lead = screen * LEAD
     const total = el.offsetHeight - screen - lead
-    scrollToY(el.offsetTop + lead + (i / (N - 1)) * total, { immediate })
+    const y = el.offsetTop + lead + (i / (N - 1)) * total
+    if (striding() && !immediate) strideTo(y, 700 + 150 * Math.abs(i - active))
+    else scrollToY(y, { immediate })
   }
 
   // Keyboard users tabbing into a bay that is off to the side walk the wall to it.
@@ -107,23 +112,10 @@ export default function WallWalk() {
     if (walking && active !== i) goTo(i, true)
   }
 
-  // The wall goes by sideways, so a sideways swipe should move it too.
-  const from = useRef(null)
-  const touch = (e) => { from.current = walking && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null }
-  const swipe = (e) => {
-    if (!from.current) return
-    const dx = e.changedTouches[0].clientX - from.current.x
-    const dy = e.changedTouches[0].clientY - from.current.y
-    from.current = null
-    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.6) return
-    const next = active + (dx < 0 ? 1 : -1)
-    if (next >= 0 && next < N) goTo(next)
-  }
-
   return (
     <section ref={ref} className={`walk${walking ? ' is-walking' : ''}`} style={{ '--n': N }} aria-labelledby="walk-title">
       <span id="collections" className="walk__start" />
-      <div ref={pin} className="walk__sticky" onTouchStart={touch} onTouchEnd={swipe}>
+      <div ref={pin} className="walk__sticky">
         <h2 id="walk-title" className="visually-hidden">Collections</h2>
         <nav ref={names} className="walk__plaques" aria-label="Walk to a collection">
           {collections.map((c, i) => (

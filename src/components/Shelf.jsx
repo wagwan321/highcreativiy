@@ -13,6 +13,7 @@ export default function Shelf({ collection, pieces = collection.pieces, size = '
             </span>
             {p.name && <span className="shelf__name">{p.name}</span>}
             {p.note && <span className="shelf__note">{p.note}</span>}
+            {p.price && <span className="shelf__price">{p.price}</span>}
           </MorphLink>
         </li>
       ))}

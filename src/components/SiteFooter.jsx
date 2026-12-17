@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Monogram from './Monogram.jsx'
+import Wordmark from './Wordmark.jsx'
 import { collections, INSTAGRAM_URL, PHONE, PHONE_URL, STORE_ADDRESS, STORE_HOURS } from '../data/collections.js'
 
 // The foot of the wall: the orange shelf, and under it the store's logo on its own brown, lit from above.
@@ -8,7 +9,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__mark">
         <Monogram />
-        <p className="wordmark">HIGH CREATIVITY</p>
+        <Wordmark />
         <p className="site-footer__line">Where creativity takes shape.</p>
       </div>
       <nav aria-label="Collections">

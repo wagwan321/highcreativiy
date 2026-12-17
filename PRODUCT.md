@@ -16,7 +16,7 @@ People in Lebanon looking for a gift or a statement piece: someone preparing a b
 
 ## Product Purpose
 
-A showcase of everything High Creativity carries, grouped into collections. Success is a visitor finding a piece they want and ordering it on WhatsApp, or coming to the store. There is no online checkout and no prices on the site.
+A showcase of everything High Creativity carries, grouped into collections. Success is a visitor finding a piece they want and ordering it on WhatsApp, or coming to the store. There is no online checkout. Prices are shown as the owner gives them (src/data/prices.js), and the order itself goes through WhatsApp.
 
 ## Positioning
 
@@ -25,7 +25,7 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 ## Operating Context
 
 - Discovery happens on Instagram; the site is linked from the bio.
-- Orders go to WhatsApp with the piece name prefilled. WhatsApp is for prices and orders only (owner, 2026-12-17): the message says hello, asks the price and asks how to order. The map, address, hours and phone are shown on the site itself, never behind a button.
+- Orders go to WhatsApp with the piece name prefilled. WhatsApp is for prices and orders only (owner, 2026-12-17): the message says hello and orders the piece at its price, or asks the price where none is set. The map, address, hours and phone are shown on the site itself, never behind a button.
 - The physical store is in Dbayeh, Lebanon (Google Maps: https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6).
 - The studio also takes on architectural and interior design projects.
 
@@ -33,16 +33,16 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 
 - Pages: home (intro, then collections immediately after), one page per collection, one page per piece, visit/contact.
 - Collections: Paintings, Wall sculpture, Art objects, Chocolate, Faith & keepsakes.
-- Every piece has an "Ask the price or order" WhatsApp action.
+- Every piece has a WhatsApp action: "Order on WhatsApp" beside its price, or "Ask the price or order" while it has none.
 - English only.
-- Confirmed 2026-12-17: phone and WhatsApp +961 3 686 473 (owner). Address Zouq El Kharab, Dbayeh, open Monday to Saturday 10:00 to 19:00, closed Sunday (the store's Google Maps listing). The wall faces are painted metal, a set of six (Instagram, 16 December).
-- Open decisions (TODO owner): piece sizes (none are posted on Instagram), and the real names and materials of the other pieces. Do not invent them.
+- Confirmed 2026-12-17: phone and WhatsApp +961 79 100 094 (owner, replacing +961 3 686 473). Address Zouq El Kharab, Dbayeh, open Monday to Saturday 10:00 to 19:00, closed Sunday (the store's Google Maps listing). The wall faces are painted metal, a set of six (Instagram, 16 December).
+- Open decisions (TODO owner): the price of every piece (none are posted on Instagram; type them into src/data/prices.js), piece sizes (none are posted either), and the real names and materials of the other pieces. Do not invent them.
 - A home intro film will be produced in Higgsfield later; the home intro must accept a video when it exists.
 - Image generation: Higgsfield, Nano Banana 3 in 4K (2 credits an image), always from the store's real photos. Tell the owner the cost before spending. The calligraphy relief is only ever enlarged, never regenerated.
 
 ## Brand Commitments
 
-- Name: High Creativity. Monogram: "HC" in a high-contrast Didone serif, H in orange, C in white/cream, on a warm charcoal card. Wordmark: HIGH CREATIVITY in widely spaced serif capitals.
+- Name: High Creativity. Monogram: "HC" in a high-contrast Didone serif, H in orange, C in white/cream, on a warm charcoal card. Wordmark: HIGH CREATIVITY in widely spaced serif capitals, traced in src/components/Wordmark.jsx.
 - House colours as used on their packaging and posts: burnt orange, charcoal, slate blue-grey (gift box lid with an orange edge stripe), cream. They post explicitly about why orange is their colour.
 - Packaging: slate rigid boxes with an orange edge and the HC monogram; long orange sleeve boxes.
 - Voice from their captions: warm, short, confident ("Where creativity takes shape.", "A symbol of faith, a memory to keep.", "Ordinary was never the idea.").

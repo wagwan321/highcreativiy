@@ -19,6 +19,11 @@ export function useSmoothScroll() {
   }, [])
 }
 
+// Stops a glide of ours where it stands, so something else can move the page.
+export function haltScroll() {
+  if (lenis?.isScrolling === 'smooth') lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+}
+
 export function scrollToY(top, { immediate = false, duration = 1.4, easing = (t) => 1 - Math.pow(1 - t, 4) } = {}) {
   if (lenis) lenis.scrollTo(top, { immediate, force: true, duration, easing })
   else window.scrollTo(0, top)

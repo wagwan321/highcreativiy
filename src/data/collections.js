@@ -1,9 +1,11 @@
 // Store content. A piece has a name only when the store has given it one: every name here is the store's own
 // wording from Instagram. The rest go without (the owner's rule, 2026-12-17). To name one, add
 // name: '...' (and note: '...' for a line under it). No sizes are posted either (see PRODUCT.md).
+// Prices live in prices.js.
 import { nichePhoto, piecePhoto } from './photos.js'
+import { priceOf } from './prices.js'
 
-export const PHONE = '+961 3 686 473'
+export const PHONE = '+961 79 100 094'
 export const PHONE_URL = `tel:${PHONE.replace(/\s/g, '')}`
 // The same number, the way WhatsApp links want it: digits only.
 export const WHATSAPP_NUMBER = PHONE.replace(/\D/g, '')
@@ -31,9 +33,11 @@ export function orderLink(piece, collection) {
   const what = piece.season ? `"${piece.name}" ${piece.season} arrangement` : `${piece.name} (${collection.name})`
   const page = `${window.location.origin}/collections/${collection.slug}/${piece.slug}`
   const seen = piece.name ? `I saw the ${what} on your website.` : `I saw this piece on your website, in ${collection.name}: ${page}`
-  const message = `Hello High Creativity, ${seen}${piece.name ? ' ' : '\n'}I'd like to ask about the price and how to order it.`
+  const wish = piece.price ? `I'd like to order it (${piece.price}).` : "I'd like to ask about the price and how to order it."
+  const message = `Hello High Creativity, ${seen}${piece.name ? ' ' : '\n'}${wish}`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
+export const orderLabel = (piece) => (piece.price ? 'Order on WhatsApp' : 'Ask the price or order')
 
 const catalogue = [
   {
@@ -110,7 +114,7 @@ const catalogue = [
 const inSeason = (p) => !p.season || new Date() <= CHRISTMAS_ENDS
 
 export const collections = catalogue.map((c) => {
-  const pieces = c.pieces.filter(inSeason).map((p) => ({ ...p, photo: piecePhoto(p.slug) }))
+  const pieces = c.pieces.filter(inSeason).map((p) => ({ ...p, photo: piecePhoto(p.slug), price: priceOf(p.slug) }))
   // Three to a shelf: the chosen ones that are in season, then the others.
   const chosen = (c.shelf ?? []).map((slug) => pieces.find((p) => p.slug === slug)).filter(Boolean)
   const shelf = [...chosen, ...pieces.filter((p) => !chosen.includes(p))].slice(0, 3)

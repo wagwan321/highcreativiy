@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.jsx'
 import Photo from '../components/Photo.jsx'
 import MorphLink from '../components/MorphLink.jsx'
 import NotFound from './NotFound.jsx'
-import { collections, findCollection, orderLink } from '../data/collections.js'
+import { collections, findCollection, orderLabel, orderLink } from '../data/collections.js'
 
 function Pieces({ collection: c, pieces, label }) {
   return (
@@ -16,7 +16,8 @@ function Pieces({ collection: c, pieces, label }) {
             {p.name && <span className="piece-card__name">{p.name}</span>}
           </MorphLink>
           {p.note && <p className="piece-card__note">{p.note}</p>}
-          <a className="piece-card__ask" href={orderLink(p, c)} target="_blank" rel="noreferrer">Ask the price or order</a>
+          {p.price && <p className="piece-card__price">{p.price}</p>}
+          <a className="piece-card__ask" href={orderLink(p, c)} target="_blank" rel="noreferrer">{orderLabel(p)}</a>
         </li>
       ))}
     </ul>
@@ -39,7 +40,7 @@ export default function Collection() {
           <div className="col-intro__body">
             <h1>{c.name}</h1>
             <p className="lede">{c.line}</p>
-            <p className="col-intro__count">{c.pieces.length} pieces on the shelf. Ask the price or order on WhatsApp.</p>
+            <p className="col-intro__count">{c.pieces.length} pieces on the shelf. {c.pieces.every((p) => p.price) ? 'Order' : 'Ask the price or order'} on WhatsApp.</p>
           </div>
         </section>
 

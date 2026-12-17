@@ -49,15 +49,12 @@ typography:
     fontWeight: 500
     lineHeight: 1.2
   nav:
-    fontFamily: "'Inria Serif', 'Libre Caslon Text', Georgia, serif"
-    fontSize: "1.2rem"
-    fontWeight: 700
+    fontFamily: "'EB Garamond', 'Libre Caslon Text', Georgia, serif"
+    fontSize: "1.3rem"
+    fontWeight: 500
   wordmark:
-    fontFamily: "'Inria Serif', 'Libre Caslon Text', Georgia, serif"
-    fontSize: "1.35rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.02em"
+    fontFamily: "drawn, src/components/Wordmark.jsx"
+    fontSize: "capitals 0.8rem high (--cap)"
   monogram:
     fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
     fontSize: "2.1rem"
@@ -135,7 +132,7 @@ The palette is the store's Instagram logo and nothing else: orange #e66020, whit
 The logo's orange, white and brown, with lighter and deeper steps of each. The wall photographs are regraded to the same three (white wall, orange shelf, brown when unlit); the lit niches and the pieces keep their true colours.
 
 ### Primary
-- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Ask the price or order".
+- **Lacquer Shelf Orange** (`shelf`): the store's orange shelf, used outside the photograph only as a mark: focus outline, text selection, the active walk plaque underline, the 2px underline under "Order on WhatsApp" / "Ask the price or order".
 - **Kiln Orange, deep** (`shelf-deep`): hover fill of the solid pill only.
 - **Monogram Orange** (`monogram-orange`): the H of the store's real HC monogram, traced from its own artwork (`src/components/Monogram.jsx`); the C is brown on white and white on brown, as on Instagram. Never set the mark in type.
 
@@ -160,18 +157,19 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 
 **Display Font:** Libre Caslon Display 400 from about 2rem up; Libre Caslon Text 400 for names below that (its hairlines would break up small)
 **Body Font:** Alegreya Sans 400/500, lining numerals. No condensed or technical sans: the owner found Barlow cheap beside the logo.
-**Wordmark Font:** Inria Serif 700, for the wordmark, the header links that sit beside it, and the store's name on the map
+**Wordmark:** no font. It is the store's own lettering, light capitals set wide apart, traced from its Instagram artwork (`Wordmark.jsx`, sized by `--cap`, the height of the capitals). One line where there is room; on phones HIGH stands on CREATIVITY beside the monogram. Never retype it in a font (the owner disliked that).
+**Menu Font:** EB Garamond 500, the nearest face to that lettering, for the header links and the store's name on the map
 
 **Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
 
 ### Hierarchy
-- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set separately in comp units (112/2560 of the width, line 134) and on upright screens at min(11.6vw, 7.4svh, 5rem), two balanced lines, centred above the shelf.
+- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set in the sturdier Libre Caslon Text (the owner asked for it thicker), in comp units (104/2560 of the width, line 134) and on upright screens at 0.86 of min(11.6vw, 7.4svh, 5rem), two balanced lines, centred above the shelf.
 - **Headline** (400, clamp(2.6rem, 5vw, 4.75rem)): bay titles in the walk and the piece page title. Section headings in closing bands step down to clamp(2rem, 3.4vw, 3rem).
 - **Title** (400, 1.6rem, 1.15): piece names on the collection grid.
 - **Lede** (400, 1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
 - **Body** (400, 1.125rem, 1.5): running text, kept to 40-42ch.
 - **Label** (500, 1.125rem): pills, shelf piece names, plaque labels.
-- **Nav** (Inria Serif 700, 1.2rem; smaller on phones; the same face as the wordmark): header links, underlined on hover and when active.
+- **Nav** (EB Garamond 500, 1.3rem; smaller on phones): header links, underlined on hover and when active.
 
 ### Named Rules
 **The Naming Serif Rule.** Libre Caslon names things; Alegreya Sans says things. A piece, a collection or a page title is always the serif at 400; so are the collection names on the wall, on the shelf and in the footer, and the address, hours and phone; instructions, notes and buttons are always the sans.
@@ -184,7 +182,7 @@ Two spatial systems. The first screen is a fixed-ratio stage (2560 x 1440; the p
 
 Everything after the first screen uses one horizontal gutter (`gutter`) and one vertical section padding (`section`). The wall walk is a sticky horizontal track at 900px and wider (and at least 560px tall, with motion allowed): one full-width bay per step, niche at up to 32vw on the left, words and shelf on the right. Under 900px, or with reduced motion, the bays stack vertically and all are lit. Collection and piece pages are two-column from 900px (niche 26vw / text; photo 7fr / text 5fr) and single column below. Piece grids use `auto-fill, minmax(280px, 1fr)`.
 
-Breakpoints in use: 519px (header drops the wordmark), 699px (hero becomes stacked intro plus swipe strip), 900px (two-column pages and the walking wall).
+Breakpoints in use: 519px (header stacks the wordmark), 699px (hero becomes stacked intro plus swipe strip), 900px (two-column pages and the walking wall).
 
 ## Elevation & Depth
 
@@ -225,8 +223,8 @@ The surface pieces stand on: a pale glass top, a brown front edge (white 1px ove
 An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by `--cb`. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
 
 ### Navigation
-- **Hero:** Inria Serif 700 links in comp units, top-right; underline on hover.
-- **Inner header:** sticky, translucent ground with blur, 1px hairline bottom border (`rgba(74,72,69,0.14)`); monogram plus wordmark left, three links right; underline on hover and on the active route. Under 520px the wordmark is visually hidden and the monogram carries the brand.
+- **Hero:** EB Garamond 500 links in comp units, top-right; underline on hover.
+- **Inner header:** sticky, translucent ground with blur, 1px hairline bottom border (`rgba(74,72,69,0.14)`); monogram plus wordmark left, three links right; underline on hover and on the active route. Under 520px the wordmark stands in two lines.
 - **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
 
 ### Footer
@@ -236,7 +234,7 @@ The foot of the wall. The orange shelf (cut from the wall photograph) runs acros
 Two niches of one size on one line, with the invitation centred between them: the shop's photograph in the left arch, the drawn map in the right. Address, hours and phone are set like the foot of an invitation, without visible labels. Below 1000px the words come first and the two niches stand side by side; on phones the drawing is magnified so the store's name stays readable, and the live map takes the full width.
 
 ### The Lamps (signature)
-The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.38 over 0.4s (0.95 during the flight) and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (3.8s) dresses the wall in front of you with the whole wall in view from the start, never zoomed in: bare plaster in the dark, the shelf slides home, the lamps ripple along the wall 0.17s apart and the pieces arrive nearly together, each in its own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. The headline rises word by word in white on the brown wall, then daylight turns the wall white and the words brown. Upright screens (TALL_QUERY in src/lib/walk.js: phones and portrait tablets) get the same wall put together two niches over three under a shorter shelf (assets/wall/tall-*, 1600 x 2700 units, composed from the wide photographs, not drawn), so all five are in view. Their opening is all light: the pieces stand in place in the dark from the first moment and the lamps find them one after another, then daylight; nothing flies in (the owner found moving pieces "floating" at that size). Their flight keeps the daylight on, with no niche picked out. They also get the same scroll story: the flight into the Paintings niche, always inwards, then the walk with one collection to a screen, moved by scrolling or by a sideways swipe. Sizes there use svh so nothing hides behind the phone's toolbar. Phones on their side and reduced motion get the stacked version. Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.
+The lit and unlit wall photographs line up to the pixel. The unlit frame lies over the lit one at zero opacity; each niche also holds its own piece of the lit frame. Pointing at or focusing a niche raises the unlit frame to 0.38 over 0.4s (0.95 during the flight) and keeps that niche's lamp on, so the room dims around the choice. The once-per-visit opening (3.8s) dresses the wall in front of you with the whole wall in view from the start, never zoomed in: bare plaster in the dark, the shelf slides home, the lamps ripple along the wall 0.17s apart and the pieces arrive nearly together, each in its own way: the painting drops in and rocks, the faces spin on, the vase lands hard, the boxes stack, the chocolates bounce, the candles grow, the figures glide in. The headline rises word by word in white on the brown wall, then daylight turns the wall white and the words brown. Upright screens (TALL_QUERY in src/lib/walk.js: phones and portrait tablets) get the same wall put together two niches over three under a shorter shelf (assets/wall/tall-*, 1600 x 2700 units, composed from the wide photographs, not drawn), so all five are in view. Their opening is all light: the pieces stand in place in the dark from the first moment and the lamps find them one after another, then daylight; nothing flies in (the owner found moving pieces "floating" at that size). Their flight keeps the daylight on, with no niche picked out. They also get the same scroll story: the flight into the Paintings niche, always inwards, then the walk with one collection to a screen. There one swipe, up, down or sideways, is exactly one stop whatever its length or speed (the owner's rule; `src/lib/strides.js`): first screen, five niches, the store, and from the store down the page scrolls freely. Sizes there use svh so nothing hides behind the phone's toolbar. Phones on their side and reduced motion get the stacked version. Any scroll, tap or key runs it at speed. The pieces are cut out of the wall photograph (assets/sprites) and always come to rest exactly on themselves; the empty niches are the same photograph with the pieces taken out. Never fake this light with gradients or filters.
 
 ### The pieces perform (signature)
 Point at a niche, or reach it by keyboard, and its pieces move once (1.5s), then the photograph closes over them again with its real shadows. Nothing on the wall ever moves by itself (owner's request). Nothing but the five niches and the shelf stands on this wall: the lower ledge with its statue, candles and box was removed at the owner's request because it read as clutter under the collection names.
