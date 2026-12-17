@@ -5,6 +5,7 @@ import MorphLink from './MorphLink.jsx'
 import Shelf from './Shelf.jsx'
 import { scrollToY } from '../lib/scroll.js'
 import { WALK_QUERY, LEAD, clamp01, trail } from '../lib/walk.js'
+import { glide } from '../lib/still.js'
 import { collections } from '../data/collections.js'
 
 const N = collections.length
@@ -38,7 +39,11 @@ export default function WallWalk() {
       return walkPosition(clamp01((-el.getBoundingClientRect().top - lead) / total))
     }
     // The wall trails the scroll by a breath, and each niche turns and drifts as you pass it.
+    let shown = null
     const draw = (x) => {
+      // The wall glides on for a breath after the scroll has stopped.
+      if (shown !== null && Math.abs(x - shown) > 0.0002) glide()
+      shown = x
       track.current.style.transform = `translate3d(${(-x * 100) / N}%, 0, 0)`
       bays.forEach((bay, i) => {
         if (Math.abs(i - x) < 1.2) bay.style.setProperty('--d', (i - x).toFixed(4))

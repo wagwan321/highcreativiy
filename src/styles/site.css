@@ -28,9 +28,9 @@
   background: transparent;
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
 }
-.pill:hover { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
+:where(html:not([data-gliding])) .pill:hover { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
 .pill--solid { background: var(--ink); border-color: var(--ink); color: var(--plaster); }
-.pill--solid:hover { background: var(--shelf-deep); border-color: var(--shelf-deep); }
+:where(html:not([data-gliding])) .pill--solid:hover { background: var(--shelf-deep); border-color: var(--shelf-deep); }
 .pill--large { font-size: 1.25rem; min-height: 56px; padding: 0.6em 1.8em; }
 
 h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
@@ -128,7 +128,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .bay__body { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; min-width: 0; }
 .bay__title { font-size: clamp(2.6rem, 5vw, 4.75rem); }
 .bay__title a { color: inherit; text-decoration: none; }
-.bay__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+:where(html:not([data-gliding])) .bay__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .bay__line { margin: 0; max-width: 34ch; font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
 
 /* Pieces on a glass ledge. */
@@ -166,9 +166,9 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 }
 .shelf__mat picture { height: 100%; }
 .shelf__mat img { width: 100%; height: 100%; object-fit: cover; }
-.shelf__link:hover .shelf__mat { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
+:where(html:not([data-gliding])) .shelf__link:hover .shelf__mat { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 26px -14px rgba(40, 32, 24, 0.45), 0 3px 6px -2px rgba(40, 32, 24, 0.18); }
 .shelf__name { font-size: 1.125rem; font-weight: 500; }
-.shelf__link:hover .shelf__name { text-decoration: underline; }
+:where(html:not([data-gliding])) .shelf__link:hover .shelf__name { text-decoration: underline; }
 .shelf__note { font-size: 0.98rem; color: var(--ink-soft); }
 
 /* Walking: the track is pinned and slides one bay per step. */
@@ -324,7 +324,7 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .piece-card__mat picture { height: 100%; }
 .piece-card__mat img { width: 100%; height: 100%; object-fit: cover; }
 .piece-card__name { font-family: var(--serif-display); font-size: 1.6rem; line-height: 1.15; }
-.piece-card__link:hover .piece-card__name { text-decoration: underline; text-decoration-thickness: 1px; }
+:where(html:not([data-gliding])) .piece-card__link:hover .piece-card__name { text-decoration: underline; text-decoration-thickness: 1px; }
 .piece-card__note { margin: 0; color: var(--ink-soft); }
 .piece-card__ask { justify-self: start; margin-top: 0.4rem; color: var(--ink); font-weight: 500; text-decoration-color: var(--shelf); text-decoration-thickness: 2px; }
 
@@ -334,8 +334,8 @@ h1, h2, h3 { font-family: var(--serif-display); font-weight: 400; letter-spacing
 .other-niches a { display: grid; gap: 0.75rem; justify-items: center; color: var(--plaque); text-decoration: none; font-size: 1.15rem; }
 .other-niches .niche-seat { width: 100%; max-width: 220px; }
 .other-niches img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.6s var(--ease-out); }
-.other-niches a:hover img { filter: brightness(1.06); }
-.other-niches a:hover span { text-decoration: underline; }
+:where(html:not([data-gliding])) .other-niches a:hover img { filter: brightness(1.06); }
+:where(html:not([data-gliding])) .other-niches a:hover span { text-decoration: underline; }
 
 /* ---------- piece page ---------- */
 .piece {

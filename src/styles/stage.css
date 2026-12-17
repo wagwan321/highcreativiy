@@ -24,7 +24,9 @@
 .stage__frame { position: absolute; inset: 0 0 auto; height: calc(1760 * var(--u)); }
 .stage__frame img { width: 100%; height: 100%; object-fit: cover; }
 /* The same wall with its lamps off, laid over the lit one. It waits invisible until a niche is picked. */
-.stage__frame--dusk { opacity: 0; transition: opacity 0.9s var(--ease-soft); will-change: opacity; }
+/* The room dims quickly, and waits a moment before it brightens, so crossing the plaster between two
+   niches never brings every lamp back on. */
+.stage__frame--dusk { opacity: 0; transition: opacity 0.9s var(--ease-soft) 0.25s; will-change: opacity; }
 
 /* Top of the wall: brand, headline, the one pill, the nav. */
 .stage__brand {
@@ -132,7 +134,7 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 482 740' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='13'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M34 650V236A207 204 0 0 1 448 236V650Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 482 740' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='13'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M34 650V236A207 204 0 0 1 448 236V650Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   opacity: 0;
-  transition: opacity 0.7s var(--ease-soft);
+  transition: opacity 0.16s var(--ease-soft);
   will-change: opacity;
   pointer-events: none;
 }
@@ -166,17 +168,18 @@
   white-space: nowrap;
   text-decoration: underline transparent;
   text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.5s var(--ease-soft);
+  transition: text-decoration-color 0.2s var(--ease-soft);
 }
 
-/* Reach for a niche and the room dims around it: its lamp stays on, the others go out. */
+/* Reach for a niche and the room dims around it: its lamp stays on, the others go out, and it goes out
+   the moment you leave. Not while the page is moving (lib/still.js). */
 .niche__link:focus-visible .niche__label { text-decoration-color: currentColor; }
-.stage:has(.niche__link:focus-visible) .stage__frame--dusk { opacity: 0.82; }
+.stage:has(.niche__link:focus-visible) .stage__frame--dusk { opacity: 0.82; transition-duration: 0.4s; transition-delay: 0s; }
 .niche__link:focus-visible .niche__full { opacity: 1; transition-duration: 0.25s; }
 @media (hover: hover) and (min-width: 700px) {
-  .niche__link:hover .niche__label { text-decoration-color: currentColor; }
-  .stage:has(.niche__link:hover) .stage__frame--dusk { opacity: 0.82; }
-  .niche__link:hover .niche__full { opacity: 1; transition-duration: 0.25s; }
+  :where(html:not([data-gliding])) .niche__link:hover .niche__label { text-decoration-color: currentColor; }
+  :where(html:not([data-gliding])) .stage:has(.niche__link:hover) .stage__frame--dusk { opacity: 0.82; transition-duration: 0.4s; transition-delay: 0s; }
+  :where(html:not([data-gliding])) .niche__link:hover .niche__full { opacity: 1; transition-duration: 0.25s; }
 }
 
 /* ---------- phones ----------
@@ -285,7 +288,7 @@
 @media (min-width: 900px) and (min-height: 560px) and (max-aspect-ratio: 23/10) and (prefers-reduced-motion: no-preference) {
   .approach { height: 230vh; position: relative; z-index: 2; pointer-events: none; }
   .hero { position: sticky; top: 0; height: 100vh; background: #aaa49b; pointer-events: auto; }
-  .hero[data-diving] { pointer-events: none; }
+  .hero[data-diving], .hero[data-diving] .niche, .hero[data-diving] .stage__nav-link { pointer-events: none; }
   .hero[data-leaving] {
     -webkit-mask-image: linear-gradient(to right, #000 calc(var(--sweep) - 35%), transparent var(--sweep));
     mask-image: linear-gradient(to right, #000 calc(var(--sweep) - 35%), transparent var(--sweep));
@@ -306,7 +309,7 @@
   .hero[data-diving] .stage__camera::after { opacity: 0.86; }
   .hero__intro > * { opacity: calc(1 - var(--words, 0)); translate: 0 calc(var(--words, 0) * -40px); }
   .hero .niche__label { opacity: calc(1 - var(--words, 0)); }
-  .hero[data-diving] .stage__frame--dusk { opacity: 0.86; }
+  .hero[data-diving] .stage__frame--dusk { opacity: 0.86; transition-delay: 0s; }
   .hero[data-diving] .niche--paintings .niche__full { opacity: 1; transition-duration: 0.25s; }
   .walk { margin-top: -135vh; }
   .walk__start { top: 35vh; }
@@ -373,6 +376,10 @@
   .niche[data-act] .sprite--candle-b { animation-name: hc-do-hop; --hop: -90; --tip: 2deg; }
   .niche[data-act] .sprite--family { animation-name: hc-do-hop; --hop: -36; --tip: -5deg; }
   .niche[data-act] .sprite--virgin { animation-name: hc-do-rock; --tip: 8deg; }
+  /* Left early: lamp and pieces go out together, the pieces held where they were. 0.2s is OUT. */
+  .niche[data-act='out'] .niche__pieces, .niche[data-act='out'] .niche__bare { opacity: 0; transition: opacity 0.16s var(--ease-soft); }
+  .niche[data-act='out'] .niche__full { animation: none; }
+  .niche[data-act='out'] .sprite { animation-play-state: paused; }
 }
 @keyframes hc-clock { to { --t: 1; } }
 @keyframes hc-room { from { opacity: 0; } }

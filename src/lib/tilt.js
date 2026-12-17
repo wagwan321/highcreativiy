@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { GLIDE, gliding } from './still.js'
 
 // Anything marked data-tilt leans towards the pointer, with a glint that follows it.
 export function useTilt() {
@@ -9,7 +10,7 @@ export function useTilt() {
       held?.style.removeProperty('--rx'); held?.style.removeProperty('--ry'); held?.removeAttribute('data-held'); held = null
     }
     const move = (e) => {
-      const el = ok.matches && e.target.closest ? e.target.closest('[data-tilt]') : null
+      const el = ok.matches && !gliding() && e.target.closest ? e.target.closest('[data-tilt]') : null
       if (el !== held) { release(); held = el; held?.setAttribute('data-held', '') }
       if (!el) return
       const r = el.getBoundingClientRect()
@@ -22,6 +23,7 @@ export function useTilt() {
     }
     document.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', release)
-    return () => { document.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', release); release() }
+    document.addEventListener(GLIDE, release)
+    return () => { document.removeEventListener(GLIDE, release); document.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', release); release() }
   }, [])
 }

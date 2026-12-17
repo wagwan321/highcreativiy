@@ -7,11 +7,13 @@ import NotFound from './pages/NotFound.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import { useSmoothScroll } from './lib/scroll.js'
 import { useTilt } from './lib/tilt.js'
+import { useStillness } from './lib/still.js'
 import './styles/site.css'
 import './styles/motion.css'
 
 function Root() {
   useSmoothScroll()
+  useStillness()
   useTilt()
   return (
     <>

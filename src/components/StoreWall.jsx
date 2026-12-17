@@ -7,6 +7,7 @@ import { wallLit, wallDusk, wallBare, wallBareDusk } from '../data/photos.js'
 import { shelfSprite, spritesFor } from '../data/sprites.js'
 import { collections, whatsappLink } from '../data/collections.js'
 import { scrollToY } from '../lib/scroll.js'
+import { GLIDE, gliding } from '../lib/still.js'
 import { WALK_QUERY, DIVE, LEAD, clamp01, ease, trail } from '../lib/walk.js'
 
 // The first viewport: the store wall, photographed twice from the same spot, lamps on and lamps off.
@@ -143,33 +144,47 @@ function useWarmWalk(ready) {
 }
 
 // The pieces perform only when asked: point at a niche, or reach it by keyboard, and what stands in it
-// moves once. Nothing on the wall moves by itself.
+// moves once. Leave it and its lamp goes out at once, wherever the pieces had got to.
+// Nothing on the wall moves by itself, or because the page is scrolling under the pointer.
 const ACT = 1500
+const OUT = 200
 
 function useActs(stage, ready) {
   useEffect(() => {
     if (!ready || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const el = stage.current
-    const timers = new Set()
-    const act = (li) => {
-      if (!li || li.hasAttribute('data-act')) return
-      li.setAttribute('data-act', '')
-      const t = setTimeout(() => { li.removeAttribute('data-act'); timers.delete(t) }, ACT)
-      timers.add(t)
+    let on = null
+    const timers = new Map()
+    const clearIn = (li, ms) => {
+      clearTimeout(timers.get(li))
+      timers.set(li, setTimeout(() => { li.removeAttribute('data-act'); timers.delete(li) }, ms))
     }
-    const point = (e) => {
-      const li = e.pointerType === 'mouse' && e.target.closest('.niche')
-      // Only on arriving at the niche, not on crossing from one part of it to another.
-      if (li && !li.contains(e.relatedTarget)) act(li)
+    const show = (li) => {
+      if (li === on) return
+      if (on?.hasAttribute('data-act')) { on.setAttribute('data-act', 'out'); clearIn(on, OUT) }
+      on = li
+      if (!li) return
+      // Back before it had finished going out: start the piece's move afresh.
+      if (li.hasAttribute('data-act')) { li.removeAttribute('data-act'); void li.offsetWidth }
+      li.setAttribute('data-act', 'on')
+      clearIn(li, ACT)
     }
-    const focus = (e) => { if (e.target.matches(':focus-visible')) act(e.target.closest('.niche')) }
-    el.addEventListener('pointerover', point)
+    const point = (e) => { if (e.pointerType === 'mouse') show(gliding() ? null : e.target.closest('.niche')) }
+    const focus = (e) => { if (e.target.matches(':focus-visible')) show(e.target.closest('.niche')) }
+    const leave = () => show(null)
+    el.addEventListener('pointermove', point)
+    el.addEventListener('pointerleave', leave)
     el.addEventListener('focusin', focus)
+    el.addEventListener('focusout', leave)
+    document.addEventListener(GLIDE, leave)
     return () => {
       timers.forEach(clearTimeout)
       el.querySelectorAll('[data-act]').forEach((n) => n.removeAttribute('data-act'))
-      el.removeEventListener('pointerover', point)
+      el.removeEventListener('pointermove', point)
+      el.removeEventListener('pointerleave', leave)
       el.removeEventListener('focusin', focus)
+      el.removeEventListener('focusout', leave)
+      document.removeEventListener(GLIDE, leave)
     }
   }, [stage, ready])
 }
