@@ -35,7 +35,8 @@ One store in Dbayeh that combines art, art objects, chocolate in its own branded
 - Collections: Paintings, Wall sculpture, Art objects, Chocolate, Faith & keepsakes.
 - Every piece has an "Ask about this piece" WhatsApp action.
 - English only.
-- Open decisions (TODO owner): the WhatsApp business number, opening hours, exact address line, real piece names, sizes and materials. Do not invent them; leave clearly marked placeholders.
+- Confirmed 2026-12-17: phone and WhatsApp +961 3 686 473 (owner). Address Zouq El Kharab, Dbayeh, open Monday to Saturday 10:00 to 19:00, closed Sunday (the store's Google Maps listing). The wall faces are painted metal, a set of six (Instagram, 16 December).
+- Open decisions (TODO owner): piece sizes (none are posted on Instagram), and the real names and materials of the other pieces. Do not invent them.
 - A home intro film will be produced in Higgsfield later; the home intro must accept a video when it exists.
 - Image generation: Higgsfield, Nano Banana 3 in 4K (2 credits an image), always from the store's real photos. Tell the owner the cost before spending. The calligraphy relief is only ever enlarged, never regenerated.
 

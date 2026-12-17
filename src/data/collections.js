@@ -1,9 +1,12 @@
-// Store content. Piece names and notes describe what the Instagram photos show;
-// the owner still has to confirm real names, sizes and materials (see PRODUCT.md).
+// Store content. The painted metal faces, the chocolate gift box and the tic-tac-toe game carry the store's own
+// wording from Instagram. The other names and notes describe what the photos show; the owner still has to
+// confirm them, and all sizes: none are posted (see PRODUCT.md).
 import { nichePhoto, piecePhoto } from './photos.js'
 
-// TODO(owner): the store's WhatsApp business number, international format, digits only.
-export const WHATSAPP_NUMBER = ''
+export const PHONE = '+961 3 686 473'
+export const PHONE_URL = `tel:${PHONE.replace(/\s/g, '')}`
+// The same number, the way WhatsApp links want it: digits only.
+export const WHATSAPP_NUMBER = PHONE.replace(/\D/g, '')
 export const INSTAGRAM_URL = 'https://www.instagram.com/highcreativity.lb/'
 export const MAPS_URL = 'https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6'
 
@@ -11,18 +14,19 @@ export const MAPS_URL = 'https://maps.app.goo.gl/8tYuDYZ6o9yfMVDm6'
 // import it here (e.g. `import introFilm from '/assets/film/intro.mp4'`); the store wall still is its poster.
 export const INTRO_FILM = null
 
-// TODO(owner): exact street address and opening hours. Until then the site sends people to Maps and WhatsApp.
+// Address and hours as on the store's Google Maps listing, read 2026-12-17.
 export const STORE_PLACE = 'Dbayeh, Lebanon'
+export const STORE_ADDRESS = 'Zouq El Kharab, Dbayeh, Lebanon'
+// The times hold together on one line.
+export const STORE_HOURS = 'Monday to Saturday, 10:00\u00a0to\u00a019:00'
+export const STORE_CLOSED = 'Closed on Sunday'
 
 export function pieceMessage(piece, collection) {
   return `Hello High Creativity, I'd like to ask about the ${piece.name} (${collection.name}) I saw on your website.`
 }
 
 export function whatsappLink(message) {
-  const text = encodeURIComponent(message)
-  return WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
-    : `https://wa.me/?text=${text}`
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
 const catalogue = [
@@ -44,8 +48,8 @@ const catalogue = [
     name: 'Wall sculpture',
     line: 'Pieces built in layers, cut and painted so light and shadow do part of the work.',
     pieces: [
-      { slug: 'layered-faces', name: 'Layered faces', note: 'Painted wood relief, a pair',
-        alt: 'Two layered wooden wall faces in a cubist style, painted in blue, ochre, orange and black' },
+      { slug: 'layered-faces', name: 'Painted metal faces', note: 'Wall pieces, from a set of six',
+        alt: 'Two painted metal wall faces in a cubist style, painted in blue, ochre, orange and black' },
       { slug: 'calligraphy-relief', name: 'Calligraphy relief', note: 'Arabic script over a geometric field',
         alt: 'Geometric relief panel with gold Arabic calligraphy over grey, red and blue blocks' },
     ],
@@ -59,7 +63,7 @@ const catalogue = [
         alt: 'Glossy red ceramic vase with sharp sculpted ridges on one side, on a plaster ledge' },
       { slug: 'embrace-sculpture', name: 'Embrace sculpture', note: 'Black lacquer on a stone base',
         alt: 'Tall black lacquered sculpture, an upright figure of eight with two spheres, on a stone base' },
-      { slug: 'tic-tac-toe', name: 'Tic-tac-toe set', note: 'A table game for when guests come over',
+      { slug: 'tic-tac-toe', name: 'Tic-tac-toe game', note: 'A little fun for the table when guests come over',
         alt: 'Black tic-tac-toe board with orange crosses and teal rings on an orange surface' },
     ],
   },
@@ -70,7 +74,7 @@ const catalogue = [
     pieces: [
       { slug: 'orange-domes', name: 'Orange domes', note: 'Filled chocolates, speckled shell',
         alt: 'Close-up of glossy orange chocolate domes with a speckled finish' },
-      { slug: 'monogram-box', name: 'Monogram box', note: 'Slate lid, orange edge',
+      { slug: 'monogram-box', name: 'Chocolate gift box', note: 'Slate lid, orange edge',
         alt: 'Two slate gift boxes with an orange stripe and the HC High Creativity monogram on the lid' },
       { slug: 'sleeve-box', name: 'Sleeve box', note: 'A slim line of wrapped pieces',
         alt: 'Long orange sleeve box printed with the HC monogram, slid open on a row of wrapped chocolates' },
