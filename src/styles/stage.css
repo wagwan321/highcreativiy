@@ -44,15 +44,12 @@
 
 .stage__headline {
   left: calc(480 * var(--u));
-  top: calc(146 * var(--u));
+  top: calc(140 * var(--u));
   width: calc(1600 * var(--u));
   height: calc(134 * var(--u));
-  /* The sturdier cut of Caslon: the headline stands on the wall, not in it. */
-  font-family: var(--serif-text);
-  font-weight: 400;
-  font-size: calc(104 * var(--u));
+  font-size: calc(116 * var(--u));
   line-height: calc(134 * var(--u));
-  letter-spacing: -0.022em;
+  letter-spacing: -0.012em;
   text-align: center;
   white-space: nowrap;
   color: var(--on-wall);
@@ -68,9 +65,7 @@
   justify-content: center;
   border: max(1px, calc(2 * var(--u))) solid var(--on-wall);
   border-radius: 999px;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: calc(44 * var(--u));
+  font-size: calc(39 * var(--u));
   line-height: 1;
   color: var(--on-wall);
   text-decoration: none;
@@ -86,9 +81,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--serif-mark);
-  font-weight: 500;
-  font-size: calc(48 * var(--u));
+  font-size: calc(44 * var(--u));
   line-height: 1;
   color: var(--on-wall);
   text-decoration: none;
@@ -153,9 +146,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--serif-text);
-  font-size: calc(37 * var(--u));
-  letter-spacing: -0.012em;
+  font-size: calc(40 * var(--u));
   line-height: 1;
   white-space: nowrap;
   text-decoration: underline transparent;
@@ -447,7 +438,7 @@
     background-position: calc(50 * var(--u) - var(--cx) * var(--pu)) calc(50 * var(--u) - var(--cy) * var(--pu));
     background-size: calc(1600 * var(--pu)) calc(2700 * var(--pu));
   }
-  .niche__label { top: calc(596 * var(--u)); height: calc(52 * var(--pu)); font-size: calc(38 * var(--pu)); }
+  .niche__label { top: calc(596 * var(--u)); height: calc(52 * var(--pu)); font-size: calc(41 * var(--pu)); }
   .sprite.stage__shelf { left: calc(280 * var(--pu)); top: calc(896 * var(--pu)); width: calc(1040 * var(--pu)); height: calc(88 * var(--pu)); }
   .stage__gloss { left: calc(288 * var(--pu)); top: calc(900 * var(--pu)); width: calc(1024 * var(--pu)); height: calc(53 * var(--pu)); }
 
@@ -455,16 +446,16 @@
   .stage__monogram { width: 2.4rem; }
   .wordmark.stage__wordmark { --cap: clamp(0.56rem, 2.75vw, 0.85rem); flex-direction: column; gap: calc(0.62 * var(--cap)); }
   .stage__nav { inset: 0.85rem 1.15rem auto auto; display: flex; gap: clamp(0.8rem, 3.6vw, 1.5rem); }
-  .stage__nav-link { position: static; width: auto; height: 2.5rem; font-size: clamp(0.95rem, 4.2vw, 1.25rem); }
+  .stage__nav-link { position: static; width: auto; height: 2.5rem; font-size: clamp(0.9rem, 4vw, 1.2rem); }
   .stage__headline {
     left: 0;
     right: 0;
     top: calc(4.35rem + 0.22 * var(--spare));
     width: auto;
     height: auto;
-    padding-inline: calc(50% - 4.8em);
-    font-size: calc(0.86 * var(--f));
-    line-height: 1.22;
+    padding-inline: calc(50% - 4.3em);
+    font-size: calc(0.98 * var(--f));
+    line-height: 1.07;
     white-space: normal;
     text-wrap: balance;
   }
@@ -475,8 +466,7 @@
     height: 2.9rem;
     margin-left: -6.2rem;
     width: 12.4rem;
-    font-size: 1.0625rem;
-    font-weight: 500;
+    font-size: 1rem;
     border-width: 1.5px;
   }
 }

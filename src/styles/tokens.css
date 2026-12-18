@@ -21,12 +21,8 @@
   --ink-soft: #6a5f56;
   --plaque: var(--brown);
 
-  /* Caslon in two cuts: the display cut, all hairlines like the logo's own letters, from about 2rem up;
-     the sturdier text cut for names below that. The menu is set in Garamond, the nearest face to the store's own lettering; the name itself is drawn (Wordmark.jsx). */
-  --serif-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
-  --serif-text: 'Libre Caslon Text', 'Iowan Old Style', Georgia, serif;
-  --serif-mark: 'EB Garamond', 'Libre Caslon Text', Georgia, serif;
-  --sans: 'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif;
+  /* Everything is set in the lettering of the store's own name (see fonts.css), words and buttons alike. */
+  --face: 'HC Garamond', 'EB Garamond', Garamond, Georgia, serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.33, 0.1, 0.15, 1);

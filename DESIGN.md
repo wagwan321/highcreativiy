@@ -17,48 +17,48 @@ colors:
   plaque: "#3a3531"
 typography:
   display:
-    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif\"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "clamp(3rem, 6vw, 5.5rem)"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.08
     letterSpacing: "-0.012em"
   headline:
-    fontFamily: "'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif\"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "clamp(2.6rem, 5vw, 4.75rem)"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.08
     letterSpacing: "-0.012em"
   title:
-    fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "1.4rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.15
   lede:
-    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "1.5rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.45
   body:
-    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "1.1875rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.5
   label:
-    fontFamily: "'Alegreya Sans', 'Gill Sans', 'Segoe UI', sans-serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "1.2rem"
     fontWeight: 500
     lineHeight: 1.2
   nav:
-    fontFamily: "'EB Garamond', 'Libre Caslon Text', Georgia, serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "1.3rem"
     fontWeight: 500
   wordmark:
     fontFamily: "drawn, src/components/Wordmark.jsx"
     fontSize: "capitals 0.8rem high (--cap)"
   monogram:
-    fontFamily: "'Libre Caslon Text', 'Iowan Old Style', Georgia, serif"
+    fontFamily: "'HC Garamond', 'EB Garamond', Garamond, Georgia, serif"
     fontSize: "2.1rem"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1
 rounded:
   sill: "2px"
@@ -155,24 +155,22 @@ The logo's orange, white and brown, with lighter and deeper steps of each. The w
 
 ## Typography
 
-**Display Font:** Libre Caslon Display 400 from about 2rem up; Libre Caslon Text 400 for names below that (its hairlines would break up small)
-**Body Font:** Alegreya Sans 400/500, lining numerals. No condensed or technical sans: the owner found Barlow cheap beside the logo.
+**One Font:** EB Garamond 500 for everything, headlines, names, sentences and buttons, loaded as `HC Garamond` in `src/styles/fonts.css` and drawn a tenth larger there (Garamond runs small). It is the nearest face to the store's own HIGH CREATIVITY lettering, which the owner asked the whole site to match (2026-12-17). One weight, no second family.
 **Wordmark:** no font. It is the store's own lettering, light capitals set wide apart, traced from its Instagram artwork (`Wordmark.jsx`, sized by `--cap`, the height of the capitals). One line where there is room; on phones HIGH stands on CREATIVITY beside the monogram. Never retype it in a font (the owner disliked that).
-**Menu Font:** EB Garamond 500, the nearest face to that lettering, for the header links and the store's name on the map
 
-**Character:** A bookish transitional serif for anything that names (collections, pieces, headlines) against a narrow, plain-spoken sans for anything that talks. Sizes are generous: body starts at 18px.
+**Character:** a bookish old-style serif with even colour. Rank comes from size and ink, never from a change of font or weight.
 
 ### Hierarchy
-- **Display** (400, clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set in the sturdier Libre Caslon Text (the owner asked for it thicker), in comp units (104/2560 of the width, line 134) and on upright screens at 0.86 of min(11.6vw, 7.4svh, 5rem), two balanced lines, centred above the shelf.
-- **Headline** (400, clamp(2.6rem, 5vw, 4.75rem)): bay titles in the walk and the piece page title. Section headings in closing bands step down to clamp(2rem, 3.4vw, 3rem).
-- **Title** (400, 1.6rem, 1.15): piece names on the collection grid.
-- **Lede** (400, 1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
-- **Body** (400, 1.125rem, 1.5): running text, kept to 40-42ch.
-- **Label** (500, 1.125rem): pills, shelf piece names, plaque labels.
-- **Nav** (EB Garamond 500, 1.3rem; smaller on phones): header links, underlined on hover and when active.
+- **Display** (clamp(3rem, 6vw, 5.5rem), 1.08, -0.02em): page titles on collection, visit and 404 pages. The hero headline is set in comp units (116/2560 of the width, line 134) and on upright screens at 0.98 of min(11.6vw, 7.4svh, 5rem), two balanced lines, centred above the shelf.
+- **Headline** (clamp(2.6rem, 5vw, 4.75rem)): bay titles in the walk and the piece page title. Section headings in closing bands step down to clamp(2rem, 3.4vw, 3rem).
+- **Title** (1.6rem, 1.15): piece names on the collection grid.
+- **Lede** (1.375rem, 1.45): the one-line collection or page statement; bay lines run 1.3rem at 34ch.
+- **Body** (1.125rem, 1.5): running text, kept to 40-42ch.
+- **Label** (1.125rem): pills, shelf piece names, plaque labels.
+- **Nav** (1.3rem; smaller on phones): header links, underlined on hover and when active.
 
 ### Named Rules
-**The Naming Serif Rule.** Libre Caslon names things; Alegreya Sans says things. A piece, a collection or a page title is always the serif at 400; so are the collection names on the wall, on the shelf and in the footer, and the address, hours and phone; instructions, notes and buttons are always the sans.
+**The One Voice Rule.** Everything is in the lettering of the store's name. Names and titles are ink and large; notes are soft ink and small. No second font, no bold, no condensed or technical face.
 
 **The Measured Hero Rule.** On the first screen every type box is set in comp units (`--u` = 1/2560 of the width) read straight off the approved comp. Do not restyle the hero with rem sizes above 699px.
 
@@ -207,7 +205,7 @@ Rectangles everywhere except two forms: the arch and the pill. The five niche cl
 ### Buttons (Pills)
 Quiet outlined capsules that fill with ink on hover.
 - **Shape:** fully round (999px), 1.5px border in soft brown.
-- **Default:** transparent, ink text, Alegreya Sans 500 at 1.2rem, min height 48px.
+- **Default:** transparent, ink text, 1.12rem, min height 48px.
 - **Hover:** fills ink, border ink, text plaster, 0.35s on the house ease-out.
 - **Solid:** ink fill and plaster text at rest; hover goes to deep kiln orange.
 - **Large:** 1.35rem, min height 56px, for the main actions on visit surfaces.
@@ -223,12 +221,12 @@ The surface pieces stand on: a pale glass top, a brown front edge (white 1px ove
 An arched niche plate sitting on a plaster sill (`#f3f2ef` to `#dedcd8` to `#cfccc7` gradient), lifted to the arch's own floor by `--cb`. Used for the collection intro, the walk's bays and "other niches". Hover brightens the plate (`brightness(1.06)`).
 
 ### Navigation
-- **Hero:** EB Garamond 500 links in comp units, top-right; underline on hover.
+- **Hero:** Links in comp units, top-right; underline on hover.
 - **Inner header:** sticky, translucent ground with blur, 1px hairline bottom border (`rgba(74,72,69,0.14)`); monogram plus wordmark left, three links right; underline on hover and on the active route. Under 520px the wordmark stands in two lines.
-- **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white (600) on the lacquer shelf, with a white underline.
+- **Walk plaques:** collection names in plaque brown as a centred row; active plaque gets a 2px shelf-orange underline and turns ink. In the pinned walk they are lettered in warm white on the lacquer shelf, with a white underline.
 
 ### Footer
-The foot of the wall. The orange shelf (cut from the wall photograph) runs across the top edge and throws a shadow on the logo's brown; under it, on the centre line and in a soft pool of light that comes up with the scroll, stand the monogram (up to 10.5rem), the wordmark and the line. Below: the five collection names in one row of Caslon, then a hairline and one quiet row with address and hours, the year, phone and Instagram. Links underline in orange on hover.
+The foot of the wall. The orange shelf (cut from the wall photograph) runs across the top edge and throws a shadow on the logo's brown; under it, on the centre line and in a soft pool of light that comes up with the scroll, stand the monogram (up to 10.5rem), the wordmark and the line. Below: the five collection names in one row, then a hairline and one quiet row with address and hours, the year, phone and Instagram. Links underline in orange on hover.
 
 ### The visit (VisitBand, home and Visit page)
 Two niches of one size on one line, with the invitation centred between them: the shop's photograph in the left arch, the drawn map in the right. Address, hours and phone are set like the foot of an invitation, without visible labels. Below 1000px the words come first and the two niches stand side by side; on phones the drawing is magnified so the store's name stays readable, and the live map takes the full width.
@@ -260,4 +258,4 @@ The first screen stays pinned for 1.3 viewport heights while the camera flies in
 - **Don't** use orange as a background or large fill (The Lacquer Rule).
 - **Don't** put pieces in arches or niches in square frames (The One Arch Rule).
 - **Don't** use grey, neutral or offset shadows; shadows are warm and fall straight down.
-- **Don't** set names in the sans or instructions in the serif (The Naming Serif Rule).
+- **Don't** bring in a second font or a bold (The One Voice Rule).

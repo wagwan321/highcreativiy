@@ -4,7 +4,8 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--face);
+  font-weight: 500;
   font-size: 1.1875rem;
   line-height: 1.5;
   font-variant-numeric: lining-nums;
@@ -12,6 +13,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, picture { display: block; max-width: 100%; }
+button { font-family: inherit; }
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 ::selection { background: var(--shelf); color: var(--plaster); }
 :focus-visible { outline: 2px solid var(--shelf); outline-offset: 4px; border-radius: 2px; }

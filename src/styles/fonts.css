@@ -1,0 +1,11 @@
+/* One face for the whole site: EB Garamond Medium, the nearest to the store's own HIGH CREATIVITY lettering
+   (which is drawn, in Wordmark.jsx). Garamond runs small for its size, so it is drawn a tenth larger here and
+   every font-size in the other files means what it looks like. One weight does everything. */
+@font-face {
+  font-family: 'HC Garamond';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2') format('woff2');
+  size-adjust: 110%;
+}
