@@ -196,7 +196,7 @@
 @media (min-width: 900px) and (min-height: 560px) and (max-aspect-ratio: 23/10) and (prefers-reduced-motion: no-preference),
   (max-width: 899px) and (max-aspect-ratio: 4/5) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
   .approach { height: 230vh; position: relative; z-index: 2; pointer-events: none; }
-  .hero { position: sticky; top: 0; height: 100vh; background: var(--wall-now); pointer-events: auto; }
+  .hero { touch-action: pinch-zoom; position: sticky; top: 0; height: 100vh; background: var(--wall-now); pointer-events: auto; }
   .hero[data-diving], .hero[data-diving] .niche, .hero[data-diving] .stage__nav-link { pointer-events: none; }
   .hero[data-leaving] {
     -webkit-mask-image: linear-gradient(to right, #000 calc(var(--sweep) - 35%), transparent var(--sweep));
@@ -476,7 +476,6 @@
    Nothing flies in, and the camera holds still: at this size moving pieces read as floating. */
 @media (max-width: 899px) and (max-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference) {
   .hero { --first: 0.8s; --step: 0.27s; --day: 2.8s; --say: 2.4s; --clock: 4.1s; }
-  .hero { touch-action: pinch-zoom; }
   .is-playing .stage { animation: none; }
   .is-playing .stage__camera { animation: hc-room 0.5s var(--ease-soft) backwards; }
   .is-playing .stage__frame--dusk { animation: hc-dusk 1s var(--ease-soft) var(--day) both; transition: none; }

@@ -5,22 +5,11 @@ import MorphLink from './MorphLink.jsx'
 import Shelf from './Shelf.jsx'
 import { scrollToY } from '../lib/scroll.js'
 import { WALK_QUERY, LEAD, clamp01, trail } from '../lib/walk.js'
-import { striding, strideTo } from '../lib/strides.js'
+import { strideTo } from '../lib/strides.js'
 import { glide } from '../lib/still.js'
 import { collections } from '../data/collections.js'
 
 const N = collections.length
-
-// Ease within each step so the walk pauses at every niche: hold, glide, hold. The first hold is short,
-// because the visitor has only just flown in and is already moving.
-function walkPosition(p) {
-  const raw = p * (N - 1)
-  const i = Math.min(N - 2, Math.floor(raw))
-  const f = raw - i
-  const from = i === 0 ? 0.16 : 0.3
-  const t = Math.min(1, Math.max(0, (f - from) / (0.7 - from)))
-  return i + t * t * (3 - 2 * t)
-}
 
 // The signature moment: scrolling walks you along the store wall, one niche at a time.
 // On narrow screens and with reduced motion the bays simply stack.
@@ -42,8 +31,8 @@ export default function WallWalk() {
       const lead = screen * LEAD
       const total = el.offsetHeight - screen - lead
       const p = clamp01((-el.getBoundingClientRect().top - lead) / total)
-      // Upright screens move from stop to stop by themselves, with an ease of their own.
-      return striding() ? p * (N - 1) : walkPosition(p)
+      // Even all the way: the steps from stop to stop have an ease of their own (lib/strides.js).
+      return p * (N - 1)
     }
     // The wall trails the scroll by a breath, and each niche turns and drifts as you pass it.
     let shown = null
@@ -67,7 +56,7 @@ export default function WallWalk() {
       names.current.style.setProperty('--slide', `${(-over * x / (N - 1)).toFixed(2)}px`)
       setActive(Math.round(x))
     }
-    const run = trail(target, draw, striding() ? 18 : 11)
+    const run = trail(target, draw, 18)
     const wake = () => { if (mq.matches) run.wake() }
     const refit = () => { measure(); wake() }
     const setMode = () => {
@@ -98,13 +87,12 @@ export default function WallWalk() {
       scrollToY(bay.getBoundingClientRect().top + window.scrollY - 16, { immediate })
       return
     }
-    // Land in the middle of step i's hold, where the walk stands still.
     const screen = pin.current.offsetHeight
     const lead = screen * LEAD
     const total = el.offsetHeight - screen - lead
     const y = el.offsetTop + lead + (i / (N - 1)) * total
-    if (striding() && !immediate) strideTo(y, 700 + 150 * Math.abs(i - active))
-    else scrollToY(y, { immediate })
+    if (immediate) scrollToY(y, { immediate })
+    else strideTo(y, 700 + 150 * Math.abs(i - active))
   }
 
   // Keyboard users tabbing into a bay that is off to the side walk the wall to it.

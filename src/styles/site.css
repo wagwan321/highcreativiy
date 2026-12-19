@@ -166,7 +166,8 @@ h1, h2, h3 { font-weight: inherit; letter-spacing: -0.008em; line-height: 1.06; 
 
 /* Walking: the track is pinned and slides one bay per step. */
 .walk.is-walking { height: calc(var(--n) * 115vh + 35vh); }
-.walk.is-walking .walk__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+/* One swipe is one stop here: the page moves itself (lib/strides.js). */
+.walk.is-walking .walk__sticky { touch-action: pinch-zoom; position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
 /* The lacquer shelf carries on along the whole walk. It is cut from the wall photograph and hung where the
    dive leaves it: its place follows from the niche width (--w), as both were measured in that photograph. */
 .walk.is-walking {
@@ -251,8 +252,6 @@ h1, h2, h3 { font-weight: inherit; letter-spacing: -0.008em; line-height: 1.06; 
     --beam-h: calc(var(--w) * 0.2355);
     --bar: calc(var(--beam-y) + var(--beam-h));
   }
-  /* One swipe is one stop here: the page moves itself (lib/strides.js). */
-  .walk.is-walking .walk__sticky { touch-action: pinch-zoom; }
   .walk.is-walking .walk__plaques {
     justify-content: safe center;
     gap: 1.15rem;
